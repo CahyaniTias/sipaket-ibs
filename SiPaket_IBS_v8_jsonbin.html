@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SiPaket IBS — Depo Farmasi RSUP Fatmawati</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #0B6E6E;
+  --teal-light: #0E8A8A;
+  --teal-pale: #E6F5F5;
+  --teal-mid: #C2E8E8;
+  --navy: #0D2B3E;
+  --gold: #D4A853;
+  --gold-light: #F5E4C0;
+  --red: #C0392B;
+  --red-pale: #FDECEA;
+  --green: #1A7A4A;
+  --gray-50: #F8F9FA;
+  --gray-100: #F0F2F4;
+  --gray-200: #E1E5E9;
+  --gray-400: #9BA8B5;
+  --gray-600: #5C6B78;
+  --gray-800: #2C3A45;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.10), 0 2px 6px rgba(0,0,0,.06);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,.14), 0 4px 12px rgba(0,0,0,.08);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--gray-50);color:var(--gray-800);min-height:100vh}
+
+/* TOPBAR */
+.topbar{background:var(--navy);color:white;padding:0 28px;display:flex;align-items:center;gap:16px;height:58px;position:sticky;top:0;z-index:100;box-shadow:var(--shadow-md)}
+.tb-brand{font-family:'DM Serif Display',serif;font-size:18px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.tb-mark{width:34px;height:34px;background:var(--gold);border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:15px;color:var(--navy);font-weight:700}
+.tb-badge{background:rgba(255,255,255,.12);font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;font-family:'DM Sans',sans-serif;letter-spacing:.5px}
+.tb-nav{flex:1;display:flex;gap:2px;margin-left:18px}
+.nav-btn{padding:7px 15px;background:transparent;border:none;color:rgba(255,255,255,.6);font-size:13.5px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;border-radius:8px;transition:all .18s;display:flex;align-items:center;gap:6px}
+.nav-btn:hover{background:rgba(255,255,255,.1);color:white}
+.nav-btn.active{background:rgba(255,255,255,.16);color:white;font-weight:600}
+.tb-date{margin-left:auto;font-size:12px;color:rgba(255,255,255,.45)}
+
+/* CONTENT */
+.app{padding:32px 28px;max-width:1300px;margin:0 auto}
+.page{display:none}.page.active{display:block}
+
+/* PAGE HEADER */
+.ph{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:28px;gap:16px}
+.ph h2{font-family:'DM Serif Display',serif;font-size:28px;color:var(--navy)}
+.ph p{color:var(--gray-600);font-size:14px;margin-top:4px}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+.sc{background:white;border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow-sm);border-left:4px solid var(--teal)}
+.sc.g{border-left-color:var(--gold)}.sc.n{border-left-color:var(--navy)}.sc.gr{border-left-color:var(--green)}
+.sl{font-size:11px;font-weight:600;color:var(--gray-400);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px}
+.sv{font-family:'DM Serif Display',serif;font-size:30px;color:var(--navy);line-height:1}
+.ss{font-size:11.5px;color:var(--gray-400);margin-top:5px}
+
+/* TOOLBAR */
+.toolbar{display:flex;gap:10px;margin-bottom:22px;align-items:center}
+.sw{flex:1;position:relative}
+.sw svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--gray-400);pointer-events:none}
+.sw input{width:100%;padding:10px 14px 10px 40px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);font-size:14px;font-family:'DM Sans',sans-serif;outline:none;background:white;transition:border-color .18s}
+.sw input:focus{border-color:var(--teal)}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.tc{background:white;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);border:1.5px solid transparent;transition:all .2s;position:relative;overflow:hidden}
+.tc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--teal)}
+.tc:hover{border-color:var(--teal-mid);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.tc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.tc-name{font-weight:600;font-size:14.5px;color:var(--navy);line-height:1.35}
+.tc-kat{background:var(--teal-pale);color:var(--teal);font-size:10.5px;font-weight:600;padding:4px 9px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+.tc-counts{display:flex;gap:18px;margin-bottom:14px}
+.tc-c{font-size:11.5px;color:var(--gray-600)}
+.tc-c strong{font-size:20px;font-weight:600;color:var(--navy);display:block;line-height:1.1}
+.tc-btns{display:flex;gap:7px;flex-wrap:wrap}
+
+/* BUTTONS */
+.btn{padding:8px 14px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;border:none;transition:all .15s;display:inline-flex;align-items:center;gap:5px}
+.bt{background:var(--teal);color:white}.bt:hover{background:var(--teal-light)}
+.bo{background:white;color:var(--teal);border:1.5px solid var(--teal-mid)}.bo:hover{background:var(--teal-pale)}
+.bg{background:var(--gold-light);color:#7A5000;border:1.5px solid #E8C87A}.bg:hover{background:#EED49A}
+.br{background:var(--red-pale);color:var(--red);border:1.5px solid #F5C6C2}.br:hover{background:#F9D5D2}
+.blg{padding:11px 22px;font-size:14px}
+.bico{width:32px;height:32px;padding:0;justify-content:center;font-size:15px}
+
+/* MODAL */
+.mo{display:none;position:fixed;inset:0;background:rgba(13,43,62,.5);backdrop-filter:blur(3px);z-index:200;align-items:flex-start;justify-content:center;padding:28px 16px;overflow-y:auto}
+.mo.open{display:flex}
+.md{background:white;border-radius:18px;width:100%;box-shadow:var(--shadow-lg);animation:min .2s ease}
+.md-sm{max-width:520px}.md-md{max-width:700px}.md-lg{max-width:860px}
+@keyframes min{from{opacity:0;transform:translateY(-10px) scale(.98)}to{opacity:1;transform:none}}
+.mh{padding:22px 26px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between}
+.mh h3{font-family:'DM Serif Display',serif;font-size:19px;color:var(--navy)}
+.mb{padding:26px}
+.mf{padding:18px 26px;border-top:1px solid var(--gray-100);display:flex;justify-content:flex-end;gap:9px}
+.mf.sp{justify-content:space-between}
+.bcl{background:none;border:none;font-size:22px;cursor:pointer;color:var(--gray-400);line-height:1;width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.bcl:hover{background:var(--gray-100);color:var(--gray-600)}
+
+/* FORM */
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:11.5px;font-weight:600;color:var(--gray-600);letter-spacing:.4px;text-transform:uppercase;margin-bottom:7px}
+.fg input,.fg select,.fg textarea{width:100%;padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);font-size:13.5px;font-family:'DM Sans',sans-serif;background:white;color:var(--gray-800);outline:none;transition:border-color .18s,box-shadow .18s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(11,110,110,.1)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g2 .full{grid-column:1/-1}
+
+/* TABLE */
+.pt{width:100%;border-collapse:collapse;font-size:13px}
+.pt th{background:var(--navy);color:white;padding:9px 13px;text-align:left;font-size:11.5px;font-weight:600;letter-spacing:.3px}
+.pt th:first-child{border-radius:7px 0 0 0}.pt th:last-child{border-radius:0 7px 0 0}
+.pt td{padding:9px 13px;border-bottom:1px solid var(--gray-100)}
+.pt tr:hover td{background:var(--gray-50)}.pt tr:last-child td{border-bottom:none}
+.qty{background:var(--teal-pale);color:var(--teal);font-weight:700;padding:3px 9px;border-radius:10px;font-size:11.5px}
+
+/* SEC LABEL */
+.sec{background:var(--gold-light);color:#7A5000;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:7px 13px;border-radius:6px;margin:14px 0 8px;display:flex;align-items:center;gap:6px}
+
+/* ING ROWS */
+.ir-wrap{position:relative;margin-bottom:2px}
+.ir{display:grid;grid-template-columns:20px 16px 1fr 72px 100px 28px;gap:6px;align-items:center;padding:5px 7px;border-radius:8px;background:white;border:1.5px solid var(--gray-200);transition:border-color .15s,box-shadow .15s}
+.ir.drag-over{border-color:var(--teal);box-shadow:0 0 0 3px rgba(11,110,110,.12)}
+.ir.dragging{opacity:.4;border-style:dashed}
+.ir input{padding:7px 10px;border:1.5px solid var(--gray-200);border-radius:6px;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;width:100%;background:#FAFBFC}
+.ir input:focus{border-color:var(--teal);background:white}
+.ir-drag{cursor:grab;color:var(--gray-400);font-size:13px;text-align:center;user-select:none;line-height:1;padding:2px}
+.ir-drag:active{cursor:grabbing}
+.ir-num{font-size:10.5px;color:var(--gray-400);text-align:center;font-weight:600}
+.ir-ins-wrap{height:16px;display:flex;align-items:center;justify-content:center;margin:0 0 1px}
+.ir-ins-btn{width:100%;height:16px;background:transparent;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s}
+.ir-ins-btn span{font-size:10px;font-weight:600;color:var(--teal);background:var(--teal-pale);border:1px dashed var(--teal-mid);padding:1px 12px;border-radius:10px;white-space:nowrap}
+.ir-wrap:hover .ir-ins-btn{opacity:1}
+
+/* KELOLA */
+.ki{background:white;border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow-sm);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.ki-info{display:flex;align-items:center;gap:10px;flex:1;min-width:0;flex-wrap:wrap}
+.ki-name{font-weight:600;font-size:14.5px;color:var(--navy)}
+.ki-btns{display:flex;gap:7px;flex-shrink:0}
+.tag{display:inline-block;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:20px}
+.tt{background:var(--teal-pale);color:var(--teal)}
+.tg{background:var(--gold-light);color:#7A5000}
+.tb2{background:#EBF4FF;color:#1A5FB4}
+
+/* TABS */
+.tabs{display:flex;gap:3px;background:var(--gray-100);padding:4px;border-radius:var(--radius-sm);margin-bottom:20px;width:fit-content}
+.tbtn{padding:8px 18px;border:none;background:transparent;border-radius:7px;font-size:13.5px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--gray-600);transition:all .15s}
+.tbtn.active{background:white;color:var(--navy);box-shadow:var(--shadow-sm);font-weight:600}
+
+/* MISC */
+.divider{border:none;border-top:1px solid var(--gray-100);margin:18px 0}
+.alert-i{background:var(--teal-pale);color:var(--teal);border:1px solid var(--teal-mid);padding:12px 16px;border-radius:var(--radius-sm);font-size:13px;margin-bottom:18px;display:flex;align-items:flex-start;gap:8px}
+.empty{text-align:center;padding:60px 20px;color:var(--gray-400)}
+.empty .ico{font-size:44px;margin-bottom:10px}
+
+/* TOAST */
+#toast{position:fixed;bottom:24px;right:24px;z-index:9999;background:var(--navy);color:white;padding:13px 20px;border-radius:var(--radius-sm);font-size:13.5px;font-weight:500;box-shadow:var(--shadow-lg);transform:translateY(70px);opacity:0;transition:all .28s cubic-bezier(.34,1.56,.64,1);max-width:320px;pointer-events:none}
+#toast.show{transform:translateY(0);opacity:1}
+#toast.ok{border-left:4px solid #22C55E}
+#toast.err{border-left:4px solid var(--red)}
+
+/* PRINT */
+#printArea{display:none}
+@media print{
+  @page{
+    size:A4 portrait;
+    margin:4mm 7mm 5mm 7mm;
+    /* Hapus header/footer bawaan browser (URL, tanggal, nomor halaman) */
+    margin-top:4mm;
+  }
+  /* Suppress browser-generated headers & footers */
+  @page :first { margin-top: 4mm; }
+  html, body { margin:0!important; padding:0!important; }
+
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important;margin:0;padding:0}
+  .pw{font-family:'Times New Roman',Times,serif;font-size:9pt;line-height:1.25;margin:0;padding:0}
+
+  /* Header RS — TNR, naik ke atas */
+  .ph2{display:flex;justify-content:space-between;align-items:flex-start;
+       border-bottom:1.5px solid #0B6E6E;padding-bottom:2px;margin:0 0 2px 0}
+  .ph2 .hosp{font-size:8pt;color:#555;line-height:1.35;font-family:'Times New Roman',Times,serif}
+  .ph2 .hosp strong{font-size:9pt;font-weight:700;color:#0D2B3E;font-family:'Times New Roman',Times,serif}
+  .ph2 .ttl h2{font-size:9pt;font-weight:700;color:#0B6E6E;text-align:right;
+               font-family:'Times New Roman',Times,serif;margin:0}
+  .ph2 .ttl p{font-size:7.5pt;color:#888;text-align:right;margin:1px 0 0 0;
+              font-family:'Times New Roman',Times,serif}
+
+  /* Bar nama tindakan */
+  .pbar{background:#0B6E6E;color:white;padding:2px 8px;border-radius:3px;
+        margin-bottom:2px;font-size:8.5pt;font-weight:700;font-family:'Times New Roman',Times,serif}
+
+  /* Grid data pasien */
+  .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px 12px;
+         background:#F0F8F8;border-radius:3px;padding:2px 8px;margin-bottom:2px}
+  .pitem label{font-size:7pt;color:#888;display:block;text-transform:uppercase;
+               letter-spacing:.3px;font-family:'Times New Roman',Times,serif}
+  .pitem span{font-size:8pt;font-weight:600;color:#0D2B3E;font-family:'Times New Roman',Times,serif}
+
+  /* Label seksi BMHP */
+  .psec{font-size:7.5pt;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
+        color:#0B6E6E;background:#E6F5F5;padding:2px 8px;border-radius:2px;margin:2px 0;
+        font-family:'Times New Roman',Times,serif}
+
+  /* Tabel BMHP — 9pt TNR */
+  .ptbl{width:100%;border-collapse:collapse;font-size:9pt;margin-bottom:3px;
+        font-family:'Times New Roman',Times,serif}
+  .ptbl th{background:#0D2B3E;color:white;padding:2px 5px;text-align:left;
+           font-size:9pt;font-family:'Times New Roman',Times,serif}
+  .ptbl td{padding:1.5px 5px;border-bottom:0.4px solid #E5E5E5;
+           font-family:'Times New Roman',Times,serif;font-size:9pt;line-height:1.2}
+  .ptbl tr:nth-child(even) td{background:#F9FAFA}
+  .ptbl .empty-row td{background:white!important;border-bottom:0.5px solid #D0D0D0}
+  .ptbl .empty-row td.writable{border-bottom:0.8px solid #888}
+
+  /* Tanda tangan */
+  .pfoot{margin-top:5px;display:flex;justify-content:space-between}
+  .psign{text-align:center}
+  .psign .sline{width:80px;border-bottom:0.8px solid #333;margin:14px auto 2px}
+  .psign p{font-size:7.5pt;color:#555;font-family:'Times New Roman',Times,serif}
+
+  /* Footer */
+  .pqr{font-size:7pt;color:#bbb;text-align:right;margin-top:3px;
+       font-family:'Times New Roman',Times,serif}
+
+  /* Two-page print layout */
+  .pw-page{display:block}
+  .pw-break{page-break-before:always;padding-top:2mm}
+}
+
+/* ── USER BADGE (topbar) ── */
+.tb-user{display:flex;align-items:center;gap:8px;margin-left:14px;padding:5px 12px;background:rgba(255,255,255,.12);border-radius:20px}
+.tb-user-dot{width:8px;height:8px;background:#4ADE80;border-radius:50%;flex-shrink:0}
+.tb-user-name{font-size:12.5px;font-weight:600;color:white}
+
+/* ── FIELD NAMA EDITOR ── */
+.editor-field{background:var(--gold-light);border:1.5px solid #E8C87A;border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.editor-field label{font-size:12px;font-weight:700;color:#7A5000;white-space:nowrap}
+.editor-field input{flex:1;border:none;background:transparent;font-size:13.5px;font-family:'DM Sans',sans-serif;outline:none;color:var(--gray-800);font-weight:500}
+.editor-field input::placeholder{color:#B8935A}
+
+/* ── CHANGELOG ── */
+.cl-entry{background:white;border-radius:var(--radius);box-shadow:var(--shadow-sm);margin-bottom:14px;overflow:hidden;border:1.5px solid var(--gray-200);transition:box-shadow .2s}
+.cl-entry:hover{box-shadow:var(--shadow-md)}
+.cl-header{display:flex;align-items:stretch}
+.cl-badge{width:6px;flex-shrink:0}
+.cl-badge.tambah{background:#10B981}
+.cl-badge.edit{background:var(--gold)}
+.cl-badge.hapus{background:var(--red)}
+.cl-header-body{flex:1;padding:14px 18px 12px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cl-petugas-block{display:flex;flex-direction:column;gap:2px}
+.cl-petugas-label{font-size:10px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.5px}
+.cl-petugas-name{font-size:17px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:7px}
+.cl-waktu-block{text-align:right;display:flex;flex-direction:column;gap:2px;flex-shrink:0}
+.cl-waktu-label{font-size:10px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.5px}
+.cl-waktu-tgl{font-size:14px;font-weight:600;color:var(--navy)}
+.cl-waktu-jam{font-size:13px;font-weight:700;color:var(--teal)}
+.cl-action-row{display:flex;align-items:center;gap:8px;padding:7px 18px;background:var(--gray-50);border-top:1px solid var(--gray-100);border-bottom:1px solid var(--gray-100)}
+.cl-action-pill{font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.3px}
+.cl-action-pill.tambah{background:#D1FAE5;color:#065F46}
+.cl-action-pill.edit{background:#FEF3C7;color:#92400E}
+.cl-action-pill.hapus{background:#FEE2E2;color:#991B1B}
+.cl-tindakan-name{font-size:13px;font-weight:600;color:var(--navy)}
+.cl-body{padding:12px 18px 14px}
+.cl-detail-text{font-size:13px;color:var(--gray-600);margin-bottom:8px}
+.cl-diff-wrap{background:var(--gray-50);border-radius:8px;padding:10px 14px;display:flex;flex-direction:column;gap:6px;border:1px solid var(--gray-200)}
+.cl-diff-row{display:grid;grid-template-columns:1fr auto auto auto;align-items:baseline;gap:8px;font-size:12px}
+.cl-diff-field{font-weight:600;color:var(--gray-800);word-break:break-word}
+.cl-diff-old{color:var(--red);text-decoration:line-through;white-space:nowrap}
+.cl-diff-arr{color:var(--gray-400)}
+.cl-diff-new{color:var(--green);font-weight:700;white-space:nowrap}
+.cl-empty{text-align:center;padding:48px 16px;color:var(--gray-400)}
+
+/* ── LIVE INDICATOR ── */
+.live-dot{width:7px;height:7px;background:#4ADE80;border-radius:50%;display:inline-block;margin-right:5px;animation:pulse-green 2s infinite}
+@keyframes pulse-green{0%,100%{opacity:1}50%{opacity:.4}}
+.sync-bar{background:var(--teal-pale);border:1px solid var(--teal-mid);border-radius:8px;padding:8px 14px;font-size:12.5px;color:var(--teal);display:flex;align-items:center;gap:8px;margin-bottom:16px}
+
+/* ── JSONBIN SYNC ── */
+.jb-btn{display:flex;align-items:center;gap:7px;margin-left:10px;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;border:none;transition:all .2s;white-space:nowrap;background:rgba(255,255,255,.13);color:white}
+.jb-btn:hover{background:rgba(255,255,255,.23)}
+.jb-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.jb-dot.gray{background:rgba(255,255,255,.4)}
+.jb-dot.green{background:#4ADE80;animation:pulse-green 2s infinite}
+.jb-dot.yellow{background:#FBBF24;animation:pulse-green .7s infinite}
+.jb-dot.red{background:#F87171}
+.jb-sep{width:1px;height:20px;background:rgba(255,255,255,.18);margin:0 4px}
+.jb-field{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.jb-field label{font-size:11px;font-weight:700;color:var(--gray-600);text-transform:uppercase;letter-spacing:.5px}
+.jb-field input{padding:10px 13px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .18s;width:100%}
+.jb-field input:focus{border-color:var(--teal)}
+
+/* ── RIWAYAT TAB ── */
+#riwayatPage .ph h2{font-family:'DM Serif Display',serif;font-size:28px;color:var(--navy)}
+</style>
+<script>
+// Suppress browser print header/footer (URL, date, page number)
+// This works by opening a clean print window when printing
+window.addEventListener('beforeprint', function() {
+  document.title = '';
+});
+window.addEventListener('afterprint', function() {
+  document.title = 'SiPaket IBS — Depo Farmasi RSUP Fatmawati';
+});
+</script>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="tb-brand">
+    <div class="tb-mark">Si</div>
+    SiPaket IBS
+    <span class="tb-badge">RSUP FATMAWATI</span>
+  </div>
+  <div class="tb-nav">
+    <button class="nav-btn active" onclick="showPage('dash',this)">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </button>
+    <button class="nav-btn" onclick="showPage('kelola',this)">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      Kelola Paket
+    </button>
+    <button class="nav-btn" onclick="showPage('riwayat',this)">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Riwayat Edit
+    </button>
+  </div>
+  <div class="tb-user" title="Nama petugas aktif saat ini">
+    <div class="tb-user-dot"></div>
+    <span class="tb-user-name" id="tbUserName">—</span>
+  </div>
+  <div class="jb-sep"></div>
+  <button class="jb-btn" id="jbBtn" onclick="jbOpenModal()">
+    <span class="jb-dot gray" id="jbDot"></span>
+    <span id="jbLabel">☁ Cloud Sync</span>
+  </button>
+  <span class="tb-date" id="tbDate"></span>
+</div>
+
+<div class="app">
+
+  <!-- DASHBOARD -->
+  <div class="page active" id="dashPage">
+    <div class="ph">
+      <div>
+        <h2>Paket Fast Track IBS</h2>
+        <p>Pilih tindakan untuk lihat detail, cetak formulir, atau edit paket</p>
+      </div>
+      <button class="btn bt blg" onclick="showPage('kelola',document.querySelectorAll('.nav-btn')[1]);kelolaTab('tambah',document.querySelectorAll('.tbtn')[1])">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        Tambah Tindakan
+      </button>
+    </div>
+    <div class="stats" id="statsRow"></div>
+    <div class="toolbar">
+      <div class="sw">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="searchInput" placeholder="Cari nama tindakan atau kategori..." oninput="filterGrid()">
+      </div>
+    </div>
+    <div class="grid" id="tindakanGrid"></div>
+  </div>
+
+  <!-- KELOLA -->
+  <div class="page" id="kelolaPage">
+    <div class="ph">
+      <div>
+        <h2>Kelola Paket Tindakan</h2>
+        <p>Tambah, edit, atau hapus paket obat &amp; BMHP — dapat diakses semua petugas</p>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tbtn active" onclick="kelolaTab('list',this)">Semua Tindakan</button>
+      <button class="tbtn" onclick="kelolaTab('tambah',this)">+ Tambah Tindakan Baru</button>
+    </div>
+    <div id="kListTab"><div id="kList"></div></div>
+    <div id="kTambahTab" style="display:none">
+      <div style="background:white;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow-sm)">
+        <div class="g2">
+          <div class="fg full"><label>Nama Tindakan Operasi</label><input type="text" id="nNama" placeholder="Contoh: Tindakan Herniorafi"></div>
+          <div class="fg"><label>Kategori Spesialisasi</label>
+            <select id="nKat">
+              <option>Bedah Umum</option><option>Bedah Digestif</option><option>Bedah Mulut</option>
+              <option>Bedah Saraf</option><option>Bedah Anak</option>
+              <option>Urologi</option><option>Orthopedi</option><option>Ginekologi</option>
+              <option>Anestesi</option><option>THT</option><option>Mata</option>
+            </select>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="sec">💉 Daftar BMHP Bedah</div>
+        <div id="nObatRows"></div>
+        <button class="btn bo" onclick="addRow('nObatRows','obat')" style="margin-top:6px;margin-bottom:18px">+ Tambah Item BMHP Bedah</button>
+        <div class="divider"></div>
+        <div class="editor-field">
+          <label>✍️ Ditambahkan oleh <span style="color:var(--red)">*</span></label>
+          <input type="text" id="nEditor" placeholder="Wajib — ketik nama Anda di sini" required>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:9px">
+          <button class="btn bo" onclick="kelolaTab('list',document.querySelector('.tbtn'))">Batal</button>
+          <button class="btn bt blg" onclick="simpanBaru()">Simpan Tindakan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL LIHAT -->
+<div class="mo" id="viewModal">
+  <div class="md md-lg">
+    <div class="mh"><h3 id="vmTitle">Detail Paket</h3><button class="bcl" onclick="closeM('viewModal')">×</button></div>
+    <div class="mb" id="vmBody"></div>
+    <div class="mf sp">
+      <button class="btn bg" onclick="openEditDirect()">✏️ Edit Paket Ini</button>
+      <div style="display:flex;gap:8px">
+        <button class="btn bo" onclick="closeM('viewModal')">Tutup</button>
+        <button class="btn bt" onclick="openPrintModal(currentId)">🖨️ Cetak Formulir</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EDIT -->
+<div class="mo" id="editModal">
+  <div class="md md-lg">
+    <div class="mh"><h3 id="emTitle">Edit Paket</h3><button class="bcl" onclick="closeM('editModal')">×</button></div>
+    <div class="mb">
+      <div class="g2">
+        <div class="fg full"><label>Nama Tindakan</label><input type="text" id="eNama"></div>
+        <div class="fg"><label>Kategori</label>
+          <select id="eKat">
+            <option>Bedah Umum</option><option>Bedah Digestif</option><option>Bedah Mulut</option>
+            <option>Bedah Saraf</option><option>Bedah Anak</option>
+            <option>Urologi</option><option>Orthopedi</option><option>Ginekologi</option>
+            <option>Anestesi</option><option>THT</option><option>Mata</option>
+          </select>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="sec">💉 Daftar BMHP Bedah</div>
+      <div id="eObatRows"></div>
+      <button class="btn bo" onclick="addRow('eObatRows','obat')" style="margin-top:6px;margin-bottom:18px">+ Tambah BMHP Bedah</button>
+      <div class="editor-field">
+        <label>✍️ Diedit oleh <span style="color:var(--red)">*</span></label>
+        <input type="text" id="eEditor" placeholder="Wajib — ketik nama Anda di sini" required>
+      </div>
+    </div>
+    <div class="mf sp">
+      <button class="btn br" onclick="hapus()">🗑️ Hapus Tindakan</button>
+      <div style="display:flex;gap:8px">
+        <button class="btn bo" onclick="closeM('editModal')">Batal</button>
+        <button class="btn bt blg" onclick="simpanEdit()">Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN RIWAYAT EDIT -->
+  <div class="page" id="riwayatPage" style="display:none">
+    <div class="ph">
+      <div>
+        <h2>Riwayat Edit</h2>
+        <p>Log semua perubahan paket BMHP — siapa, kapan, dan apa yang diubah</p>
+      </div>
+      <button class="btn br" onclick="if(confirm('Hapus semua riwayat?')){CHANGELOG=[];saveCL();renderRiwayat();toast('Riwayat dihapus','ok')}">🗑 Hapus Semua</button>
+    </div>
+    <div class="sync-bar"><span class="live-dot"></span>Live — diperbarui otomatis setiap 5 detik dari semua perangkat</div>
+    <div id="clList"></div>
+  </div>
+
+</div>
+
+<!-- MODAL PRINT -->
+<div class="mo" id="printModal">
+  <div class="md md-md">
+    <div class="mh"><h3 id="pmTitle">Formulir Cetak Paket</h3><button class="bcl" onclick="closeM('printModal')">×</button></div>
+    <div class="mb">
+      <div class="alert-i"><span>ℹ️</span><span>Isi data pasien sebelum mencetak formulir paket obat &amp; BMHP.</span></div>
+      <div class="g2">
+        <div class="fg"><label>Nama Pasien</label><input type="text" id="pNama" placeholder="Nama lengkap pasien"></div>
+        <div class="fg"><label>No. Rekam Medik</label><input type="text" id="pRm" placeholder="Contoh: 0012345"></div>
+        <div class="fg"><label>Ruang / Kamar OK</label><input type="text" id="pRuang" placeholder="Contoh: OK 3"></div>
+        <div class="fg"><label>Dokter Operator</label><input type="text" id="pDokter" placeholder="dr. Nama Spesialis"></div>
+        <div class="fg"><label>Tanggal Operasi</label><input type="date" id="pTgl"></div>
+        <div class="fg"><label>Jam Operasi</label><input type="time" id="pJam"></div>
+        <div class="fg full"><label>Catatan Khusus</label><textarea id="pCat" rows="2" placeholder="Alergi, tambahan khusus, dll."></textarea></div>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="btn bo" onclick="closeM('printModal')">Batal</button>
+      <button class="btn bt blg" onclick="doPrint()">🖨️ Cetak PDF</button>
+    </div>
+  </div>
+</div>
+
+<div id="printArea"><div class="pw" id="printContent"></div></div>
+<div id="toast"></div>
+
+<!-- JSONBIN MODAL -->
+<div class="mo" id="jbModal">
+  <div class="md md-sm">
+    <div class="mh">
+      <h3>☁ Cloud Sync — JSONBin</h3>
+      <button class="bcl" onclick="closeM('jbModal')">&times;</button>
+    </div>
+    <div class="mb" id="jbModalBody"></div>
+  </div>
+</div>
+
+<script>
+let currentId = null, editId = null;
+
+let DATA = [
+  // ── BEDAH DIGESTIF ──────────────────────────────────────────────────────────
+  {id:1,nama:'LO Cholesistectomy (Laparoscopic)',kat:'Bedah Digestif',
+   obat:[],
+   bmhp:[{n:'Adult Rem Polyhesive II E7507',j:1,s:'Pcs'},{n:'Aqua For Inj 25ml',j:1,s:'Ampul'},{n:'Aquadest 1000 ml Steril',j:2,s:'Flas'},{n:'Bag Laparascopi Size S',j:1,s:'Pcs'},{n:'Ceftriaxone Inj (Post Op)',j:6,s:'Vial'},{n:'Co-Amoxiclav Injeksi',j:2,s:'Vial'},{n:'Compact Breathing System Adult 1,5M (2150)',j:1,s:'Pcs'},{n:'Decafix 10 cm x 5 m',j:0.2,s:'Rol'},{n:'Dexamethasone Amp 5 mg',j:2,s:'Ampul'},{n:'Disp Syringe 10 cc Nipro',j:4,s:'Pcs'},{n:'Disp Syringe 3 cc Nipro',j:1,s:'Pcs'},{n:'Disp Syringe 5 cc Nipro',j:2,s:'Pcs'},{n:'E Care Surgical Gown Steril SZ XL',j:2,s:'Pcs'},{n:'Ecosol NaCl 0,9% 100 ml',j:2,s:'Kolf'},{n:'Ecosol NaCl 500 ml',j:3,s:'Kolf'},{n:'Ephédrine Injeksi 50mg/ml',j:1,s:'Ampul'},{n:'Fentanyl Inj 0,05 mg/ml 2 ml',j:2,s:'Ampul'},{n:'Framycetin Sulfate 1% (10 cm x 10 cm)',j:1,s:'Pcs'},{n:'Guedel Airways Size 2 (80 mm) Hijau',j:1,s:'Pcs'},{n:'Head Camera Cover',j:1,s:'Pcs'},{n:'Ibuprofen Tab (Post Op)',j:10,s:'Tab'},{n:'Infusion Set w/ Y Injection',j:1,s:'Set'},{n:'Innoq Bacterial/Viral Filter HMEF',j:1,s:'Pcs'},{n:'Ketamin Hydrochloride Inj 100 mg/ml',j:0.1,s:'Vial'},{n:'Ketorolac Inj (Post Op)',j:9,s:'Ampul'},{n:'Ketorolac Injeksi 30 mg/ml',j:1,s:'Ampul'},{n:'Leukomed T Plus 7,2 x 5 cm',j:4,s:'Pcs'},{n:'Levofloxacin Tab (Post Op)',j:5,s:'Tab'},{n:'Mask Oksigen Non Rebreathing Adult',j:1,s:'Pcs'},{n:'Neostigmine Methylsulfate 0,5mg/ml Inj',j:3,s:'Ampul'},{n:'Omeprazole Inj 40 mg',j:1,s:'Vial'},{n:'Ondansetron 2mg/ml 2ml Injeksi',j:1,s:'Ampul'},{n:'Paracetamol Infus (Post Op)',j:3,s:'Flas'},{n:'Paracetamol Infus 1000mg/100ml',j:1,s:'Flas'},{n:'Propofol Inj 1%',j:1,s:'Vial'},{n:'Ranitidin Inj (Post Op)',j:6,s:'Ampul'},{n:'Ranitidin Tab (Post Op)',j:6,s:'Tab'},{n:'Rocuronium Bromide Inj 10mg/ml',j:1,s:'Vial'},{n:'Scalpel Blades No 11',j:1,s:'Pcs'},{n:'Sevoflurane 250ml',j:30,s:'ml'},{n:'Suction Catheter Onemed CH 12',j:1,s:'Pcs'},{n:'Suction Connecting Tube',j:2,s:'Pcs'},{n:'Sulfas Atropin 0,25 mg 1 ml',j:3,s:'Ampul'},{n:'Surgical Clip ML',j:1,s:'Pcs'},{n:'Surgical Gown w/ 2 pcs Hand Towels Size L',j:2,s:'Set'},{n:'Tip Catheter DS 50 CT',j:1,s:'Pcs'},{n:'Tramadol Inj 50mg/ml Amp 2ml',j:1,s:'Ampul'},{n:'Trocar Tentatif 5/10 mm',j:1,s:'Set'},{n:'Underpad Non Steril 60 x 90 cm',j:1,s:'Pcs'},{n:'Vicryl Plus Suture 2-0 VCP602H',j:1,s:'Dos'},{n:'Vicryl Plus Suture 3-0 VCP311H',j:1,s:'Dos'}]},
+
+  {id:2,nama:'LO Appendectomy (Laparoscopic)',kat:'Bedah Digestif',
+   obat:[],
+   bmhp:[{n:'Alcohol Swab',j:3,s:'Pcs'},{n:'Anaesthesia Mask Size 5',j:1,s:'Pcs'},{n:'Aqua For Inj 25 ml',j:1,s:'Ampul'},{n:'Asam Tranexamat 500 mg Inj 5 ml',j:2,s:'Ampul'},{n:'Bag Laparascopi M',j:1,s:'Pcs'},{n:'Blue Sensor R-OO-S',j:3,s:'Pcs'},{n:'Ceftriaxone Inj (Post Op)',j:6,s:'Vial'},{n:'Compact Breathing System Adult 1,5M',j:1,s:'Pcs'},{n:'Decamed T 5 x 7 cm',j:3,s:'Pcs'},{n:'Dexamethasone Inj 5mg/ml',j:2,s:'Ampul'},{n:'Disp Syringe 10 cc Nipro',j:4,s:'Pcs'},{n:'Disp Syringe 3 cc Nipro',j:4,s:'Pcs'},{n:'Disp Syringe 5 cc Nipro',j:4,s:'Pcs'},{n:'E Care Surgical Gown Steril Size L',j:2,s:'Pcs'},{n:'E Care Surgical Gown Steril Size XL',j:1,s:'Pcs'},{n:'Ecosol NaCl 0,9% 100 ml',j:1,s:'Kolf'},{n:'Ecosol Ringer Lactate 500 ml',j:1,s:'Kolf'},{n:'Ephédrin 50 mg/ml',j:1,s:'Ampul'},{n:'ETT With Cuff',j:1,s:'Pcs'},{n:'Fentanyl Citrate Inj 100 mcg/2ml',j:2,s:'Ampul'},{n:'Guedel Airways Size 2 Hijau',j:1,s:'Pcs'},{n:'Head Camera Cover',j:1,s:'Pcs'},{n:'Ibmed Gel Lidocain 11 ml',j:1,s:'Pcs'},{n:'Ibuprofen Tab (Post Op)',j:10,s:'Tab'},{n:'Infusion Set w/ Y Injection',j:1,s:'Set'},{n:'Innoq Bacterial/Viral Filter Adult HMEF',j:1,s:'Pcs'},{n:'Ketorolac Inj (Post Op)',j:9,s:'Ampul'},{n:'Ketorolac Injeksi 30 mg/ml',j:1,s:'Ampul'},{n:'Leukomed IV Film',j:1,s:'Pcs'},{n:'Levofloxacin Tab (Post Op)',j:5,s:'Tab'},{n:'Lidocain 2% 2 ml',j:2,s:'Ampul'},{n:'Maxon 1 GS-24 TGMM573L 150cm (Loop)',j:1,s:'Dos'},{n:'Midazolam HCl Inj 1mg/ml',j:1,s:'Ampul'},{n:'Nasal Canula Adult',j:1,s:'Pcs'},{n:'Neostigmine Methylsulfate 0,5mg/ml Inj',j:2,s:'Ampul'},{n:'NGT',j:1,s:'Pcs'},{n:'Omeprazole 40 mg Inj (Post Op)',j:2,s:'Vial'},{n:'Omeprazole Kapsul 20 mg (Post Op)',j:10,s:'Kapsul'},{n:'Ondansetron 2mg/ml 2ml Injeksi',j:1,s:'Ampul'},{n:'Paracetamol Infus (Post Op)',j:3,s:'Flas'},{n:'Paracetamol Infus 1000mg/100ml',j:1,s:'Flas'},{n:'Polysafety IV Catheter 18G',j:2,s:'Pcs'},{n:'Propofol Inj 1%',j:1,s:'Vial'},{n:'Rocuronium Bromide Inj 10mg/ml',j:2,s:'Vial'},{n:'Scalpel Blades No 11',j:1,s:'Pcs'},{n:'Sevoflurane 250ml',j:40,s:'ml'},{n:'Sound Reach',j:0.1,s:'Pcs'},{n:'Stomach Tube 18 FR',j:1,s:'Pcs'},{n:'Suction Catheter Onemed CH 12',j:1,s:'Pcs'},{n:'Suction Connecting Tube',j:2,s:'Pcs'},{n:'Sulfas Atropin 0,25 mg 1 ml',j:2,s:'Ampul'},{n:'Three Way SC LL (10cm)',j:1,s:'Pcs'},{n:'Tip Catheter DS 50 CT',j:1,s:'Pcs'},{n:'Tramadol Inj 50mg/ml Amp 2ml',j:1,s:'Ampul'},{n:'Trocar Tentatif 5/10 mm',j:1,s:'Set'},{n:'Underpad Non Steril 60 x 90 cm',j:1,s:'Pcs'},{n:'Vicryl Plus Suture 3-0 VCP311H',j:1,s:'Dos'}]},
+
+  {id:3,nama:'Fistulektomi',kat:'Bedah Digestif',
+   obat:[],
+   bmhp:[{n:'Adult Rem Polyhesive II E7507',j:1,s:'Pcs'},{n:'Alcohol Swab',j:3,s:'Pcs'},{n:'Alphamed Pencil Standard Biru',j:1,s:'Pcs'},{n:'Apron One',j:3,s:'Pcs'},{n:'Asam Tranexamat 500 mg Inj 5 ml',j:2,s:'Ampul'},{n:'Blue Sensor R-OO-S',j:3,s:'Pcs'},{n:'Ceftriaxone Inj (Post Op)',j:6,s:'Vial'},{n:'Compact Breathing System Adult 1,5M',j:1,s:'Pcs'},{n:'Dexamethasone Inj 5mg/ml',j:2,s:'Ampul'},{n:'Disp Syringe 10 cc Nipro',j:2,s:'Pcs'},{n:'Disp Syringe 3 cc Nipro',j:2,s:'Pcs'},{n:'Disp Syringe 5 cc Nipro',j:1,s:'Pcs'},{n:'Ecosol NaCl 0,9% 100 ml',j:1,s:'Kolf'},{n:'Ecosol Ringer Lactate 500 ml',j:2,s:'Kolf'},{n:'Ephédrin 50 mg/ml',j:1,s:'Ampul'},{n:'Fentanyl Citrate Inj 100 mcg/2ml',j:2,s:'Ampul'},{n:'Folley Catheter 2 Way Gold CH 16',j:1,s:'Pcs'},{n:'Guedel Airways Size 2 Hijau',j:1,s:'Pcs'},{n:'Ibmed Gel Lidocain 11 ml',j:2,s:'Pcs'},{n:'Ibuprofen Tab (Post Op)',j:10,s:'Tab'},{n:'Infusion Set w/ Y Injection',j:1,s:'Set'},{n:'Innoq Bacterial/Viral Filter Adult HMEF',j:1,s:'Pcs'},{n:'Ketamin Hydrochloride Inj 100 mg/ml',j:0.2,s:'Vial'},{n:'Ketorolac Inj (Post Op)',j:9,s:'Ampul'},{n:'Ketorolac Injeksi 30 mg/ml',j:1,s:'Ampul'},{n:'Leukomed IV Film',j:1,s:'Pcs'},{n:'Levofloxacin Tab (Post Op)',j:5,s:'Tab'},{n:'Lidocain 2% 2 ml',j:2,s:'Ampul'},{n:'Midazolam HCl Inj 1mg/ml',j:1,s:'Ampul'},{n:'Nasal Canula Adult',j:1,s:'Pcs'},{n:'Neostigmine Methylsulfate 0,5mg/ml Inj',j:2,s:'Ampul'},{n:'Omeprazole 40 mg Inj (Post Op)',j:2,s:'Vial'},{n:'Omeprazole Kapsul 20 mg (Post Op)',j:10,s:'Kapsul'},{n:'Ondansetron 2mg/ml 2ml Injeksi',j:1,s:'Ampul'},{n:'Onemed Soft Pad',j:1,s:'Pcs'},{n:'Paracetamol Infus (Post Op)',j:3,s:'Flas'},{n:'Paracetamol Infus 1000mg/100ml',j:1,s:'Flas'},{n:'Polysafety IV Catheter 18G',j:4,s:'Pcs'},{n:'Prolene 1 W742 RB/TP',j:2,s:'Dos'},{n:'Propofol Inj 1%',j:1,s:'Vial'},{n:'Reinforced ETT w/ Intubating Stylet No 7.0',j:1,s:'Pcs'},{n:'Rocuronium Bromide Inj 10mg/ml',j:2,s:'Vial'},{n:'Sevoflurane 250ml',j:40,s:'ml'},{n:'Suction Catheter Onemed CH 12',j:1,s:'Pcs'},{n:'Sulfas Atropin 0,25 mg 1 ml',j:2,s:'Ampul'},{n:'Tampon Equispon 8XD3',j:1,s:'Pcs'},{n:'Three Way SC LL (10cm)',j:1,s:'Pcs'},{n:'Tramadol Inj 50mg/ml 2ml',j:1,s:'Ampul'},{n:'Urobag 2000 Steril Onemed',j:1,s:'Pcs'},{n:'Vicryl Plus Suture 3-0 VCP311H',j:1,s:'Dos'}]},
+
+  // ── KEBIDANAN ───────────────────────────────────────────────────────────────
+  {id:4,nama:'Sectio Caesarea (SC)',kat:'Kebidanan',
+   obat:[],
+   bmhp:[{n:'Aesculap No 24',j:1,s:'Pcs'},{n:'Alkohol Swab 70% (Anestesi)',j:8,s:'Pcs'},{n:'Apron Film White',j:3,s:'Pcs'},{n:'Asam Mefenamat (Post Op)',j:10,s:'Tab'},{n:'Asam Traneksamat Inj 500mg/5ml (Anestesi)',j:2,s:'Ampul'},{n:'Asering 500 ml (Anestesi)',j:2,s:'Kolf'},{n:'Blood Transfusion Set Otsuka (Anestesi)',j:2,s:'Set'},{n:'Canula Nasal Oxygen Adult',j:1,s:'Pcs'},{n:'Canula Nasal Oxygen Adult (Anestesi)',j:2,s:'Pcs'},{n:'Cathejel 10g Jelly 2% (Anestesi)',j:1,s:'Pcs'},{n:'Cefazolin 1 Gm Inj',j:2,s:'Vial'},{n:'Copper-T IUD Andalan Cu 380A',j:1,s:'Pcs'},{n:'Dexamethasone Inj 5mg/ml (Anestesi)',j:2,s:'Ampul'},{n:'Discofix Three Way B Braun',j:1,s:'Pcs'},{n:'Electrode Dewasa HR-OP55 (Anestesi)',j:5,s:'Pcs'},{n:'Ephedrine Inj 50mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Extension Tube 4 B Braun (Anestesi)',j:1,s:'Pcs'},{n:'Foley Catheter 2 Way No 16',j:1,s:'Pcs'},{n:'Hypafix 30 cm',j:30,s:'cm'},{n:'Kasa Besar Steril 10 x 12 isi 4 Lembar ISP',j:5,s:'Dos'},{n:'Ketorolac Inj 30mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Leukomed IV Film',j:1,s:'Pcs'},{n:'Leukomed IV Film E Care 6x7 cm (Anestesi)',j:2,s:'Pcs'},{n:'Lidocain Inj 2%/2ml (Anestesi)',j:2,s:'Ampul'},{n:'Marcain Spinal Heavy 4 ml 0,5% (Anestesi)',j:1,s:'Ampul'},{n:'Maternity Pad',j:2,s:'Pcs'},{n:'Methergin',j:2,s:'Ampul'},{n:'Midazolam 5 ml Inj 1mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Misoprostol',j:3,s:'Tab'},{n:'NaCl 0,9% Ecosol 500 ml',j:2,s:'Kolf'},{n:'Oxytocyn 10 IU/ml',j:6,s:'Ampul'},{n:'Pencil Diathermi Bipolar E2516H',j:1,s:'Pcs'},{n:'PGA 1 HR 48',j:2,s:'Dos'},{n:'PGA 2-0',j:1,s:'Dos'},{n:'PGA 3-0',j:1,s:'Dos'},{n:'Pronalges Supp 100 mg',j:1,s:'Pcs'},{n:'Propofol (Fresofol) 20ml (Anestesi)',j:1,s:'Vial'},{n:'Ranitidin Inj 50mg/2ml (Anestesi)',j:1,s:'Ampul'},{n:'Rem Polyhesive Adult E7507',j:1,s:'Pcs'},{n:'Sarung Tangan Non Steril',j:10,s:'Pcs'},{n:'Sarung Tangan Steril',j:5,s:'Pcs'},{n:'Spinocan No 25 (Anestesi)',j:1,s:'Pcs'},{n:'Spinocan No 27 (Anestesi)',j:1,s:'Pcs'},{n:'Spuit 1 cc Tuberculin',j:1,s:'Pcs'},{n:'Spuit 10 cc Terumo (Anestesi)',j:4,s:'Pcs'},{n:'Spuit 3 cc Nipro (Anestesi)',j:5,s:'Pcs'},{n:'Spuit 5 cc Nipro (Anestesi)',j:5,s:'Pcs'},{n:'Suction Catheter No 8',j:1,s:'Pcs'},{n:'Suction Connecting Tube',j:1,s:'Pcs'},{n:'Sulfas Ferosus (Post Op)',j:10,s:'Tab'},{n:'Surgical Gown With Set In Sleeve L (Meditech)',j:4,s:'Set'},{n:'Terramycin Opthalmic 3,5g',j:1,s:'Tube'},{n:'Transofix',j:1,s:'Pcs'},{n:'Umbilical Cord Clamp',j:1,s:'Pcs'},{n:'Underpad',j:1,s:'Pcs'},{n:'Urine Bag With Hanger',j:1,s:'Pcs'},{n:'Vasofix Safety 18 (Anestesi)',j:3,s:'Pcs'},{n:'Vitamin K3 Solution 10mg/ml',j:1,s:'Ampul'},{n:'Water For Injection 25 ml (Anestesi)',j:3,s:'Ampul'},{n:'Water for Irrigation Otsuka 1000 ml',j:1,s:'Flas'}]},
+
+  {id:5,nama:'Laparoscopy Kebidanan',kat:'Kebidanan',
+   obat:[],
+   bmhp:[{n:'Adult Corrugated Tubing Y Connector (Anestesi)',j:1,s:'Pcs'},{n:'Aesculap No 24',j:1,s:'Pcs'},{n:'Alkohol Swab 70% (Anestesi)',j:5,s:'Pcs'},{n:'Apron Film White',j:3,s:'Pcs'},{n:'Asam Mefenamat (Post Op)',j:10,s:'Tab'},{n:'Asam Traneksamat Inj 500mg/5ml (Anestesi)',j:2,s:'Ampul'},{n:'Asering 500 ml (Anestesi)',j:3,s:'Kolf'},{n:'Bacterial Filter Innoq (Anestesi)',j:1,s:'Pcs'},{n:'Betadine',j:200,s:'ml'},{n:'Blood Transfusion Set Otsuka (Anestesi)',j:2,s:'Set'},{n:'Canula Nasal Oxygen Adult',j:1,s:'Pcs'},{n:'Catapres Inj 0,15mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Cathejel 10g Jelly 2% (Anestesi)',j:1,s:'Pcs'},{n:'Catheter Tip 60 cc Terumo (Anestesi)',j:1,s:'Pcs'},{n:'Cefazolin 1 Gm Inj',j:2,s:'Vial'},{n:'Dexamethasone Inj 5mg/ml (Anestesi)',j:2,s:'Ampul'},{n:'Discofix Three Way B Braun',j:1,s:'Pcs'},{n:'Electrode Dewasa HR-OP55 (Anestesi)',j:5,s:'Pcs'},{n:'Elvacryl 2-0',j:1,s:'Dos'},{n:'Elvamono 1-0',j:1,s:'Dos'},{n:'Ephedrine Inj 50mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'ETT no 6.5/7/7.5/8 (Anestesi)',j:1,s:'Pcs'},{n:'Extension Tube 4 B Braun (Anestesi)',j:1,s:'Pcs'},{n:'Feeding Tube No 5 120cm JMS',j:1,s:'Pcs'},{n:'Foley Catheter 2 Way No 16',j:1,s:'Pcs'},{n:'Formalin Buffer',j:1,s:'Botol'},{n:'Gelofusine 500 ml (Anestesi)',j:1,s:'Flas'},{n:'Guedel (Anestesi)',j:1,s:'Pcs'},{n:'Harmonik (reuse 1/4)',j:1,s:'Pcs'},{n:'Kasa Besar Steril 10 x 12 isi 4 Lembar ISP',j:3,s:'Dos'},{n:'Ketamin (Anestesi)',j:1,s:'Vial'},{n:'Ketorolac Inj 30mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Leukomed IV Film',j:1,s:'Pcs'},{n:'Lidocain Inj 2%/2ml (Anestesi)',j:2,s:'Ampul'},{n:'LO Bag',j:1,s:'Pcs'},{n:'Marcain Spinal Heavy 4 ml 0,5% (Anestesi)',j:1,s:'Ampul'},{n:'Midazolam 5 ml Inj 1mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Morfin (Anestesi)',j:0.2,s:'Ampul'},{n:'NaCl 0,9% Ecosol 500 ml',j:2,s:'Kolf'},{n:'Neostigmin (Anestesi)',j:4,s:'Ampul'},{n:'NGT No 16 Terumo (Anestesi)',j:1,s:'Pcs'},{n:'Ondansetron 4mg/2ml (Anestesi)',j:1,s:'Ampul'},{n:'Opsite',j:4,s:'Pcs'},{n:'Paracetamol (Anestesi)',j:1,s:'Flas'},{n:'Pencil Diathermi Bipolar E2516H',j:1,s:'Pcs'},{n:'Pronalges Supp 100 mg',j:1,s:'Pcs'},{n:'Propofol (Fresofol) 20ml (Anestesi)',j:1,s:'Vial'},{n:'Ranitidin Inj 50mg/2ml (Anestesi)',j:1,s:'Ampul'},{n:'Rem Polyhesive Adult E7507',j:1,s:'Pcs'},{n:'Ringer Lactate 500 ml',j:2,s:'Kolf'},{n:'Rocuronium (Anestesi)',j:2,s:'Vial'},{n:'Sarung Tangan Non Steril',j:10,s:'Pcs'},{n:'Sarung Tangan Steril',j:5,s:'Pcs'},{n:'Sevoflurane (Anestesi)',j:50,s:'ml'},{n:'Spinocan No 25 (Anestesi)',j:1,s:'Pcs'},{n:'Spinocan No 27 (Anestesi)',j:1,s:'Pcs'},{n:'Spuit 10 cc Terumo',j:5,s:'Pcs'},{n:'Spuit 20 cc Terumo',j:1,s:'Pcs'},{n:'Spuit 3 cc Terumo',j:5,s:'Pcs'},{n:'Spuit 5 cc Terumo',j:5,s:'Pcs'},{n:'Suction Catheter No 12 Cosmomed (Anestesi)',j:1,s:'Pcs'},{n:'Suction Connecting Tube Yankeur (Anestesi)',j:1,s:'Pcs'},{n:'Sulfas Atropin (Anestesi)',j:4,s:'Ampul'},{n:'Supratul / Cuticell',j:1,s:'Pcs'},{n:'Surgical Gown With Set In Sleeve L (Meditech)',j:4,s:'Set'},{n:'Tramadol 100mg/2ml (Anestesi)',j:1,s:'Ampul'},{n:'Transofix',j:1,s:'Pcs'},{n:'Trocar 10 (reuse 1/4)',j:1,s:'Pcs'},{n:'Trocar 5 (reuse 1/4)',j:3,s:'Pcs'},{n:'Underpad',j:1,s:'Pcs'},{n:'Urine Bag With Hanger',j:1,s:'Pcs'},{n:'Vasofix Safety 18 (Anestesi)',j:2,s:'Pcs'},{n:'Water For Injection 25 ml (Anestesi)',j:2,s:'Ampul'},{n:'Water for Irrigation Otsuka 1000 ml',j:1,s:'Flas'}]},
+
+  // ── TINDAKAN LAIN (tetap ada sebagai placeholder) ──────────────────────────
+  {id:6,nama:'Tindakan Odontektomi',kat:'Bedah Mulut',
+   obat:[],
+   bmhp:[{n:'Abocath No. 20',j:1,s:'Pcs'},{n:'Benang Silk 3-0',j:1,s:'Dos'},{n:'Handscoen No. 7',j:1,s:'Pcs'},{n:'Infus set makro',j:1,s:'Set'},{n:'Kassa steril 5x5',j:1,s:'Dos'},{n:'Spuit 3cc',j:4,s:'Pcs'},{n:'Spuit 5cc',j:2,s:'Pcs'},{n:'Suction tip Yankauer',j:1,s:'Pcs'}]},
+  {id:7,nama:'Tindakan TURP (Reseksi Prostat Transuretra)',kat:'Urologi',
+   obat:[],
+   bmhp:[{n:'Betadine solution',j:1,s:'Botol'},{n:'Handscoen No. 7',j:2,s:'Pcs'},{n:'Infus set makro',j:3,s:'Set'},{n:'Kassa steril 10x10',j:1,s:'Dos'},{n:'Kateter Folley No. 18',j:1,s:'Pcs'},{n:'Spuit 10cc',j:2,s:'Pcs'},{n:'Spuit 3cc',j:3,s:'Pcs'},{n:'Urobag 2000ml',j:1,s:'Pcs'}]},
+  {id:8,nama:'Tindakan Kuretase',kat:'Ginekologi',
+   obat:[],
+   bmhp:[{n:'Abocath No. 20',j:1,s:'Pcs'},{n:'Betadine solution',j:1,s:'Botol'},{n:'Handscoen No. 7',j:1,s:'Pcs'},{n:'Infus set makro',j:1,s:'Set'},{n:'Kassa steril 5x5',j:1,s:'Dos'},{n:'Kateter Folley No. 16',j:1,s:'Pcs'},{n:'Spuit 10cc',j:2,s:'Pcs'},{n:'Spuit 3cc',j:3,s:'Pcs'}]},
+];
+
+// ── TAMBAHAN: UROLOGI ───────────────────────────────────────────────────────
+DATA.push(
+  {id:101,nama:'TUR-P (Transurethral Resection Prostate) — Anestesi Spinal',kat:'Urologi',obat:[],bmhp:[{n:'Aqua For Inj 25ml',j:1,s:'Ampul'},{n:'Blood Set',j:2,s:'Set'},{n:'Blue Sensor R-OO-S',j:3,s:'Pcs'},{n:'Bupivakain Heavy Inj 0,5%',j:1,s:'Ampul'},{n:'Ceftriaxone (Post Op)',j:6,s:'Vial'},{n:'Disp Syringe 10 cc Nipro',j:1,s:'Pcs'},{n:'Disp Syringe 3 cc Nipro',j:2,s:'Pcs'},{n:'Disp Syringe 5 cc Nipro',j:1,s:'Pcs'},{n:'Fentanyl Citrate Inj 100 mcg/2ml',j:1,s:'Ampul'},{n:'Folley Catheter 3 Way Gold CH 24',j:1,s:'Pcs'},{n:'Ibmed Gel Lidocain 11 ml',j:1,s:'Pcs'},{n:'Ibuprofen Tab (Post Op)',j:10,s:'Tab'},{n:'Ketorolak Inj (Post Op)',j:5,s:'Ampul'},{n:'Ketorolak Inj 30mg/ml',j:1,s:'Ampul'},{n:'Levofloxacin Tab (Post Op)',j:5,s:'Tab'},{n:'Midazolam HCl Inj 1mg/ml',j:1,s:'Ampul'},{n:'NaCl 0,9% 100ml',j:1,s:'Kolf'},{n:'NaCl 0,9% 500ml',j:45,s:'Kolf'},{n:'Nasal Canula Adult',j:2,s:'Pcs'},{n:'Ondansetron Inj 4mg/2ml',j:1,s:'Ampul'},{n:'Onemed Soft Pad',j:1,s:'Pcs'},{n:'Paracetamol Infus 1000mg/100ml',j:1,s:'Flas'},{n:'Polifix 10 cm x 5 cm',j:0.2,s:'Rol'},{n:'Ranitidin Tab (Post Op)',j:6,s:'Tab'},{n:'Resection Electrode Loop 24 Fr 0,2 Wire',j:0.2,s:'Pcs'},{n:'Ringer Lactate 500ml',j:2,s:'Kolf'},{n:'Spinocan No 27',j:1,s:'Pcs'},{n:'Surgical Connecting Tube 2 Funnel',j:2,s:'Pcs'},{n:'Surgical Gown w/ 2 pcs Hand Towels Size XL',j:3,s:'Set'},{n:'Three Way SC LL (10cm)',j:1,s:'Pcs'},{n:'Tip Catheter DS 50 CT',j:1,s:'Pcs'},{n:'Urobag 2000 Steril Onemed',j:2,s:'Pcs'}]},
+  {id:102,nama:'Uretroplasty — Anestesi Umum',kat:'Urologi',obat:[],bmhp:[{n:'Alphamed Pencil Standard Biru',j:1,s:'Pcs'},{n:'Apron One',j:4,s:'Pcs'},{n:'Atracurium Besylate Inj 10mg/ml',j:1,s:'Ampul'},{n:'Blue Sensor R-OO-S',j:3,s:'Pcs'},{n:'Cefixime Tab (Post Op)',j:10,s:'Tab'},{n:'Cefotaxim 1000 mg',j:2,s:'Vial'},{n:'Compact Breathing System Adult 1,5M',j:1,s:'Pcs'},{n:'Disp Syringe 1 cc Tuberculin',j:1,s:'Pcs'},{n:'Disp Syringe 10 cc Nipro',j:6,s:'Pcs'},{n:'Disp Syringe 3 cc Nipro',j:3,s:'Pcs'},{n:'Disp Syringe 5 cc Nipro',j:1,s:'Pcs'},{n:'Double Spike',j:1,s:'Pcs'},{n:'Elastomul Haft 10 cm x 4 m',j:1,s:'Pcs'},{n:'Endotracheal Tube No 6 Cuff',j:1,s:'Pcs'},{n:'Equispon 80x50x10 mm',j:1,s:'Pcs'},{n:'Erlamycetin Eye Oint',j:1,s:'Tube'},{n:'Fentanyl Citrate Inj 100 mcg/2ml',j:2,s:'Ampul'},{n:'Guedel Airways Size 2 Hijau',j:1,s:'Pcs'},{n:'Ibuprofen Syr (Post Op)',j:1,s:'Botol'},{n:'Ketamin HCl Inj 100 mg/ml',j:0.2,s:'Vial'},{n:'Leukomed Film',j:2,s:'Pcs'},{n:'Lidocain 2% 2 ml',j:3,s:'Ampul'},{n:'Nasal Canula Adult',j:1,s:'Pcs'},{n:'Neostigmine Methylsulfate 0,5mg/ml',j:2,s:'Ampul'},{n:'Ondansetron Inj 4mg/2ml',j:1,s:'Ampul'},{n:'Paracetamol Infus (Post Op)',j:5,s:'Flas'},{n:'Paracetamol Infus 1000mg/100ml',j:1,s:'Flas'},{n:'PDS II 5/0',j:1,s:'Dos'},{n:'PDS II 6/0',j:1,s:'Dos'},{n:'Polifix 10 cm x 5 cm',j:0.2,s:'Rol'},{n:'Polysafety IV Catheter 22G',j:1,s:'Pcs'},{n:'Prolene 4/0 W8557',j:1,s:'Dos'},{n:'Propofol Inj 1%',j:1,s:'Vial'},{n:'Scalpel Blades No 15',j:1,s:'Pcs'},{n:'Sevoflurane 250ml',j:100,s:'ml'},{n:'Silikon Catheter 10fr 2 Way',j:1,s:'Pcs'},{n:'Suction Catheter Onemed CH 10',j:1,s:'Pcs'},{n:'Sulfas Atropin 0,25 mg 1 ml',j:2,s:'Ampul'},{n:'Surgical Connecting Tube 2 Funnel',j:2,s:'Pcs'},{n:'Surgical Gown w/ 2 pcs Hand Towels Size L',j:4,s:'Set'},{n:'T-Silk 2-0 Cutting S34',j:1,s:'Dos'},{n:'Tip Catheter DS 50 CT',j:1,s:'Pcs'},{n:'Urobag 2000 Steril Onemed',j:1,s:'Pcs'},{n:'Vicryl Plus Suture 4-0 VCP310H',j:2,s:'Dos'},{n:'Wing Needle No 21',j:1,s:'Pcs'}]},
+  {id:103,nama:'Varikokelektomi — Anestesi Umum',kat:'Urologi',obat:[],bmhp:[{n:'AC Swab',j:3,s:'Pcs'},{n:'Adult Rem Polyhesive II E7507',j:1,s:'Pcs'},{n:'Alphamed Pencil Standard Biru',j:1,s:'Pcs'},{n:'Apron One',j:3,s:'Pcs'},{n:'Aqua For Inj 25ml',j:1,s:'Ampul'},{n:'Atracurium Besylate Inj 10mg/ml',j:1,s:'Ampul'},{n:'Blue Sensor R-OO-S',j:3,s:'Pcs'},{n:'Ceftriaxone (Post Op)',j:2,s:'Vial'},{n:'Dexamethasone Amp 5 mg',j:2,s:'Ampul'},{n:'Disp Syringe 10 cc Nipro',j:4,s:'Pcs'},{n:'Disp Syringe 5 cc Nipro',j:2,s:'Pcs'},{n:'Double Spike',j:1,s:'Pcs'},{n:'Equitamp Standard 5 x 7,5 cm',j:1,s:'Pcs'},{n:'Feeding Tube FR 5 100 cm',j:1,s:'Pcs'},{n:'Guedel Airways Size 2 Hijau',j:1,s:'Pcs'},{n:'Ibuprofen Tab (Post Op)',j:10,s:'Tab'},{n:'Leukomed IV Film 6 x 8 cm',j:1,s:'Pcs'},{n:'Levofloxacin Tab (Post Op)',j:5,s:'Tab'},{n:'Mersilk 2/0 13 x 60 cm W213',j:4,s:'Dos'},{n:'NaCl 0,9% 100ml',j:1,s:'Kolf'},{n:'Nasal Canula Adult',j:1,s:'Pcs'},{n:'Neostigmine Methylsulfate 0,5mg/ml',j:2,s:'Ampul'},{n:'Ondansetron Inj 4mg/2ml',j:1,s:'Ampul'},{n:'Paracetamol Infus 1000mg/100ml',j:1,s:'Flas'},{n:'Polysafety IV Catheter 20G',j:1,s:'Pcs'},{n:'Ranitidin Tab (Post Op)',j:6,s:'Tab'},{n:'Scalpel Blades No 15',j:1,s:'Pcs'},{n:'Suction Catheter Onemed CH 12',j:1,s:'Pcs'},{n:'Sulfas Atropin 0,25 mg 1 ml',j:2,s:'Ampul'},{n:'Venflon Pro Safety IV Cannula 18G',j:1,s:'Pcs'},{n:'Vicryl Plus Suture 3-0 VCP311H',j:2,s:'Dos'}]},
+  {id:104,nama:'Hidrokelektomi — Anestesi Spinal',kat:'Urologi',obat:[],bmhp:[{n:'AC Swab',j:2,s:'Pcs'},{n:'Alphamed Pencil Standard Biru',j:1,s:'Pcs'},{n:'Apron One',j:5,s:'Pcs'},{n:'Blue Sensor R-OO-S',j:3,s:'Pcs'},{n:'Bupivakain Heavy Inj 0,5%',j:1,s:'Ampul'},{n:'Clonidin Ampul 150 mcg/ml',j:1,s:'Ampul'},{n:'Disp Syringe 10 cc Nipro',j:2,s:'Pcs'},{n:'Disp Syringe 3 cc Nipro',j:1,s:'Pcs'},{n:'Disp Syringe 5 cc Nipro',j:1,s:'Pcs'},{n:'Double Spike',j:1,s:'Pcs'},{n:'Folley Catheter 2 Way Gold CH 18',j:1,s:'Pcs'},{n:'Framycetin Sulfate 1% (10 cm x 10 cm)',j:1,s:'Pcs'},{n:'Ibuprofen Tab (Post Op)',j:10,s:'Tab'},{n:'Ketamin HCl Inj 100 mg/ml',j:0.2,s:'Vial'},{n:'Ketorolak Inj 30mg/ml',j:1,s:'Ampul'},{n:'Levofloxacin Tab (Post Op)',j:5,s:'Tab'},{n:'Lidocain 2% 2 ml',j:2,s:'Ampul'},{n:'NaCl 0,9% 500ml',j:1,s:'Kolf'},{n:'Nasal Canula Adult',j:1,s:'Pcs'},{n:'Omeprazole Inj 40 mg',j:1,s:'Vial'},{n:'Ondansetron Inj 4mg/2ml',j:1,s:'Ampul'},{n:'Paracetamol Infus 1000mg/100ml',j:1,s:'Flas'},{n:'Polysorb 2/0 75cm',j:3,s:'Dos'},{n:'Ranitidin Tab (Post Op)',j:6,s:'Tab'},{n:'Rocuronium Bromide Inj 10mg/ml',j:1,s:'Vial'},{n:'Scalpel Blades No 15',j:1,s:'Pcs'},{n:'Silk 3/0 HR 27 75cm',j:1,s:'Dos'},{n:'Spinocan No 27',j:1,s:'Pcs'},{n:'Suction Catheter Onemed CH 12',j:1,s:'Pcs'},{n:'Surgical Clipper Blade Assembly 96',j:1,s:'Pcs'},{n:'Surgical Connecting Tube 2 Funnel',j:2,s:'Pcs'},{n:'Surgical Gown w/ 2 pcs Hand Towels Size L',j:4,s:'Set'},{n:'Urobag 2000 Steril Onemed',j:1,s:'Pcs'}]},
+  {id:105,nama:'Orkidopeksi (Open) — Anestesi Spinal',kat:'Urologi',obat:[],bmhp:[{n:'AC Swab',j:2,s:'Pcs'},{n:'Apron One',j:5,s:'Pcs'},{n:'Blue Sensor R-OO-S',j:3,s:'Pcs'},{n:'Bupivakain Heavy Inj 0,5%',j:1,s:'Ampul'},{n:'Cefixime Tab (Post Op)',j:10,s:'Tab'},{n:'Clonidin Ampul 150 mcg/ml',j:1,s:'Ampul'},{n:'Disp Syringe 10 cc Nipro',j:2,s:'Pcs'},{n:'Disp Syringe 3 cc Nipro',j:1,s:'Pcs'},{n:'Disp Syringe 5 cc Nipro',j:1,s:'Pcs'},{n:'Double Spike',j:1,s:'Pcs'},{n:'Framycetin Sulfate 1% (10 cm x 10 cm)',j:1,s:'Pcs'},{n:'Ibuprofen Tab (Post Op)',j:10,s:'Tab'},{n:'Ketamin HCl Inj 100 mg/ml',j:0.2,s:'Vial'},{n:'Ketorolak Inj 30mg/ml',j:1,s:'Ampul'},{n:'Lidocain 2% 2 ml',j:2,s:'Ampul'},{n:'NaCl 0,9% 500ml',j:1,s:'Kolf'},{n:'Nasal Canula Adult',j:1,s:'Pcs'},{n:'Omeprazole Inj 40 mg',j:1,s:'Vial'},{n:'Ondansetron Inj 4mg/2ml',j:1,s:'Ampul'},{n:'Paracetamol Infus 1000mg/100ml',j:1,s:'Flas'},{n:'Polysorb 2/0 75cm',j:3,s:'Dos'},{n:'Ranitidin Tab (Post Op)',j:6,s:'Tab'},{n:'Rocuronium Bromide Inj 10mg/ml',j:1,s:'Vial'},{n:'Scalpel Blades No 15',j:1,s:'Pcs'},{n:'Silk 3/0 HR 27 75cm',j:1,s:'Dos'},{n:'Spinocan No 27',j:1,s:'Pcs'},{n:'Suction Catheter Onemed CH 12',j:1,s:'Pcs'},{n:'Surgical Clipper Blade Assembly 96',j:1,s:'Pcs'},{n:'Surgical Connecting Tube 2 Funnel',j:2,s:'Pcs'},{n:'Surgical Gown w/ 2 pcs Hand Towels Size L',j:4,s:'Set'},{n:'Urobag 2000 Steril Onemed',j:1,s:'Pcs'},{n:'Vicryl 3/0 (Post Op)',j:2,s:'Dos'}]},
+  {id:106,nama:'Biopsi Prostat — Anestesi Spinal',kat:'Urologi',obat:[],bmhp:[{n:'Apron One',j:5,s:'Pcs'},{n:'Blue Sensor R-OO-S',j:3,s:'Pcs'},{n:'Core Tissue Biopsy Needle 18G 25 cm Bard Magnum',j:1,s:'Pcs'},{n:'Disp Syringe 10 cc Nipro',j:2,s:'Pcs'},{n:'Disp Syringe 3 cc Nipro',j:1,s:'Pcs'},{n:'Disp Syringe 5 cc Nipro',j:1,s:'Pcs'},{n:'Fentanyl Citrate Inj 100 mcg/2ml',j:1,s:'Ampul'},{n:'Folley Catheter 2 Way Gold CH 18',j:1,s:'Pcs'},{n:'Ibuprofen Tab (Post Op)',j:10,s:'Tab'},{n:'Kondom Sutra',j:1,s:'Pcs'},{n:'Leukomed IV Film 6 x 8 cm',j:1,s:'Pcs'},{n:'Levofloxacin Tab (Post Op)',j:5,s:'Tab'},{n:'Lidocain 2% 2 ml',j:2,s:'Ampul'},{n:'Marcain Spinal 0,5% Heavy 4 ml',j:1,s:'Ampul'},{n:'Metoclopramide HCl Inj 5mg/ml',j:1,s:'Ampul'},{n:'NaCl 0,9% 500ml',j:1,s:'Kolf'},{n:'Nasal Canula Adult',j:1,s:'Pcs'},{n:'Ondansetron Inj 4mg/2ml',j:2,s:'Ampul'},{n:'Onemed Soft Pad',j:1,s:'Pcs'},{n:'Polifix 10 cm x 5 cm',j:0.1,s:'Rol'},{n:'Ranitidin Tab (Post Op)',j:6,s:'Tab'},{n:'Spinocan No 27',j:1,s:'Pcs'},{n:'Three Way SC LL (10cm)',j:1,s:'Pcs'},{n:'Tramadol Inj 50mg/ml Amp 2ml',j:1,s:'Ampul'},{n:'Urobag 2000 Steril Onemed',j:1,s:'Pcs'}]},
+  {id:107,nama:'URS + Insersi DJ Stent — Anestesi Umum',kat:'Urologi',obat:[],bmhp:[{n:'Apron One',j:4,s:'Pcs'},{n:'Aqua For Inj 25ml',j:1,s:'Ampul'},{n:'Asam Traneksamat 100 mg/ml 5 ml',j:1,s:'Ampul'},{n:'Blue Sensor R-OO-S',j:3,s:'Pcs'},{n:'Chroma Foley Catheter 2 Way CH 14',j:1,s:'Pcs'},{n:'Compact Breathing System Adult 1,5M',j:1,s:'Pcs'},{n:'Dexamethasone Amp 5 mg',j:1,s:'Ampul'},{n:'Disp Syringe 10 cc Nipro',j:2,s:'Pcs'},{n:'Disp Syringe 5 cc Nipro',j:2,s:'Pcs'},{n:'Disp Syringe 50cc LS',j:1,s:'Pcs'},{n:'DJ Stent Urotech',j:1,s:'Pcs'},{n:'Ephédrine Inj 50mg/ml',j:1,s:'Ampul'},{n:'Fentanyl Citrate Inj 100 mcg/2ml',j:1,s:'Ampul'},{n:'Folley Catheter 2 Way Gold CH 18',j:1,s:'Pcs'},{n:'Framycetin Sulfate 1% (10 cm x 10 cm)',j:1,s:'Pcs'},{n:'Ibmed Gel Lidocain 11 ml',j:3,s:'Pcs'},{n:'Ibuprofen Tab (Post Op)',j:10,s:'Tab'},{n:'Infusion Set Dewasa',j:1,s:'Set'},{n:'Innoq Bacterial/Viral Filter Adult HMEF',j:1,s:'Pcs'},{n:'Levofloxacin Tab (Post Op)',j:5,s:'Tab'},{n:'Marcain Spinal 0,5% Heavy 4 ml',j:1,s:'Ampul'},{n:'Midazolam HCl Inj 1mg/ml',j:3,s:'Ampul'},{n:'NaCl 0,9% 100ml',j:1,s:'Kolf'},{n:'Nasal Canula Adult',j:1,s:'Pcs'},{n:'Ondansetron Inj 4mg/2ml',j:1,s:'Ampul'},{n:'Paracetamol Infus 1000mg/100ml',j:1,s:'Flas'},{n:'Phytomenadion Inj 10mg/ml',j:6,s:'Ampul'},{n:'Ranitidin Inj 25mg/ml',j:4,s:'Ampul'},{n:'Ranitidin Tab (Post Op)',j:6,s:'Tab'},{n:'Ringer Lactate 500ml',j:2,s:'Kolf'},{n:'Scalpel Blades No 11',j:1,s:'Pcs'},{n:'Spinocan No 27',j:1,s:'Pcs'},{n:'Sulfas Atropin 0,25 mg 1 ml',j:2,s:'Ampul'},{n:'Surgical Gown w/ 2 pcs Hand Towels XL',j:3,s:'Set'},{n:'Tramadol Inj 50mg/ml Amp 2ml',j:1,s:'Ampul'},{n:'Urobag 2000 Steril Onemed',j:1,s:'Pcs'}]},
+  {id:108,nama:'Sistostomi',kat:'Urologi',obat:[],bmhp:[{n:'Disp Syringe 10 cc Nipro',j:1,s:'Pcs'},{n:'Ibuprofen Tab (Post Op)',j:10,s:'Tab'},{n:'Levofloxacin Tab (Post Op)',j:5,s:'Tab'},{n:'Lidocain 2% 2 ml',j:4,s:'Ampul'},{n:'Nasal Canula Adult',j:1,s:'Pcs'},{n:'Onemed Soft Pad',j:1,s:'Pcs'},{n:'Polifix 10 cm x 5 cm',j:0.2,s:'Rol'},{n:'Ranitidin Tab (Post Op)',j:6,s:'Tab'},{n:'Silicone Catheter 16Fr 2 Way',j:1,s:'Pcs'},{n:'Surgical Gown w/ 2 pcs Hand Towels Size XL',j:2,s:'Set'},{n:'Urobag 2000 Steril Onemed',j:1,s:'Pcs'}]},
+  {id:109,nama:'Nefrektomi Unilateral — Anestesi Spinal',kat:'Urologi',obat:[],bmhp:[{n:'Disp Syringe 10 cc Nipro',j:4,s:'Pcs'},{n:'Framycetin Sulfate 1% (10 cm x 10 cm)',j:1,s:'Pcs'},{n:'Ibuprofen Tab (Post Op)',j:10,s:'Tab'},{n:'KY Jelly',j:1,s:'Tube'},{n:'Levofloxacin Tab (Post Op)',j:5,s:'Tab'},{n:'Lidocain 2% 2 ml',j:15,s:'Ampul'},{n:'Onemed Soft Pad',j:1,s:'Pcs'},{n:'Ranitidin Tab (Post Op)',j:6,s:'Tab'},{n:'Renodrain Nephro 7Fr-10,5Fr',j:1,s:'Pcs'},{n:'Scalpel Blades No 11',j:1,s:'Pcs'},{n:'T-Silk 2-0 Round S25',j:1,s:'Dos'},{n:'Urobag 2000 Steril Onemed',j:1,s:'Pcs'}]},
+  {id:110,nama:'TUR-BT — Anestesi Umum',kat:'Urologi',obat:[],bmhp:[{n:'Aqua For Inj 25ml',j:1,s:'Ampul'},{n:'Blood Set',j:2,s:'Set'},{n:'Blue Sensor R-OO-S',j:3,s:'Pcs'},{n:'Bupivakain Heavy Inj 0,5%',j:1,s:'Ampul'},{n:'Ceftriaxone (Post Op)',j:6,s:'Vial'},{n:'Disp Syringe 10 cc Nipro',j:1,s:'Pcs'},{n:'Disp Syringe 3 cc Nipro',j:2,s:'Pcs'},{n:'Disp Syringe 5 cc Nipro',j:1,s:'Pcs'},{n:'Fentanyl Citrate Inj 100 mcg/2ml',j:1,s:'Ampul'},{n:'Folley Catheter 3 Way Gold CH 24',j:1,s:'Pcs'},{n:'Ibmed Gel Lidocain 11 ml',j:1,s:'Pcs'},{n:'Ibuprofen Tab (Post Op)',j:10,s:'Tab'},{n:'Ketorolak Inj 30mg/ml',j:1,s:'Ampul'},{n:'Levofloxacin Tab (Post Op)',j:5,s:'Tab'},{n:'Midazolam HCl Inj 1mg/ml',j:1,s:'Ampul'},{n:'NaCl 0,9% 100ml',j:1,s:'Kolf'},{n:'NaCl 0,9% 500ml',j:45,s:'Kolf'},{n:'Nasal Canula Adult',j:2,s:'Pcs'},{n:'Ondansetron Inj 4mg/2ml',j:1,s:'Ampul'},{n:'Onemed Soft Pad',j:1,s:'Pcs'},{n:'Paracetamol Infus 1000mg/100ml',j:1,s:'Flas'},{n:'Polifix 10 cm x 5 cm',j:0.2,s:'Rol'},{n:'Ranitidin Tab (Post Op)',j:6,s:'Tab'},{n:'Resection Electrode Loop 24 Fr 0,2 Wire',j:0.2,s:'Pcs'},{n:'Ringer Lactate 500ml',j:2,s:'Kolf'},{n:'Spinocan No 27',j:1,s:'Pcs'},{n:'Surgical Connecting Tube 2 Funnel',j:2,s:'Pcs'},{n:'Surgical Gown w/ 2 pcs Hand Towels Size XL',j:3,s:'Set'},{n:'Three Way SC LL (10cm)',j:1,s:'Pcs'},{n:'Tip Catheter DS 50 CT',j:1,s:'Pcs'},{n:'Urobag 2000 Steril Onemed',j:2,s:'Pcs'}]}
+);
+
+// ── TAMBAHAN: BEDAH MULUT ───────────────────────────────────────────────────
+DATA.push(
+  {id:201,nama:'Odontektomi + Alveoloplasty',kat:'Bedah Mulut',obat:[],bmhp:[{n:'Alcohol Swab (Anestesi)',j:3,s:'Pcs'},{n:'Ampisilin 500mg Oral (Post Op)',j:15,s:'Tab'},{n:'Ampisilin 500mg/vial Intravena (Post Op)',j:2,s:'Vial'},{n:'Apron One',j:3,s:'Pcs'},{n:'Aqua For Inj 25ml (Anestesi)',j:1,s:'Ampul'},{n:'Asam Tranexamat 500 mg Inj (Anestesi)',j:2,s:'Ampul'},{n:'Blue Sensor R-OO-S (Anestesi)',j:3,s:'Pcs'},{n:'Compact Breathing System Adult 1,5M (Anestesi)',j:1,s:'Pcs'},{n:'Decafix 10 cm x 5 m',j:0.2,s:'Rol'},{n:'Decamed T 5 x 7 cm',j:1,s:'Pcs'},{n:'Dexamethasone 0,5mg Oral (Post Op)',j:10,s:'Tab'},{n:'Dexamethasone 5mg Intravena (Post Op)',j:2,s:'Ampul'},{n:'Dexamethasone Inj 5mg/ml (Anestesi)',j:2,s:'Ampul'},{n:'Disp Syringe 10 cc Nipro',j:1,s:'Pcs'},{n:'E Care Surgical Gown Steril Size XL',j:3,s:'Pcs'},{n:'Fentanyl Citrate Inj 100 mcg/2ml (Anestesi)',j:2,s:'Ampul'},{n:'Harum Pencil Couter',j:1,s:'Pcs'},{n:'Ibuprofen 400mg Oral (Post Op)',j:10,s:'Tab'},{n:'Ketorolac 30mg Intravena (Post Op)',j:3,s:'Ampul'},{n:'Lidokain 2% + Epinefrin 1:80.000 Inj 2ml',j:3,s:'Ampul'},{n:'Onemed Soft Pad',j:1,s:'Pcs'},{n:'Propofol Inj 1% (Anestesi)',j:1,s:'Vial'},{n:'Ranitidin 50mg Intravena (Post Op)',j:2,s:'Ampul'},{n:'Reinforced ETT w/ Intubating Stylet No 7.0 (Anestesi)',j:1,s:'Pcs'},{n:'Rocuronium Bromide Inj 10mg/ml (Anestesi)',j:2,s:'Vial'},{n:'Scalpel Blades No 15',j:1,s:'Pcs'},{n:'Sevoflurane 250ml (Anestesi)',j:40,s:'ml'},{n:'Suction Connecting Tube Plus Yankauer',j:1,s:'Pcs'},{n:'Vicryl Plus Suture 3-0 VCP311H',j:2,s:'Dos'}]},
+  {id:202,nama:'Kuretase, Odontektomi, dan Alveoloplasty',kat:'Bedah Mulut',obat:[],bmhp:[{n:'Alcohol Swab (Anestesi)',j:3,s:'Pcs'},{n:'Ampisilin 500mg Oral (Post Op)',j:15,s:'Tab'},{n:'Ampisilin 500mg/vial Intravena (Post Op)',j:2,s:'Vial'},{n:'Apron One',j:3,s:'Pcs'},{n:'Aqua For Inj 25ml (Anestesi)',j:1,s:'Ampul'},{n:'Decafix 10 cm x 5 m',j:0.2,s:'Rol'},{n:'Decamed T 5 x 7 cm',j:1,s:'Pcs'},{n:'Dexamethasone 0,5mg Oral (Post Op)',j:10,s:'Tab'},{n:'Disp Syringe 10 cc Nipro',j:1,s:'Pcs'},{n:'E Care Surgical Gown Steril Size XL',j:3,s:'Pcs'},{n:'Fentanyl Citrate Inj 100 mcg/2ml (Anestesi)',j:2,s:'Ampul'},{n:'Harum Pencil Couter',j:1,s:'Pcs'},{n:'Ibuprofen 400mg Oral (Post Op)',j:10,s:'Tab'},{n:'Ketorolac 30mg Intravena (Post Op)',j:3,s:'Ampul'},{n:'Lidokain 2% + Epinefrin 1:80.000 Inj 2ml',j:3,s:'Ampul'},{n:'Onemed Soft Pad',j:1,s:'Pcs'},{n:'Propofol Inj 1% (Anestesi)',j:1,s:'Vial'},{n:'Ranitidin 50mg Intravena (Post Op)',j:2,s:'Ampul'},{n:'Reinforced ETT w/ Intubating Stylet No 7.0 (Anestesi)',j:1,s:'Pcs'},{n:'Rocuronium Bromide Inj 10mg/ml (Anestesi)',j:2,s:'Vial'},{n:'Scalpel Blades No 15',j:1,s:'Pcs'},{n:'Sevoflurane 250ml (Anestesi)',j:40,s:'ml'},{n:'Suction Connecting Tube Plus Yankauer',j:1,s:'Pcs'},{n:'Vicryl Plus Suture 3-0 VCP311H',j:1,s:'Dos'}]},
+  {id:203,nama:'Enukleasi — Anestesi Umum',kat:'Bedah Mulut',obat:[],bmhp:[{n:'Adult Rem Polyhesive II E7507',j:1,s:'Pcs'},{n:'Ampisilin 500mg Oral (Post Op)',j:9,s:'Tab'},{n:'Ampisilin 500mg/vial Intravena (Post Op)',j:2,s:'Vial'},{n:'Apron One',j:3,s:'Pcs'},{n:'Decafix 10 cm x 5 m',j:0.3,s:'Rol'},{n:'Disp Syringe 5 cc Nipro',j:1,s:'Pcs'},{n:'E Care Surgical Gown Steril Size XL',j:3,s:'Pcs'},{n:'Fentanyl Citrate Inj 100 mcg/2ml (Anestesi)',j:2,s:'Ampul'},{n:'Floor Stock',j:1,s:'Pcs'},{n:'Framycetin Sulfate 1% (10 cm x 10 cm)',j:1,s:'Pcs'},{n:'Harum Pencil Couter',j:1,s:'Pcs'},{n:'Ibuprofen 400mg Oral (Post Op)',j:6,s:'Tab'},{n:'Ketorolac 30mg Intravena (Post Op)',j:3,s:'Ampul'},{n:'Mersilk 2/0 W327 RB/TP',j:1,s:'Dos'},{n:'Polysorb 3-0 atau 2-0 75cm',j:1,s:'Dos'},{n:'Prolene 3/0 W538G Cutting',j:2,s:'Dos'},{n:'Propofol Inj 1% (Anestesi)',j:1,s:'Vial'},{n:'Reinforced ETT w/ Intubating Stylet No 7.0 (Anestesi)',j:1,s:'Pcs'},{n:'Rocuronium Bromide Inj 10mg/ml (Anestesi)',j:2,s:'Vial'},{n:'Scalpel Blades No 11/15',j:1,s:'Pcs'},{n:'Sevoflurane 250ml (Anestesi)',j:40,s:'ml'},{n:'Suction Connecting Tube Plus Yankauer',j:1,s:'Pcs'},{n:'Underpad Non Steril 60 x 90 cm',j:1,s:'Pcs'},{n:'Vicryl Plus Suture 3-0 VCP311H',j:1,s:'Dos'}]},
+  {id:204,nama:'Labial Frenektomi — Anestesi Umum',kat:'Bedah Mulut',obat:[],bmhp:[{n:'Ampisilin 500mg Oral (Post Op)',j:9,s:'Tab'},{n:'Ampisilin 500mg/vial Intravena (Post Op)',j:2,s:'Vial'},{n:'Apron One',j:4,s:'Pcs'},{n:'Chirasorb Braided 4/0 HR 75cm RB',j:1,s:'Dos'},{n:'Fentanyl Citrate Inj 100 mcg/2ml (Anestesi)',j:2,s:'Ampul'},{n:'Onemed Soft Pad',j:1,s:'Pcs'},{n:'Paracetamol 500mg Intravena (Post Op)',j:3,s:'Flas'},{n:'Paracetamol 500mg Oral (Post Op)',j:9,s:'Tab'},{n:'Propofol Inj 1% (Anestesi)',j:1,s:'Vial'},{n:'Reinforced ETT w/ Intubating Stylet No 7.0 (Anestesi)',j:1,s:'Pcs'},{n:'Rocuronium Bromide Inj 10mg/ml (Anestesi)',j:2,s:'Vial'},{n:'Scalpel Blades No 15',j:1,s:'Pcs'},{n:'Sevoflurane 250ml (Anestesi)',j:40,s:'ml'},{n:'Suction Connecting Tube Plus Yankauer',j:1,s:'Pcs'},{n:'Surgical Gown',j:3,s:'Set'},{n:'Underpad',j:1,s:'Pcs'},{n:'Vicryl Plus Suture 3-0 VIO VCP316H',j:1,s:'Dos'}]},
+  {id:205,nama:'Lingual Frenektomi — Anestesi Umum',kat:'Bedah Mulut',obat:[],bmhp:[{n:'Ampisilin 500mg Oral (Post Op)',j:9,s:'Tab'},{n:'Ampisilin 500mg/vial Intravena (Post Op)',j:2,s:'Vial'},{n:'Apron One',j:4,s:'Pcs'},{n:'Atracurium Besylate Inj 10mg/ml',j:1,s:'Ampul'},{n:'Blue Sensor R-OO-S',j:3,s:'Pcs'},{n:'Chirasorb Braided 4/0 HR 75cm RB',j:1,s:'Dos'},{n:'Dexamethasone Amp 5 mg',j:1,s:'Ampul'},{n:'Disp Syringe 1 cc Tuberculin',j:2,s:'Pcs'},{n:'Disp Syringe 10 cc Nipro',j:1,s:'Pcs'},{n:'Disp Syringe 3 cc Nipro',j:2,s:'Pcs'},{n:'Disp Syringe 5 cc Nipro',j:2,s:'Pcs'},{n:'Guedel Airways Size 1 (70 mm) Putih',j:1,s:'Pcs'},{n:'Nasal Canula Neonatal',j:1,s:'Pcs'},{n:'Neostigmine Methylsulfate 0,5mg/ml',j:1,s:'Ampul'},{n:'Ondansetron Inj 4mg/2ml',j:1,s:'Ampul'},{n:'Onemed Soft Pad',j:1,s:'Pcs'},{n:'Paracetamol 500mg Intravena (Post Op)',j:3,s:'Flas'},{n:'Paracetamol 500mg Oral (Post Op)',j:9,s:'Tab'},{n:'Reinforced ETT w/ Intubating Stylet No 3.5',j:1,s:'Pcs'},{n:'Scalpel Blades No 15',j:1,s:'Pcs'},{n:'Sevoflurane 250ml',j:40,s:'ml'},{n:'Suction Catheter Onemed CH 8',j:1,s:'Pcs'},{n:'Sulfas Atropin 0,25 mg 1 ml',j:2,s:'Ampul'},{n:'Vicryl Plus Suture 3-0 VIO VCP316H',j:1,s:'Dos'}]},
+  {id:206,nama:'Eksisi — Anestesi Umum',kat:'Bedah Mulut',obat:[],bmhp:[{n:'Ampisilin 500mg Oral (Post Op)',j:9,s:'Tab'},{n:'Ampisilin 500mg/vial Intravena (Post Op)',j:2,s:'Vial'},{n:'Apron One',j:3,s:'Pcs'},{n:'Blade No 15',j:1,s:'Pcs'},{n:'Fentanyl Citrate Inj 100 mcg/2ml (Anestesi)',j:2,s:'Ampul'},{n:'Ibuprofen 400mg Oral (Post Op)',j:6,s:'Tab'},{n:'Ketorolac 30mg Intravena (Post Op)',j:3,s:'Ampul'},{n:'Propofol Inj 1% (Anestesi)',j:1,s:'Vial'},{n:'Ranitidin 50mg Intravena (Post Op)',j:2,s:'Ampul'},{n:'Reinforced ETT w/ Intubating Stylet No 7.0 (Anestesi)',j:1,s:'Pcs'},{n:'Rocuronium Bromide Inj 10mg/ml (Anestesi)',j:2,s:'Vial'},{n:'Sevoflurane 250ml (Anestesi)',j:40,s:'ml'},{n:'Suction Connecting Tube',j:1,s:'Pcs'},{n:'Surgical Gown',j:3,s:'Set'},{n:'Underpad Non Steril 60 x 90 cm',j:1,s:'Pcs'},{n:'Vicryl Plus Suture 3-0 VIO VCP316H',j:2,s:'Dos'}]}
+);
+
+// ── TAMBAHAN: THT ────────────────────────────────────────────────────────────
+DATA.push(
+  {id:301,nama:'Eksplorasi Tumor Daun Telinga',kat:'THT',obat:[],bmhp:[{n:'Adult Rem Polyhesive II E7507',j:1,s:'Pcs'},{n:'Aqua For Inj 25ml (Anestesi)',j:1,s:'Ampul'},{n:'Asam Tranexamat Ampul 500 mg',j:2,s:'Ampul'},{n:'Asam Tranexamat Tab 500 mg (Post Op)',j:3,s:'Tab'},{n:'Asam Tranexamat Tab 500 mg (Pulang)',j:9,s:'Tab'},{n:'Blade No 15',j:1,s:'Pcs'},{n:'Cefazolin Vial 1G',j:2,s:'Vial'},{n:'Cefixime 200 mg (Pulang)',j:10,s:'Tab'},{n:'Cefixime 200 mg Tab (Post Op)',j:2,s:'Tab'},{n:'Couter (Pencil Diathermi)',j:1,s:'Pcs'},{n:'Fentanyl Citrate Inj 100 mcg/2ml (Anestesi)',j:2,s:'Ampul'},{n:'Lidocaine Ampul',j:3,s:'Ampul'},{n:'Paracetamol 500 mg (Post Op)',j:3,s:'Tab'},{n:'Paracetamol 500 mg (Pulang)',j:10,s:'Tab'},{n:'Propofol Inj 1% (Anestesi)',j:1,s:'Vial'},{n:'Reinforced ETT No 7.0 (Anestesi)',j:1,s:'Pcs'},{n:'Rocuronium Bromide Inj 10mg/ml (Anestesi)',j:2,s:'Vial'},{n:'Sevoflurane 250ml (Anestesi)',j:40,s:'ml'},{n:'Sufratule',j:1,s:'Pcs'},{n:'Surgical Gown',j:2,s:'Set'},{n:'Underpad',j:1,s:'Pcs'},{n:'Vicryl 4.0',j:2,s:'Dos'}]},
+  {id:302,nama:'Eksplorasi Tumor Nasofaring / Hidung',kat:'THT',obat:[],bmhp:[{n:'AC Swab',j:2,s:'Pcs'},{n:'Adult Rem Polyhesive II E7507',j:1,s:'Pcs'},{n:'Apron One',j:1,s:'Pcs'},{n:'Aqua For Inj 25ml',j:1,s:'Ampul'},{n:'Asam Mefenamat 500 mg (Pulang)',j:6,s:'Tab'},{n:'Asam Tranexamat 500 mg',j:2,s:'Ampul'},{n:'Asam Tranexamat Ampul 500 mg (Post Op)',j:3,s:'Ampul'},{n:'Asam Tranexamat Tab 500 mg (Pulang)',j:6,s:'Tab'},{n:'Cefazolin Vial 1G',j:2,s:'Vial'},{n:'Cefixime 200 mg (Pulang)',j:6,s:'Tab'},{n:'Cefixime 200 mg Tab (Post Op)',j:2,s:'Tab'},{n:'Dexamethasone Ampul',j:3,s:'Ampul'},{n:'Disp Syringe 10 cc Nipro',j:1,s:'Pcs'},{n:'Disp Syringe 5 cc Nipro',j:1,s:'Pcs'},{n:'Fentanyl Citrate Inj 100 mcg/2ml (Anestesi)',j:2,s:'Ampul'},{n:'Gentamycin Ampul',j:1,s:'Ampul'},{n:'H2O2 3%',j:1,s:'Botol'},{n:'Ibmed Gel Lidocain 11 ml',j:2,s:'Pcs'},{n:'Illiadin Spray (Pulang)',j:1,s:'Botol'},{n:'Ketorolac Ampul (Post Op)',j:3,s:'Ampul'},{n:'Netcell',j:1,s:'Pcs'},{n:'Onemed Soft Pad',j:1,s:'Pcs'},{n:'Pehacain Ampul',j:4,s:'Ampul'},{n:'Perfusor Syringe 50 ml',j:1,s:'Pcs'},{n:'Propofol Inj 1% (Anestesi)',j:1,s:'Vial'},{n:'Rhinofed (Pulang)',j:6,s:'Tab'},{n:'Rhinofed Tab (Post Op)',j:2,s:'Tab'},{n:'Rocuronium Bromide Inj 10mg/ml (Anestesi)',j:2,s:'Vial'},{n:'Sevoflurane 250ml (Anestesi)',j:40,s:'ml'},{n:'Suction Catheter Onemed CH 12',j:1,s:'Pcs'},{n:'Surgical Connecting Tube 2 Funnel',j:1,s:'Pcs'},{n:'Surgical Gown w/ 2 pcs Hand Towels Size L',j:1,s:'Set'},{n:'Surgical Gown w/ 2 pcs Hand Towels Size XL',j:1,s:'Set'},{n:'Tampon Roll',j:2,s:'Pcs'},{n:'Tramadol Inj 50mg/ml Amp 2ml (Anestesi)',j:1,s:'Ampul'}]},
+  {id:303,nama:'FESS Sinusitis Tanpa Penyulit',kat:'THT',obat:[],bmhp:[{n:'Adult Rem Polyhesive II E7507',j:1,s:'Pcs'},{n:'Asam Mefenamat 500 mg (Pulang)',j:6,s:'Tab'},{n:'Asam Tranexamat 500 mg',j:2,s:'Ampul'},{n:'Asam Tranexamat Ampul 500 mg (Post Op)',j:3,s:'Ampul'},{n:'Asam Tranexamat Tab 500 mg (Pulang)',j:6,s:'Tab'},{n:'Cefazolin Vial 1G',j:2,s:'Vial'},{n:'Cefixime 200 mg (Pulang)',j:10,s:'Tab'},{n:'Cefixime 200 mg Tab (Post Op)',j:2,s:'Tab'},{n:'Dexamethasone Ampul',j:4,s:'Ampul'},{n:'Disp Syringe 10 cc Nipro',j:3,s:'Pcs'},{n:'Fentanyl Citrate Inj 100 mcg/2ml (Anestesi)',j:2,s:'Ampul'},{n:'Gentamycin Ampul',j:1,s:'Ampul'},{n:'Ketorolac Ampul (Post Op)',j:3,s:'Ampul'},{n:'Netcell',j:1,s:'Pcs'},{n:'Onemed Soft Pad',j:1,s:'Pcs'},{n:'Pehacain Ampul',j:4,s:'Ampul'},{n:'Perfusor Syringe 50 ml',j:1,s:'Pcs'},{n:'Propofol Inj 1% (Anestesi)',j:1,s:'Vial'},{n:'Rhinofed (Pulang)',j:6,s:'Tab'},{n:'Rhinofed Tab (Post Op)',j:2,s:'Tab'},{n:'Rocuronium Bromide Inj 10mg/ml (Anestesi)',j:2,s:'Vial'},{n:'Sevoflurane 250ml (Anestesi)',j:40,s:'ml'},{n:'Suction Catheter Onemed CH 12',j:1,s:'Pcs'},{n:'Surgical Connecting Tube 2 Funnel',j:1,s:'Pcs'},{n:'Surgical Gown w/ 2 pcs Hand Towels Size L',j:1,s:'Set'},{n:'Surgical Gown w/ 2 pcs Hand Towels Size XL',j:1,s:'Set'},{n:'Surgicell Gauze',j:1,s:'Pcs'},{n:'Tampon Roll',j:2,s:'Pcs'},{n:'Tramadol Inj 50mg/ml Amp 2ml (Anestesi)',j:1,s:'Ampul'},{n:'Xylocaine Gel',j:2,s:'Tube'}]},
+  {id:304,nama:'Rinoplasty Fraktur Nasal Tanpa Penyulit',kat:'THT',obat:[],bmhp:[{n:'AC Swab',j:2,s:'Pcs'},{n:'Apron One',j:4,s:'Pcs'},{n:'Aqua For Inj 25ml',j:1,s:'Ampul'},{n:'Asam Tranexamat 500 mg',j:2,s:'Ampul'},{n:'Cefazolin Vial 1G',j:2,s:'Vial'},{n:'Decafix 5 cm x 5 m',j:0.25,s:'Rol'},{n:'Dexamethasone Ampul',j:3,s:'Ampul'},{n:'Disp Syringe 10 cc Nipro',j:5,s:'Pcs'},{n:'Disp Syringe 3 cc Nipro',j:1,s:'Pcs'},{n:'Ecosol NaCl 0,9% 100 cc',j:1,s:'Kolf'},{n:'Fentanyl Citrate Inj 100 mcg/2ml (Anestesi)',j:2,s:'Ampul'},{n:'Foley Catheter CH 14',j:1,s:'Pcs'},{n:'Framycetin Sulfate 1% (10 cm x 10 cm)',j:1,s:'Pcs'},{n:'Gentamycin Ampul',j:1,s:'Ampul'},{n:'Infusion Set w/ Y Injection',j:1,s:'Set'},{n:'Leukomed IV Film 6 x 8 cm',j:1,s:'Pcs'},{n:'Nasal Canula Adult',j:1,s:'Pcs'},{n:'Netcell',j:1,s:'Pcs'},{n:'Pehacain Ampul',j:4,s:'Ampul'},{n:'Poliban 4 10cm x 2,7m',j:1,s:'Pcs'},{n:'Polygip 3 7,5cm x 2,7m',j:1,s:'Pcs'},{n:'Propofol Inj 1% (Anestesi)',j:1,s:'Vial'},{n:'Rocuronium Bromide Inj 10mg/ml (Anestesi)',j:2,s:'Vial'},{n:'Scalpel Blades No 15',j:1,s:'Pcs'},{n:'Sevoflurane 250ml (Anestesi)',j:40,s:'ml'},{n:'Spongostan',j:1,s:'Pcs'},{n:'Suction Catheter Onemed CH 12',j:1,s:'Pcs'},{n:'Suction Connecting Tube',j:2,s:'Pcs'},{n:'Suntouch Nasal Dressing w/String (802B)',j:1,s:'Pcs'},{n:'Surgical Gown w/ 2 pcs Hand Towels Size L',j:2,s:'Set'},{n:'Tramadol Inj 50mg/ml Amp 2ml (Anestesi)',j:1,s:'Ampul'},{n:'Underpad Non Steril 60 x 90 cm',j:1,s:'Pcs'},{n:'Xylocaine Gel',j:2,s:'Tube'}]},
+  {id:305,nama:'Timpanoplasty',kat:'THT',obat:[],bmhp:[{n:'Apron One',j:3,s:'Pcs'},{n:'Aqua For Inj 25ml',j:1,s:'Ampul'},{n:'Asam Mefenamat 500 mg (Pulang)',j:6,s:'Tab'},{n:'Asam Tranexamat 500 mg (Intra Op)',j:2,s:'Ampul'},{n:'Asam Tranexamat Ampul 500 mg (Post Op)',j:3,s:'Ampul'},{n:'Asam Tranexamat Tab 500 mg (Pulang)',j:6,s:'Tab'},{n:'Cefazolin Vial 1G (Intra Op)',j:2,s:'Vial'},{n:'Cefixime 200 mg (Pulang)',j:6,s:'Tab'},{n:'Cefixime 200 mg Tab (Post Op)',j:2,s:'Tab'},{n:'Dexamethasone Ampul (Intra Op)',j:3,s:'Ampul'},{n:'Disp Syringe 1 cc Nipro',j:1,s:'Pcs'},{n:'Disp Syringe 10 cc Nipro',j:1,s:'Pcs'},{n:'Disp Syringe 3 cc Nipro',j:2,s:'Pcs'},{n:'Disp Syringe 5 cc Nipro',j:2,s:'Pcs'},{n:'Disp Syringe 50cc LS',j:1,s:'Pcs'},{n:'Ecosol 100ml',j:1,s:'Kolf'},{n:'Equispon 80x50x10 mm',j:1,s:'Pcs'},{n:'Fentanyl Citrate Inj 100 mcg/2ml (Anestesi)',j:2,s:'Ampul'},{n:'Framycetin Sulfate 1% (10 cm x 10 cm)',j:1,s:'Pcs'},{n:'Gentamycin Ampul (Intra Op)',j:1,s:'Ampul'},{n:'Gips (Intra Op)',j:1,s:'Pcs'},{n:'Ibmed Gel Lidocain 11 ml (Intra Op)',j:2,s:'Pcs'},{n:'Ketorolac Ampul (Post Op)',j:3,s:'Ampul'},{n:'Lidocain Inj',j:3,s:'Ampul'},{n:'Mata Pisau No 15',j:1,s:'Pcs'},{n:'Netcell (Intra Op)',j:2,s:'Pcs'},{n:'Neurosurgical Patties WM2050R',j:1,s:'Pcs'},{n:'Opsite 45 x 28 cm',j:1,s:'Pcs'},{n:'PDS 5.0 (Intra Op)',j:1,s:'Dos'},{n:'Pehacain Ampul (Intra Op)',j:4,s:'Ampul'},{n:'Pehacain Inj',j:3,s:'Ampul'},{n:'Prolene 5/0 8556H',j:1,s:'Dos'},{n:'Propofol Inj 1% (Anestesi)',j:1,s:'Vial'},{n:'Rhinofed (Pulang)',j:6,s:'Tab'},{n:'Rhinofed Tab (Post Op)',j:2,s:'Tab'},{n:'Rocuronium Bromide Inj 10mg/ml (Anestesi)',j:2,s:'Vial'},{n:'Sevoflurane 250ml (Anestesi)',j:40,s:'ml'},{n:'Suction Connecting Tube',j:1,s:'Pcs'},{n:'Surgical Gown w/ 2 pcs Hand Towels Size L',j:3,s:'Set'},{n:'Tramadol Inj 50mg/ml Amp 2ml (Anestesi)',j:1,s:'Ampul'},{n:'Underpad Non Steril 60 x 90 cm',j:1,s:'Pcs'},{n:'Vicryl 4.0 (Intra Op)',j:1,s:'Dos'},{n:'Vicryl 6.0 (Intra Op)',j:1,s:'Dos'}]},
+  {id:306,nama:'Septoplasty',kat:'THT',obat:[],bmhp:[{n:'AC Swab',j:3,s:'Pcs'},{n:'Aquadest 1000 ml Steril',j:2,s:'Flas'},{n:'Asam Mefenamat 500 mg (Pulang)',j:6,s:'Tab'},{n:'Asam Tranexamat 500 mg Inj',j:2,s:'Ampul'},{n:'Asam Tranexamat Ampul 500 mg (Post Op)',j:3,s:'Ampul'},{n:'Cefazolin Vial 1G (Intra Op)',j:2,s:'Vial'},{n:'Cefixime 200 mg (Pulang)',j:6,s:'Tab'},{n:'Cefixime 200 mg Tab (Post Op)',j:2,s:'Tab'},{n:'Dexamethasone Ampul (Intra Op)',j:3,s:'Ampul'},{n:'Disp Syringe 10 cc Nipro',j:3,s:'Pcs'},{n:'Disp Syringe 5 cc Nipro',j:1,s:'Pcs'},{n:'E Care Surgical Gown Steril Size XL',j:4,s:'Pcs'},{n:'Fentanyl Citrate Inj 100 mcg/2ml (Anestesi)',j:2,s:'Ampul'},{n:'Gentamycin Ampul (Intra Op)',j:1,s:'Ampul'},{n:'Ibmed Gel Lidocain 11 ml (Intra Op)',j:2,s:'Pcs'},{n:'Ketorolac Ampul (Post Op)',j:3,s:'Ampul'},{n:'Leukomed IV Film 6 x 8 cm',j:1,s:'Pcs'},{n:'Lidocain 2% 2 ml',j:5,s:'Ampul'},{n:'Netcell (Intra Op)',j:2,s:'Pcs'},{n:'PDS 5.0 (Intra Op)',j:1,s:'Dos'},{n:'Pehacain Ampul (Intra Op)',j:4,s:'Ampul'},{n:'Propofol Inj 1% (Anestesi)',j:1,s:'Vial'},{n:'Protad 3ml',j:1,s:'Pcs'},{n:'Rhinofed Tab (Post Op)',j:2,s:'Tab'},{n:'Rocuronium Bromide Inj 10mg/ml (Anestesi)',j:2,s:'Vial'},{n:'Scalpel Blades No 15',j:1,s:'Pcs'},{n:'Sevoflurane 250ml (Anestesi)',j:40,s:'ml'},{n:'Suction Catheter Onemed CH 12',j:1,s:'Pcs'},{n:'Suction Connecting Tube',j:4,s:'Pcs'},{n:'Suntouch Nasal Dressing w/String (802B)',j:3,s:'Pcs'},{n:'Surgical Gown w/ 2 pcs Hand Towels Size L',j:2,s:'Set'},{n:'Surgicell Fibrillar 5,1cm x 10,2cm',j:1,s:'Pcs'},{n:'Surgicell Gauze',j:1,s:'Pcs'},{n:'Tramadol Inj 50mg/ml Amp 2ml (Anestesi)',j:1,s:'Ampul'},{n:'Underpad Non Steril 60 x 90 cm',j:2,s:'Pcs'},{n:'Vicryl 4.0 (Intra Op)',j:1,s:'Dos'},{n:'Vicryl 4/0 W9570T',j:2,s:'Dos'}]},
+  {id:307,nama:'Konkotomi',kat:'THT',obat:[],bmhp:[{n:'AC Swab',j:3,s:'Pcs'},{n:'Aquadest 1000 ml Steril',j:2,s:'Flas'},{n:'Asam Mefenamat 500 mg (Pulang)',j:6,s:'Tab'},{n:'Asam Tranexamat 500 mg Inj',j:2,s:'Ampul'},{n:'Asam Tranexamat Ampul 500 mg (Post Op)',j:3,s:'Ampul'},{n:'Cefazolin Vial 1G (Intra Op)',j:2,s:'Vial'},{n:'Cefixime 200 mg (Pulang)',j:6,s:'Tab'},{n:'Cefixime 200 mg Tab (Post Op)',j:2,s:'Tab'},{n:'Dexamethasone Ampul (Intra Op)',j:3,s:'Ampul'},{n:'Disp Syringe 10 cc Nipro',j:3,s:'Pcs'},{n:'Disp Syringe 5 cc Nipro',j:1,s:'Pcs'},{n:'E Care Surgical Gown Steril Size XL',j:4,s:'Pcs'},{n:'Fentanyl Citrate Inj 100 mcg/2ml (Anestesi)',j:2,s:'Ampul'},{n:'Gentamycin Ampul (Intra Op)',j:1,s:'Ampul'},{n:'Gips',j:1,s:'Pcs'},{n:'Ibmed Gel Lidocain 11 ml (Intra Op)',j:2,s:'Pcs'},{n:'Ketorolac Ampul (Post Op)',j:3,s:'Ampul'},{n:'Leukomed IV Film 6 x 8 cm',j:1,s:'Pcs'},{n:'Lidocain 2% 2 ml',j:5,s:'Ampul'},{n:'Netcell (Intra Op)',j:2,s:'Pcs'},{n:'PDS 5.0',j:1,s:'Dos'},{n:'Pehacain Ampul (Intra Op)',j:4,s:'Ampul'},{n:'Propofol Inj 1% (Anestesi)',j:1,s:'Vial'},{n:'Protad 3ml',j:1,s:'Pcs'},{n:'Rocuronium Bromide Inj 10mg/ml (Anestesi)',j:2,s:'Vial'},{n:'Scalpel Blades No 15',j:1,s:'Pcs'},{n:'Sevoflurane 250ml (Anestesi)',j:40,s:'ml'},{n:'Suction Catheter Onemed CH 12',j:1,s:'Pcs'},{n:'Suction Connecting Tube',j:4,s:'Pcs'},{n:'Suntouch Nasal Dressing w/String (802B)',j:3,s:'Pcs'},{n:'Surgical Gown w/ 2 pcs Hand Towels Size L',j:2,s:'Set'},{n:'Surgicell Fibrillar 5,1cm x 10,2cm',j:1,s:'Pcs'},{n:'Surgicell Gauze',j:1,s:'Pcs'},{n:'Tramadol Inj 50mg/ml Amp 2ml (Anestesi)',j:1,s:'Ampul'},{n:'Underpad Non Steril 60 x 90 cm',j:2,s:'Pcs'},{n:'Vicryl 4/0 W9570T',j:2,s:'Dos'},{n:'Vicryl 6.0',j:1,s:'Dos'}]}
+);
+
+// ── TAMBAHAN: BEDAH ANAK ─────────────────────────────────────────────────────
+DATA.push(
+  {id:501,nama:'Hernia Anak',kat:'Bedah Anak',obat:[],bmhp:[{n:'AC Swab',j:3,s:'Pcs'},{n:'Alcohol Swab (Anestesi)',j:5,s:'Pcs'},{n:'Apron One',j:3,s:'Pcs'},{n:'Asam Traneksamat 100mg/ml 5ml (Anestesi)',j:2,s:'Ampul'},{n:'Atracurium 10mg/ml 5ml (Anestesi)',j:1,s:'Ampul'},{n:'Bacterial Filter (Anestesi)',j:1,s:'Pcs'},{n:'Cefixime Syr 100mg/5ml 30ml (Pulang)',j:1,s:'Botol'},{n:'Ceftriaxone Injeksi 1G (Post Op)',j:1,s:'Vial'},{n:'Decafix 10 cm x 5 m',j:0.2,s:'Rol'},{n:'Decamed T 5 x 7 cm',j:2,s:'Pcs'},{n:'Dexamethasone 5mg/ml (Anestesi)',j:2,s:'Ampul'},{n:'E Care Surgical Gown Steril Size XL',j:3,s:'Pcs'},{n:'Electrode (Anestesi)',j:5,s:'Pcs'},{n:'Ephedrin 50mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Epinephrin 1% 1ml (Anestesi)',j:1,s:'Ampul'},{n:'ETT 3-8 (Anestesi)',j:1,s:'Pcs'},{n:'Extension Tube 100mm (Anestesi)',j:1,s:'Pcs'},{n:'Fentanyl 50mcg/ml 2ml (Anestesi)',j:5,s:'Ampul'},{n:'Framycetin Sulfate 1% (10 cm x 10 cm)',j:1,s:'Pcs'},{n:'Harum Pencil Couter',j:1,s:'Pcs'},{n:'Infus Set (Anestesi)',j:1,s:'Set'},{n:'Ketamin 100mg/ml (Anestesi)',j:2,s:'ml'},{n:'Ketorolac 15mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Leukomed IV (Anestesi)',j:2,s:'Pcs'},{n:'Marcain PDF Plain 0,5% Non Heavy (Anestesi)',j:1,s:'Ampul'},{n:'Midazolam 1mg/ml 5ml (Anestesi)',j:1,s:'Ampul'},{n:'Morphin 10mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'NaCl 0,9% 500ml (Anestesi)',j:1,s:'Kolf'},{n:'Nasal Canula (Anestesi)',j:1,s:'Pcs'},{n:'Neonatal Rem Poly Hesive II E7512',j:1,s:'Pcs'},{n:'Neostigmin 0,5mg/ml (Anestesi)',j:2,s:'Ampul'},{n:'NRM (Anestesi)',j:1,s:'Pcs'},{n:'OPA (Anestesi)',j:1,s:'Pcs'},{n:'Paracetamol Infus 1000mg/100ml (Post Op)',j:1,s:'Flas'},{n:'Paracetamol Sirup 120mg/5ml (Pulang)',j:1,s:'Botol'},{n:'Pediatric Corrugated Tube (Anestesi)',j:1,s:'Pcs'},{n:'Propofol 1% 20ml (Anestesi)',j:1,s:'Vial'},{n:'Ranitidine 25mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Ringer Lactate 500ml (Anestesi)',j:1,s:'Kolf'},{n:'Scalpel Blades No 15/11',j:1,s:'Pcs'},{n:'Spuit 10cc (Anestesi)',j:5,s:'Pcs'},{n:'Spuit 3cc (Anestesi)',j:3,s:'Pcs'},{n:'Spuit 5cc (Anestesi)',j:5,s:'Pcs'},{n:'Suction Catheter No 10/12 (Anestesi)',j:1,s:'Pcs'},{n:'Suction Connecting Tube',j:1,s:'Pcs'},{n:'Suction Connecting Tube Yankauer (Anestesi)',j:1,s:'Pcs'},{n:'Sulfas Atropin 0,25mg/ml (Anestesi)',j:2,s:'Ampul'},{n:'Surflo 26G/24G (Anestesi)',j:4,s:'Pcs'},{n:'Three Way (Anestesi)',j:1,s:'Pcs'},{n:'Tramadol Inj 50mg/ml 2ml (Anestesi)',j:1,s:'Ampul'},{n:'Underpad Non Steril 60 x 90 cm',j:2,s:'Pcs'},{n:'Venflon/Abocath 18-22G (Anestesi)',j:2,s:'Pcs'},{n:'Vicryl Plus Suture 3-0 VIO VCP316H',j:1,s:'Dos'},{n:'Vicryl Plus Suture 4-0 VCP310H',j:1,s:'Dos'}]},
+  {id:502,nama:'UDT + Balantis',kat:'Bedah Anak',obat:[],bmhp:[{n:'AC Swab',j:3,s:'Pcs'},{n:'Alcohol Swab (Anestesi)',j:5,s:'Pcs'},{n:'Asam Traneksamat 100mg/ml 5ml (Anestesi)',j:2,s:'Ampul'},{n:'Atracurium 10mg/ml 5ml (Anestesi)',j:1,s:'Ampul'},{n:'Bacterial Filter (Anestesi)',j:1,s:'Pcs'},{n:'Cefixime Syr 100mg/5ml 30ml (Pulang)',j:1,s:'Botol'},{n:'Ceftriaxone Injeksi 1G (Post Op)',j:1,s:'Vial'},{n:'Decamed T 5 x 7 cm',j:3,s:'Pcs'},{n:'Dexamethasone 5mg/ml (Anestesi)',j:2,s:'Ampul'},{n:'Electrode (Anestesi)',j:5,s:'Pcs'},{n:'Ephedrin 50mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Epinephrin 1% 1ml (Anestesi)',j:1,s:'Ampul'},{n:'ETT 3-8 (Anestesi)',j:1,s:'Pcs'},{n:'Extension Tube 100mm (Anestesi)',j:1,s:'Pcs'},{n:'Fentanyl 50mcg/ml 2ml (Anestesi)',j:5,s:'Ampul'},{n:'Framycetin Sulfate 1% (10 cm x 10 cm)',j:1,s:'Pcs'},{n:'Harum Pencil Couter',j:1,s:'Pcs'},{n:'Infus Set (Anestesi)',j:1,s:'Set'},{n:'Ketamin 100mg/ml (Anestesi)',j:2,s:'ml'},{n:'Ketorolac 15mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Leukomed IV (Anestesi)',j:2,s:'Pcs'},{n:'Marcain PDF Plain 0,5% Non Heavy (Anestesi)',j:1,s:'Ampul'},{n:'Midazolam 1mg/ml 5ml (Anestesi)',j:1,s:'Ampul'},{n:'Morphin 10mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'NaCl 0,9% 500ml (Anestesi)',j:1,s:'Kolf'},{n:'Nasal Canula (Anestesi)',j:1,s:'Pcs'},{n:'Neonatal Rem Poly Hesive II E7512',j:1,s:'Pcs'},{n:'Neostigmin 0,5mg/ml (Anestesi)',j:2,s:'Ampul'},{n:'NRM (Anestesi)',j:1,s:'Pcs'},{n:'OPA (Anestesi)',j:1,s:'Pcs'},{n:'Paracetamol Infus 1000mg/100ml (Post Op)',j:1,s:'Flas'},{n:'Paracetamol Sirup 120mg/5ml (Pulang)',j:1,s:'Botol'},{n:'Pediatric Corrugated Tube (Anestesi)',j:1,s:'Pcs'},{n:'Propofol 1% 20ml (Anestesi)',j:1,s:'Vial'},{n:'Ranitidine 25mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Ringer Lactate 500ml (Anestesi)',j:1,s:'Kolf'},{n:'Scalpel Blades No 15/11',j:1,s:'Pcs'},{n:'Spuit 10cc (Anestesi)',j:5,s:'Pcs'},{n:'Spuit 3cc (Anestesi)',j:3,s:'Pcs'},{n:'Spuit 5cc (Anestesi)',j:5,s:'Pcs'},{n:'Suction Catheter No 10/12 (Anestesi)',j:1,s:'Pcs'},{n:'Suction Connecting Tube Yankauer (Anestesi)',j:1,s:'Pcs'},{n:'Sulfas Atropin 0,25mg/ml (Anestesi)',j:2,s:'Ampul'},{n:'Surflo 26G/24G (Anestesi)',j:4,s:'Pcs'},{n:'Three Way (Anestesi)',j:1,s:'Pcs'},{n:'Tramadol Inj 50mg/ml 2ml (Anestesi)',j:1,s:'Ampul'},{n:'Underpad Non Steril 60 x 90 cm',j:2,s:'Pcs'},{n:'Venflon Pro Safety IV Cannula 20G',j:1,s:'Pcs'},{n:'Venflon/Abocath 18-22G (Anestesi)',j:2,s:'Pcs'},{n:'Vicryl 4/0 75cm W9970 RB',j:1,s:'Dos'},{n:'Vicryl Plus Suture 4-0 VCP310H',j:1,s:'Dos'}]},
+  {id:503,nama:'Hidrokel Anak',kat:'Bedah Anak',obat:[],bmhp:[{n:'Alcohol Swab (Anestesi)',j:5,s:'Pcs'},{n:'Asam Traneksamat 100mg/ml 5ml (Anestesi)',j:2,s:'Ampul'},{n:'Atracurium 10mg/ml 5ml (Anestesi)',j:1,s:'Ampul'},{n:'Bacterial Filter (Anestesi)',j:1,s:'Pcs'},{n:'Cefixime Syr 100mg/5ml 30ml (Pulang)',j:1,s:'Botol'},{n:'Ceftriaxone Injeksi 1G (Post Op)',j:1,s:'Vial'},{n:'Decafix 5 cm x 5 m',j:1,s:'Rol'},{n:'Dexamethasone 5mg/ml (Anestesi)',j:2,s:'Ampul'},{n:'E Care Surgical Gown Steril Size XL',j:3,s:'Pcs'},{n:'Electrode (Anestesi)',j:5,s:'Pcs'},{n:'Ephedrin 50mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Epinephrin 1% 1ml (Anestesi)',j:1,s:'Ampul'},{n:'ETT 3-8 (Anestesi)',j:1,s:'Pcs'},{n:'Extension Tube 100mm (Anestesi)',j:1,s:'Pcs'},{n:'Fentanyl 50mcg/ml 2ml (Anestesi)',j:5,s:'Ampul'},{n:'Foley Catheter CH 8',j:1,s:'Pcs'},{n:'Harum Pencil Couter',j:1,s:'Pcs'},{n:'Infus Set (Anestesi)',j:1,s:'Set'},{n:'Ketamin 100mg/ml (Anestesi)',j:2,s:'ml'},{n:'Ketorolac 15mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Laryngeal Mask 2/2.5-3/4',j:1,s:'Pcs'},{n:'Leukomed IV (Anestesi)',j:2,s:'Pcs'},{n:'Leukomed IV Film 6 x 8 cm',j:3,s:'Pcs'},{n:'Marcain PDF Plain 0,5% Non Heavy (Anestesi)',j:1,s:'Ampul'},{n:'Midazolam 1mg/ml 5ml (Anestesi)',j:1,s:'Ampul'},{n:'Morphin 10mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'NaCl 0,9% 500ml (Anestesi)',j:1,s:'Kolf'},{n:'Nasal Canula (Anestesi)',j:1,s:'Pcs'},{n:'Neostigmin 0,5mg/ml (Anestesi)',j:2,s:'Ampul'},{n:'NRM (Anestesi)',j:1,s:'Pcs'},{n:'OPA (Anestesi)',j:1,s:'Pcs'},{n:'Paracetamol Infus 1000mg/100ml (Post Op)',j:1,s:'Flas'},{n:'Paracetamol Sirup 120mg/5ml (Pulang)',j:1,s:'Botol'},{n:'Pediatric Corrugated Tube (Anestesi)',j:1,s:'Pcs'},{n:'Propofol 1% 20ml (Anestesi)',j:1,s:'Vial'},{n:'Ranitidine 25mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Ringer Lactate 500ml (Anestesi)',j:1,s:'Kolf'},{n:'Spuit 10cc (Anestesi)',j:5,s:'Pcs'},{n:'Spuit 3cc (Anestesi)',j:3,s:'Pcs'},{n:'Spuit 5cc (Anestesi)',j:5,s:'Pcs'},{n:'Suction Catheter No 10/12 (Anestesi)',j:1,s:'Pcs'},{n:'Suction Connecting Tube',j:1,s:'Pcs'},{n:'Suction Connecting Tube Yankauer (Anestesi)',j:1,s:'Pcs'},{n:'Sulfas Atropin 0,25mg/ml (Anestesi)',j:2,s:'Ampul'},{n:'Surflo 26G/24G (Anestesi)',j:4,s:'Pcs'},{n:'Three Way (Anestesi)',j:1,s:'Pcs'},{n:'Tramadol Inj 50mg/ml 2ml (Anestesi)',j:1,s:'Ampul'},{n:'Underpad Non Steril 60 x 90 cm',j:2,s:'Pcs'},{n:'Venflon/Abocath 18-22G (Anestesi)',j:2,s:'Pcs'},{n:'Vicryl Plus Suture 3-0 VCP311H',j:1,s:'Dos'}]}
+);
+
+// ── TAMBAHAN: BEDAH SARAF ────────────────────────────────────────────────────
+DATA.push(
+  {id:401,nama:'VP Shunt (DWS) + CVC',kat:'Bedah Saraf',obat:[],bmhp:[{n:'Adult Corrugated Tube (Anestesi)',j:1,s:'Pcs'},{n:'Adult Rem Polyhesive II E7507',j:1,s:'Pcs'},{n:'Apron One',j:3,s:'Pcs'},{n:'Arterial Blood Pressure Vygon (Anestesi)',j:1,s:'Pcs'},{n:'Asering 500ml (Anestesi)',j:1,s:'Kolf'},{n:'Bacterial Filter (Anestesi)',j:1,s:'Pcs'},{n:'Blood Set (Anestesi)',j:1,s:'Set'},{n:'Bone Wax W31C',j:1,s:'Pcs'},{n:'Cefixime 100mg (Pulang)',j:20,s:'Kapsul'},{n:'Ceftriaxone 1g (Post Op)',j:2,s:'Vial'},{n:'Compact Breathing System Adult 1,5M',j:1,s:'Pcs'},{n:'Corolene 3/0 20S20H',j:3,s:'Dos'},{n:'CSF-Flow Control Flat Base Adult',j:1,s:'Pcs'},{n:'CVC Triple Lumen (Anestesi)',j:1,s:'Pcs'},{n:'Decamed T 9 x 10 cm',j:2,s:'Pcs'},{n:'Disp Syringe 10 cc Nipro',j:3,s:'Pcs'},{n:'Disp Syringe 5 cc Nipro',j:3,s:'Pcs'},{n:'Double Spike',j:2,s:'Pcs'},{n:'Dysp Syringe 50 cc',j:1,s:'Pcs'},{n:'E Care Surgical Gown Steril Size L/XL',j:3,s:'Set'},{n:'Electrode (Anestesi)',j:5,s:'Pcs'},{n:'Ephedrin 50mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Equispon 80x50x10 mm',j:1,s:'Pcs'},{n:'ETT (Anestesi)',j:1,s:'Pcs'},{n:'Extension Tube (ET-2 100 cm)',j:1,s:'Pcs'},{n:'Fentanyl 50mcg/ml 2ml (Anestesi)',j:5,s:'Ampul'},{n:'Fentanyl Inj 0,05mg/ml 2ml',j:1,s:'Ampul'},{n:'Framycetin Sulfate 1% (10 cm x 10 cm)',j:1,s:'Pcs'},{n:'Gelofusine/HES 500ml (Anestesi)',j:1,s:'Flas'},{n:'Gentamicin Sulfate Inj 40mg/ml',j:1,s:'Ampul'},{n:'Harum Pencil Couter',j:1,s:'Pcs'},{n:'Ketorolac 15mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Ketorolak Inj (Post Op)',j:3,s:'Ampul'},{n:'Laryngeal Mask Airway Size 3',j:1,s:'Pcs'},{n:'Lidokain 2% + Epinefrin 1:80.000 Inj 2ml',j:2,s:'Ampul'},{n:'Mersilk 2/0 W327 RB/TP',j:1,s:'Dos'},{n:'Midazolam 1mg/ml 5ml (Anestesi)',j:1,s:'Ampul'},{n:'Morphin 10mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'NaCl 0,9% 500ml (Anestesi)',j:1,s:'Kolf'},{n:'Nasal Canula (Anestesi)',j:1,s:'Pcs'},{n:'Neostigmin 0,5mg/ml (Anestesi)',j:4,s:'Ampul'},{n:'Norepinephrin 1mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Paracetamol 1 gram (Anestesi)',j:1,s:'Flas'},{n:'Paracetamol 500mg (Pulang)',j:10,s:'Tab'},{n:'Propofol 1% 20ml (Anestesi)',j:1,s:'Vial'},{n:'Ranitidine 25mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Ringer Lactate 500ml (Anestesi)',j:1,s:'Kolf'},{n:'Rocuronium 10mg/ml (Anestesi)',j:1,s:'Vial'},{n:'Scalpel Blades No 10',j:1,s:'Pcs'},{n:'Scalpel Blades No 11',j:1,s:'Pcs'},{n:'Sefazolin Vial 1G',j:2,s:'Vial'},{n:'Silk 3/0 HR 27 75cm',j:1,s:'Dos'},{n:'Suction Connecting Tube',j:1,s:'Pcs'},{n:'Sulfas Atropin 0,25mg/ml (Anestesi)',j:4,s:'Ampul'},{n:'Surflo IV Cath 16G x 2',j:1,s:'Pcs'},{n:'Underpad Non Steril 60 x 90 cm',j:1,s:'Pcs'},{n:'Venflon/Abocath 18-22G (Anestesi)',j:2,s:'Pcs'}]},
+  {id:402,nama:'EVD (DWS & Anak)',kat:'Bedah Saraf',obat:[],bmhp:[{n:'AC Swab',j:14,s:'Pcs'},{n:'Alphamed Pencil Standard Biru',j:1,s:'Pcs'},{n:'Apron One',j:3,s:'Pcs'},{n:'Aqua For Inj 25ml',j:1,s:'Ampul'},{n:'Arterial Blood Pressure Vygon (Anestesi)',j:1,s:'Pcs'},{n:'Atracurium Besylate Inj 10mg/ml',j:1,s:'Ampul'},{n:'Blood Set (Anestesi)',j:1,s:'Set'},{n:'Cefixime 100mg (Pulang)',j:20,s:'Kapsul'},{n:'Ceftriaxone 1g (Post Op)',j:2,s:'Vial'},{n:'Certofix Duo Paed S 513',j:1,s:'Pcs'},{n:'Compact II Breathing System Child (2161)',j:1,s:'Pcs'},{n:'CVC Triple Lumen (Anestesi)',j:1,s:'Pcs'},{n:'Disp Syringe 1 cc Tuberculin',j:1,s:'Pcs'},{n:'Disp Syringe 10 cc Nipro',j:3,s:'Pcs'},{n:'Disp Syringe 3 cc Nipro',j:3,s:'Pcs'},{n:'Disp Syringe 5 cc Nipro',j:4,s:'Pcs'},{n:'Double Spike',j:1,s:'Pcs'},{n:'Ecosol Ringer Lactate',j:2,s:'Kolf'},{n:'ETT (Anestesi)',j:1,s:'Pcs'},{n:'Fentanyl 50mcg/ml 2ml (Anestesi)',j:5,s:'Ampul'},{n:'Framycetin Sulfate 1% (10 cm x 10 cm)',j:1,s:'Pcs'},{n:'GRED Disp External Drainage Device',j:1,s:'Pcs'},{n:'Guedel Airways Size 0',j:1,s:'Pcs'},{n:'Infant/Pediatric Rem Polyhesive I E7510',j:1,s:'Pcs'},{n:'Ketorolak Inj (Post Op)',j:3,s:'Ampul'},{n:'Leukomed IV Film 6 x 8 cm',j:1,s:'Pcs'},{n:'Leukomed T Plus 7,2 x 5 cm',j:2,s:'Pcs'},{n:'Lidokain 2% + Epinefrin 1:80.000 Inj 2ml',j:1,s:'Ampul'},{n:'Midazolam 1mg/ml 5ml (Anestesi)',j:1,s:'Ampul'},{n:'Morphin 10mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Neostigmin 0,5mg/ml (Anestesi)',j:4,s:'Ampul'},{n:'Neostigmine Methylsulfate 0,5mg/ml',j:1,s:'Ampul'},{n:'Paracetamol 500mg (Pulang)',j:10,s:'Tab'},{n:'Paracetamol Infus 1000mg/100ml',j:1,s:'Flas'},{n:'Polysafety IV Catheter 24G',j:1,s:'Pcs'},{n:'Polysafety IV Catheter 26G',j:10,s:'Pcs'},{n:'Propofol Inj 1%',j:1,s:'Vial'},{n:'Rocuronium 10mg/ml (Anestesi)',j:1,s:'Vial'},{n:'Scalpel Blades No 15',j:2,s:'Pcs'},{n:'Sevoflurane 250ml',j:60,s:'ml'},{n:'Sulfas Atropin 0,25mg/ml (Anestesi)',j:4,s:'Ampul'}]}
+);
+
+// ── TAMBAHAN: KEBIDANAN BARU ─────────────────────────────────────────────────
+DATA.push(
+  {id:601,nama:'Laparatomi Kebidanan',kat:'Kebidanan',obat:[],bmhp:[{n:'Adult Corrugated Tubing Y Connector (Anestesi)',j:1,s:'Pcs'},{n:'Aesculap No 24',j:1,s:'Pcs'},{n:'Alcohol Swab (Anestesi)',j:5,s:'Pcs'},{n:'Apron Film White',j:3,s:'Pcs'},{n:'Asam Mefenamat (Post Op)',j:10,s:'Tab'},{n:'Asam Traneksamat Inj 500mg (Anestesi)',j:2,s:'Ampul'},{n:'Asering 500ml (Anestesi)',j:3,s:'Kolf'},{n:'Bacterial Filter Innoq (Anestesi)',j:1,s:'Pcs'},{n:'Betadine 200ml',j:200,s:'ml'},{n:'Blood Transfusion Set Otsuka (Anestesi)',j:2,s:'Set'},{n:'Button Switching Pencil Bipolar E2516H',j:1,s:'Pcs'},{n:'Canula Nasal Oxygen Adult',j:1,s:'Pcs'},{n:'Cathejel 10g Jelly 2% (Anestesi)',j:1,s:'Pcs'},{n:'Catheter Tip 60cc Terumo (Anestesi)',j:1,s:'Pcs'},{n:'Cefazolin 1g',j:2,s:'Vial'},{n:'Dexamethasone Inj 5mg/ml (Anestesi)',j:2,s:'Ampul'},{n:'Electrode Dewasa HR-OP55 (Anestesi)',j:5,s:'Pcs'},{n:'Elvacryl 2-0',j:1,s:'Dos'},{n:'Ephedrine Inj 50mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'ETT No 6.5/7/7.5/8 (Anestesi)',j:1,s:'Pcs'},{n:'Extension Tube 4 B Braun (Anestesi)',j:1,s:'Ampul'},{n:'Feeding Tube No 5 120cm JMS',j:1,s:'Pcs'},{n:'Foley Catheter 2 Way No 16',j:1,s:'Pcs'},{n:'Formalin Buffer',j:1,s:'Botol'},{n:'Fresofol 20ml (Anestesi)',j:1,s:'Vial'},{n:'Gelofusine 500ml (Anestesi)',j:1,s:'Flas'},{n:'Guedel (Anestesi)',j:1,s:'Pcs'},{n:'Hypafix 50cm',j:50,s:'cm'},{n:'Kasa Besar Steril 10x12 Isi 4 Lembar ISP',j:3,s:'Dos'},{n:'Katamin (Anestesi)',j:1,s:'ml'},{n:'Ketorolac Inj 30mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Leukomed IV Film',j:1,s:'Pcs'},{n:'Lidocain Inj 2%/2ml (Anestesi)',j:2,s:'Ampul'},{n:'Marcain Spinal Heavy 0,5% (Anestesi)',j:1,s:'Ampul'},{n:'Midazolam 5ml Inj 1mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Morphin (Anestesi)',j:0.2,s:'Ampul'},{n:'NaCl 0,9% Ecosol 500ml',j:2,s:'Kolf'},{n:'Neostigmin (Anestesi)',j:4,s:'Ampul'},{n:'NGT No 16 Terumo (Anestesi)',j:1,s:'Pcs'},{n:'Ondansetron 4mg/2ml (Anestesi)',j:1,s:'Ampul'},{n:'Paracetamol Infus 1000mg/100ml',j:1,s:'Flas'},{n:'Pronalges Supp 100mg',j:1,s:'Pcs'},{n:'Ranitidin Inj 50mg/2ml (Anestesi)',j:1,s:'Ampul'},{n:'Rem Polyhesive Adult E7507',j:1,s:'Pcs'},{n:'Ringer Lactate 500ml',j:2,s:'Kolf'},{n:'Rocuronium (Anestesi)',j:2,s:'Vial'},{n:'Sarung Tangan Non Steril',j:10,s:'Pcs'},{n:'Sarung Tangan Steril',j:5,s:'Pcs'},{n:'Sevoflurane (Anestesi)',j:50,s:'ml'},{n:'Spinocan No 25 (Anestesi)',j:1,s:'Pcs'},{n:'Spinocan No 27 (Anestesi)',j:1,s:'Pcs'},{n:'Spuit 10cc Terumo (Anestesi)',j:5,s:'Pcs'},{n:'Spuit 20cc Terumo',j:1,s:'Pcs'},{n:'Spuit 3cc Nipro (Anestesi)',j:5,s:'Pcs'},{n:'Spuit 5cc Nipro (Anestesi)',j:5,s:'Pcs'},{n:'Suction Catheter No 12 Cosmomed (Anestesi)',j:1,s:'Pcs'},{n:'Suction Connecting Tube Yankauer (Anestesi)',j:1,s:'Pcs'},{n:'Sulfas Atropin (Anestesi)',j:4,s:'Ampul'},{n:'Supratul/Cuticell',j:1,s:'Pcs'},{n:'Surgical Gown With Set In Sleeve L (Meditech)',j:4,s:'Set'},{n:'Tramadol 100mg/2ml (Anestesi)',j:1,s:'Ampul'},{n:'Transfix',j:1,s:'Pcs'},{n:'Underpad',j:1,s:'Pcs'},{n:'Urine Bag With Hanger',j:1,s:'Pcs'},{n:'Vasofix Safety 18 (Anestesi)',j:2,s:'Pcs'},{n:'Water for Injection 25ml (Anestesi)',j:2,s:'Ampul'},{n:'Water for Irrigation Otsuka 1000ml',j:1,s:'Flas'}]},
+  {id:602,nama:'Histeroskopi',kat:'Kebidanan',obat:[],bmhp:[{n:'Alcohol Swab 70% (Anestesi)',j:10,s:'Pcs'},{n:'Apron Film White',j:3,s:'Pcs'},{n:'Aquadest Steril 1L',j:3,s:'Flas'},{n:'Asam Mefenamat (Post Op)',j:10,s:'Tab'},{n:'Asam Traneksamat Inj 500mg (Anestesi)',j:2,s:'Ampul'},{n:'Asering 500ml (Anestesi)',j:1,s:'Kolf'},{n:'Bacterial Filter Innoq (Anestesi)',j:1,s:'Pcs'},{n:'Betadine 200ml',j:200,s:'ml'},{n:'Blood Transfusion Set Otsuka (Anestesi)',j:2,s:'Set'},{n:'Button Switching Pencil Bipolar E2516H',j:1,s:'Pcs'},{n:'Canula Nasal Oxygen Adult (Anestesi)',j:1,s:'Pcs'},{n:'Cefazolin 1g',j:2,s:'Vial'},{n:'Dexamethasone Inj 5mg/ml (Anestesi)',j:2,s:'Ampul'},{n:'Discofix Three Way B Braun',j:1,s:'Pcs'},{n:'E Care Film IV Dressing 6x7cm (Anestesi)',j:2,s:'Pcs'},{n:'Electrode Dewasa HR-OP55 (Anestesi)',j:5,s:'Pcs'},{n:'Ephedrine Inj 50mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Extension Tube 4 B Braun (Anestesi)',j:1,s:'Pcs'},{n:'Foley Catheter 2 Way No 16',j:1,s:'Pcs'},{n:'Formalin Buffer',j:1,s:'Botol'},{n:'Fresofol 20ml (Anestesi)',j:1,s:'Vial'},{n:'Guedel (Anestesi)',j:1,s:'Pcs'},{n:'Handpiece ESU',j:1,s:'Pcs'},{n:'Kasa Besar Steril 10x12 Isi 4 Lembar ISP',j:3,s:'Dos'},{n:'Kassa Rol Kecil',j:1,s:'Pcs'},{n:'Katamin (Anestesi)',j:1,s:'ml'},{n:'Ketorolac Inj 30mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Leukomed IV Film',j:1,s:'Pcs'},{n:'Lidocain Inj 2%/2ml (Anestesi)',j:2,s:'Ampul'},{n:'Marcain Spinal Heavy 0,5% (Anestesi)',j:1,s:'Ampul'},{n:'Maternity Pad',j:2,s:'Pcs'},{n:'Methergin',j:2,s:'Ampul'},{n:'Midazolam 5ml Inj 1mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Misoprostol',j:3,s:'Tab'},{n:'NaCl 0,9% Ecosol 500ml',j:2,s:'Kolf'},{n:'Ondansetron 4mg/2ml (Anestesi)',j:1,s:'Ampul'},{n:'Paracetamol (Anestesi)',j:1,s:'Flas'},{n:'Ranitidin Inj 50mg/2ml (Anestesi)',j:1,s:'Ampul'},{n:'Rem Polyhesive Adult E7507',j:1,s:'Pcs'},{n:'Ringer Lactate 500ml',j:2,s:'Kolf'},{n:'Sarung Tangan Non Steril',j:6,s:'Pcs'},{n:'Sarung Tangan Steril',j:3,s:'Pcs'},{n:'Sotatic Inj 10mg/2ml (Anestesi)',j:1,s:'Ampul'},{n:'Spinocan No 25 (Anestesi)',j:1,s:'Pcs'},{n:'Spinocan No 27 (Anestesi)',j:1,s:'Pcs'},{n:'Spuit 10cc Terumo (Anestesi)',j:5,s:'Pcs'},{n:'Spuit 1cc Tuberculin (Anestesi)',j:2,s:'Pcs'},{n:'Spuit 20cc Nipro (Anestesi)',j:2,s:'Pcs'},{n:'Spuit 3cc Nipro (Anestesi)',j:5,s:'Pcs'},{n:'Spuit 5cc Nipro (Anestesi)',j:5,s:'Pcs'},{n:'Surgical Gown With Set In Sleeve L (Meditech)',j:2,s:'Set'},{n:'Transfix',j:1,s:'Pcs'},{n:'Underpad',j:1,s:'Pcs'},{n:'Urine Bag With Hanger',j:1,s:'Pcs'},{n:'Vasofix Safety 18/20 (Anestesi)',j:1,s:'Pcs'},{n:'Water for Injection 25ml (Anestesi)',j:2,s:'Ampul'},{n:'Water for Irrigation Otsuka 1000ml',j:1,s:'Flas'}]},
+  {id:603,nama:'Laparoscopy Miomektomi',kat:'Kebidanan',obat:[],bmhp:[{n:'Adult Corrugated Tubing Y Connector (Anestesi)',j:1,s:'Pcs'},{n:'Aesculap No 11',j:1,s:'Pcs'},{n:'Alcohol Swab (Anestesi)',j:5,s:'Pcs'},{n:'Apron Film White',j:3,s:'Pcs'},{n:'Asam Mefenamat (Pulang)',j:15,s:'Tab'},{n:'Asam Traneksamat Inj (Anestesi)',j:2,s:'Ampul'},{n:'Asam Traneksamat Tab (Pulang)',j:15,s:'Tab'},{n:'Asering 500ml (Anestesi)',j:2,s:'Kolf'},{n:'Bacterial Filter Innoq (Anestesi)',j:1,s:'Pcs'},{n:'Betadine 200ml',j:200,s:'ml'},{n:'Blood Transfusion Set Otsuka (Anestesi)',j:1,s:'Set'},{n:'Button Switching Pencil Bipolar E2516H',j:1,s:'Pcs'},{n:'Canula Nasal Oxygen Adult',j:1,s:'Pcs'},{n:'Dexamethasone Inj 5mg/ml (Anestesi)',j:2,s:'Ampul'},{n:'Electrode Dewasa HR-OP55 (Anestesi)',j:3,s:'Pcs'},{n:'Ephedrine Inj 50mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Equicel 5x7,5cm G2203B',j:1,s:'Pcs'},{n:'ETT No 6.5/7/7.5/8 (Anestesi)',j:1,s:'Pcs'},{n:'Extension Tube 4 B Braun (Anestesi)',j:1,s:'Pcs'},{n:'Farpresin 20U/ml',j:1,s:'Ampul'},{n:'Fentanyl 100mcg/2ml (Anestesi)',j:1,s:'Ampul'},{n:'Foley Catheter 2 Way No 16',j:1,s:'Pcs'},{n:'Formalin Buffer',j:1,s:'Botol'},{n:'Fresofol 20ml (Anestesi)',j:1,s:'Vial'},{n:'Gelofusine 500ml (Anestesi)',j:1,s:'Flas'},{n:'Gentamisin',j:1,s:'Ampul'},{n:'Guedel (Anestesi)',j:1,s:'Pcs'},{n:'Kasa Besar Steril 10x12 Isi 4 Lembar ISP',j:3,s:'Dos'},{n:'Katamin (Anestesi)',j:1,s:'ml'},{n:'Ketorolac Inj (Anestesi)',j:1,s:'Ampul'},{n:'Leukomed IV Film',j:4,s:'Pcs'},{n:'Lidocain Inj 2% (Anestesi)',j:2,s:'Ampul'},{n:'LO Bag',j:1,s:'Pcs'},{n:'Midazolam (Anestesi)',j:1,s:'Ampul'},{n:'Monosyn 1-0 RB',j:1,s:'Dos'},{n:'Morphin (Anestesi)',j:0.2,s:'Ampul'},{n:'NaCl 0,9% 100cc',j:1,s:'Kolf'},{n:'NaCl 0,9% Ecosol 500ml',j:2,s:'Kolf'},{n:'Neostigmin (Anestesi)',j:4,s:'Ampul'},{n:'NGT No 16',j:1,s:'Pcs'},{n:'Ondansetron 4mg/2ml (Anestesi)',j:1,s:'Ampul'},{n:'Paracetamol (Anestesi)',j:4,s:'Ampul'},{n:'Paracetamol Infus (Post Op)',j:3,s:'Flas'},{n:'PGA 2-0 5/8 RB',j:1,s:'Dos'},{n:'Pronalges Supp 100mg',j:3,s:'Pcs'},{n:'Ranitidin Inj (Anestesi)',j:1,s:'Ampul'},{n:'Rocuronium (Anestesi)',j:2,s:'Vial'},{n:'Sarung Tangan Non Steril',j:10,s:'Pcs'},{n:'Sarung Tangan Steril',j:3,s:'Pcs'},{n:'Sevoflurane (Anestesi)',j:50,s:'ml'},{n:'Sofra-Tulle',j:1,s:'Pcs'},{n:'Spuit 10cc Terumo',j:3,s:'Pcs'},{n:'Spuit 1cc Terumo',j:1,s:'Pcs'},{n:'Spuit 20cc Terumo',j:1,s:'Pcs'},{n:'Suction Catheter No 12 Cosmomed (Anestesi)',j:1,s:'Pcs'},{n:'Suction Connecting Tube Yankauer (Anestesi)',j:1,s:'Pcs'},{n:'Sulfas Atropin (Anestesi)',j:4,s:'Ampul'},{n:'Surgical Gown With Set In Sleeve L (Meditech)',j:3,s:'Set'},{n:'Tramadol 100mg/2ml (Anestesi)',j:1,s:'Ampul'},{n:'Transfix',j:1,s:'Pcs'},{n:'Trocar 10 (Reuse 1/4)',j:1,s:'Pcs'},{n:'Trocar 5 (Reuse 1/4)',j:3,s:'Pcs'},{n:'Underpad',j:1,s:'Pcs'},{n:'Urine Bag With Hanger',j:1,s:'Pcs'},{n:'Vasofix Safety 18 (Anestesi)',j:2,s:'Pcs'},{n:'Water for Injection 25ml (Anestesi)',j:2,s:'Ampul'},{n:'Water for Irrigation Otsuka 1000ml',j:2,s:'Flas'}]},
+  {id:604,nama:'Laparoscopy Salpingektomi',kat:'Kebidanan',obat:[],bmhp:[{n:'Adult Corrugated Tubing Y Connector (Anestesi)',j:1,s:'Pcs'},{n:'Aesculap No 11',j:1,s:'Pcs'},{n:'Alcohol Swab (Anestesi)',j:5,s:'Pcs'},{n:'Apron Film White',j:3,s:'Pcs'},{n:'Asam Mefenamat (Pulang)',j:15,s:'Tab'},{n:'Asam Traneksamat Inj (Anestesi)',j:2,s:'Ampul'},{n:'Asam Traneksamat Tab (Pulang)',j:15,s:'Tab'},{n:'Asering 500ml (Anestesi)',j:2,s:'Kolf'},{n:'Bacterial Filter Innoq (Anestesi)',j:1,s:'Pcs'},{n:'Benang PGA 2-0 5/8 RB',j:1,s:'Dos'},{n:'Betadine 200ml',j:200,s:'ml'},{n:'Blood Transfusion Set Otsuka (Anestesi)',j:1,s:'Set'},{n:'Button Switching Pencil Bipolar E2516H',j:1,s:'Pcs'},{n:'Canula Nasal Oxygen Adult',j:1,s:'Pcs'},{n:'Dexamethasone Inj 5mg/ml (Anestesi)',j:2,s:'Ampul'},{n:'Electrode Dewasa HR-OP55 (Anestesi)',j:3,s:'Pcs'},{n:'Elvacryl 2-0',j:1,s:'Dos'},{n:'Ephedrine Inj 50mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'ETT No 6.5/7/7.5/8 (Anestesi)',j:1,s:'Pcs'},{n:'Extension Tube 4 B Braun (Anestesi)',j:1,s:'Pcs'},{n:'Fentanyl 100mcg/2ml (Anestesi)',j:1,s:'Ampul'},{n:'Foley Catheter 2 Way No 16',j:1,s:'Pcs'},{n:'Formalin Buffer 250cc',j:1,s:'Botol'},{n:'Fresofol 20ml (Anestesi)',j:1,s:'Vial'},{n:'Gelofusine 500ml (Anestesi)',j:1,s:'Flas'},{n:'Gentamisin',j:1,s:'Ampul'},{n:'Guedel (Anestesi)',j:1,s:'Pcs'},{n:'Infus Set Dewasa',j:1,s:'Set'},{n:'Kasa Besar Steril 10x12 Isi 4 Lembar ISP',j:3,s:'Dos'},{n:'Katamin (Anestesi)',j:1,s:'ml'},{n:'Ketorolac Inj (Anestesi)',j:1,s:'Ampul'},{n:'Leukomed IV Film',j:4,s:'Pcs'},{n:'Lidocain Inj 2% (Anestesi)',j:2,s:'Ampul'},{n:'Midazolam (Anestesi)',j:1,s:'Ampul'},{n:'Morphin (Anestesi)',j:0.2,s:'Ampul'},{n:'NaCl 0,9% 100cc',j:1,s:'Kolf'},{n:'Neostigmin (Anestesi)',j:4,s:'Ampul'},{n:'NGT No 16',j:1,s:'Pcs'},{n:'Ondansetron 4mg/2ml (Anestesi)',j:1,s:'Ampul'},{n:'Paracetamol (Anestesi)',j:4,s:'Ampul'},{n:'Paracetamol Infus (Post Op)',j:3,s:'Flas'},{n:'Ranitidin Inj (Anestesi)',j:1,s:'Ampul'},{n:'Rocuronium (Anestesi)',j:2,s:'Vial'},{n:'Sarung Tangan Non Steril',j:10,s:'Pcs'},{n:'Sarung Tangan Steril',j:3,s:'Pcs'},{n:'Sevoflurane (Anestesi)',j:50,s:'ml'},{n:'Sofra-Tulle',j:1,s:'Pcs'},{n:'Spuit 10cc Terumo',j:3,s:'Pcs'},{n:'Spuit 1cc Terumo',j:1,s:'Pcs'},{n:'Suction Catheter No 12 (Anestesi)',j:1,s:'Pcs'},{n:'Suction Connecting Tube Yankauer (Anestesi)',j:1,s:'Pcs'},{n:'Sulfas Atropin (Anestesi)',j:4,s:'Ampul'},{n:'Surgical Gown With Set In Sleeve L (Meditech)',j:3,s:'Set'},{n:'Tramadol 100mg/2ml (Anestesi)',j:1,s:'Ampul'},{n:'Transfix',j:1,s:'Pcs'},{n:'Trocar 10 (Reuse 1/4)',j:1,s:'Pcs'},{n:'Trocar 5 (Reuse 1/4)',j:3,s:'Pcs'},{n:'Underpad',j:1,s:'Pcs'},{n:'Urine Bag With Hanger',j:1,s:'Pcs'},{n:'Vasofix Safety 18 (Anestesi)',j:2,s:'Pcs'},{n:'Water for Injection 25ml (Anestesi)',j:2,s:'Ampul'},{n:'Water for Irrigation Otsuka 1000ml',j:2,s:'Flas'}]},
+  {id:605,nama:'Kuretase',kat:'Kebidanan',obat:[],bmhp:[{n:'Adult Corrugated Tubing Y Connector (Anestesi)',j:1,s:'Pcs'},{n:'Alcohol Swab (Anestesi)',j:10,s:'Pcs'},{n:'Apron Film White',j:2,s:'Pcs'},{n:'Asam Mefenamat (Pulang)',j:15,s:'Tab'},{n:'Asam Traneksamat Inj (Anestesi)',j:2,s:'Ampul'},{n:'Asam Traneksamat Tab (Pulang)',j:15,s:'Tab'},{n:'Asering 500ml (Anestesi)',j:1,s:'Kolf'},{n:'Bacterial Filter Innoq (Anestesi)',j:1,s:'Pcs'},{n:'Betadine 200ml',j:200,s:'ml'},{n:'Blood Transfusion Set Otsuka (Anestesi)',j:1,s:'Set'},{n:'Canula Nasal Oxygen Adult (Anestesi)',j:1,s:'Pcs'},{n:'Cefazolin 1g',j:2,s:'Vial'},{n:'Dexamethasone Inj 5mg/ml (Anestesi)',j:2,s:'Ampul'},{n:'E Care Film IV Dressing 6x7cm (Anestesi)',j:2,s:'Pcs'},{n:'Electrode Dewasa HR-OP55 (Anestesi)',j:3,s:'Pcs'},{n:'Ephedrine Inj 50mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Extension Tube 4 B Braun (Anestesi)',j:1,s:'Pcs'},{n:'Fentanyl 100mcg/2ml (Anestesi)',j:1,s:'Ampul'},{n:'Foley Catheter 2 Way No 16',j:1,s:'Pcs'},{n:'Formalin Buffer 50cc',j:1,s:'Botol'},{n:'Fresofol 20ml (Anestesi)',j:1,s:'Vial'},{n:'Guedel (Anestesi)',j:1,s:'Pcs'},{n:'Kasa Besar Steril 10x12 Isi 4 Lembar ISP',j:2,s:'Dos'},{n:'Katamin (Anestesi)',j:1,s:'ml'},{n:'Ketorolac Inj (Anestesi)',j:1,s:'Ampul'},{n:'Lidocain Inj 2% (Anestesi)',j:2,s:'Ampul'},{n:'Marcain Spinal Heavy 0,5% (Anestesi)',j:1,s:'Ampul'},{n:'Midazolam (Anestesi)',j:1,s:'Ampul'},{n:'Misoprostol',j:3,s:'Tab'},{n:'Paracetamol (Anestesi)',j:1,s:'Flas'},{n:'Paracetamol Infus (Post Op)',j:3,s:'Flas'},{n:'Ranitidin Inj (Anestesi)',j:1,s:'Ampul'},{n:'Sarung Tangan Non Steril',j:4,s:'Pcs'},{n:'Sarung Tangan Steril',j:2,s:'Pcs'},{n:'Spinocan No 25/27 (Anestesi)',j:1,s:'Pcs'},{n:'Spuit 10cc Terumo (Anestesi)',j:5,s:'Pcs'},{n:'Spuit 20cc Nipro (Anestesi)',j:2,s:'Pcs'},{n:'Spuit 3cc Nipro (Anestesi)',j:5,s:'Pcs'},{n:'Spuit 5cc Nipro (Anestesi)',j:5,s:'Pcs'},{n:'Surgical Gown With Set In Sleeve L (Meditech)',j:2,s:'Set'},{n:'Transfix',j:1,s:'Pcs'},{n:'Underpad',j:1,s:'Pcs'},{n:'Urine Bag With Hanger',j:1,s:'Pcs'},{n:'Vasofix Safety 18/20 (Anestesi)',j:2,s:'Pcs'},{n:'Water for Injection 25ml (Anestesi)',j:2,s:'Ampul'}]},
+  {id:606,nama:'LLETZ',kat:'Kebidanan',obat:[],bmhp:[{n:'Adult Corrugated Tubing Y Connector (Anestesi)',j:1,s:'Pcs'},{n:'Alcohol Swab (Anestesi)',j:10,s:'Pcs'},{n:'Apron Film White',j:2,s:'Pcs'},{n:'Asam Mefenamat (Pulang)',j:15,s:'Tab'},{n:'Asam Traneksamat Inj (Anestesi)',j:2,s:'Ampul'},{n:'Asam Traneksamat Tab (Pulang)',j:15,s:'Tab'},{n:'Asering 500ml (Anestesi)',j:1,s:'Kolf'},{n:'Bacterial Filter Innoq (Anestesi)',j:1,s:'Pcs'},{n:'Betadine 200ml',j:200,s:'ml'},{n:'Blood Transfusion Set Otsuka (Anestesi)',j:1,s:'Set'},{n:'Button Switching Pencil Bipolar E2516H',j:1,s:'Pcs'},{n:'Canula Nasal Oxygen Adult (Anestesi)',j:1,s:'Pcs'},{n:'Cefazolin 1g',j:2,s:'Vial'},{n:'Dexamethasone Inj 5mg/ml (Anestesi)',j:2,s:'Ampul'},{n:'E Care Film IV Dressing 6x7cm (Anestesi)',j:2,s:'Pcs'},{n:'Electrode Dewasa HR-OP55 (Anestesi)',j:3,s:'Pcs'},{n:'Ephedrine Inj 50mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Extension Tube 4 B Braun (Anestesi)',j:1,s:'Pcs'},{n:'Fentanyl 100mcg/2ml (Anestesi)',j:1,s:'Ampul'},{n:'Foley Catheter 2 Way No 16',j:1,s:'Pcs'},{n:'Formalin Buffer 50cc',j:1,s:'Botol'},{n:'Fresofol 20ml (Anestesi)',j:1,s:'Vial'},{n:'Guedel (Anestesi)',j:1,s:'Pcs'},{n:'Kasa Besar Steril 10x12 Isi 4 Lembar ISP',j:2,s:'Dos'},{n:'Katamin (Anestesi)',j:1,s:'ml'},{n:'Ketorolac Inj (Anestesi)',j:1,s:'Ampul'},{n:'Lidocain Inj 2% (Anestesi)',j:2,s:'Ampul'},{n:'Marcain Spinal Heavy 0,5% (Anestesi)',j:1,s:'Ampul'},{n:'Midazolam (Anestesi)',j:1,s:'Ampul'},{n:'Misoprostol',j:3,s:'Tab'},{n:'NaCl 0,9% Ecosol 500ml',j:1,s:'Kolf'},{n:'Paracetamol (Anestesi)',j:1,s:'Flas'},{n:'Paracetamol Infus (Post Op)',j:3,s:'Flas'},{n:'PGA 2-0 RB',j:1,s:'Dos'},{n:'Ranitidin Inj (Anestesi)',j:1,s:'Ampul'},{n:'Rem Polyhesive Adult E7507',j:1,s:'Pcs'},{n:'Sarung Tangan Non Steril',j:4,s:'Pcs'},{n:'Sarung Tangan Steril',j:2,s:'Pcs'},{n:'Spinocan No 25/27 (Anestesi)',j:1,s:'Pcs'},{n:'Spuit 10cc (Anestesi)',j:2,s:'Pcs'},{n:'Spuit 10cc Terumo (Anestesi)',j:5,s:'Pcs'},{n:'Spuit 20cc Nipro (Anestesi)',j:2,s:'Pcs'},{n:'Spuit 3cc Nipro (Anestesi)',j:5,s:'Pcs'},{n:'Spuit 5cc Nipro (Anestesi)',j:5,s:'Pcs'},{n:'Suction Connecting Tube',j:1,s:'Pcs'},{n:'Surgical Gown With Set In Sleeve L (Meditech)',j:2,s:'Set'},{n:'Transfix',j:1,s:'Pcs'},{n:'Underpad',j:1,s:'Pcs'},{n:'Urine Bag With Hanger',j:1,s:'Pcs'},{n:'Vasofix Safety 18/20 (Anestesi)',j:2,s:'Pcs'},{n:'Water for Injection 25ml (Anestesi)',j:2,s:'Ampul'}]},
+  {id:607,nama:'Marsup Eksisi',kat:'Kebidanan',obat:[],bmhp:[{n:'Aesculap No 11',j:1,s:'Pcs'},{n:'Alcohol Swab (Anestesi)',j:5,s:'Pcs'},{n:'Apron Film White',j:2,s:'Pcs'},{n:'Asam Mefenamat (Pulang)',j:15,s:'Tab'},{n:'Asam Traneksamat Inj (Anestesi)',j:2,s:'Ampul'},{n:'Asam Traneksamat Tab (Pulang)',j:15,s:'Tab'},{n:'Betadine 200ml',j:200,s:'ml'},{n:'Blood Transfusion Set Otsuka (Anestesi)',j:2,s:'Set'},{n:'Button Switching Pencil Bipolar E2516H',j:1,s:'Pcs'},{n:'Canula Nasal Oxygen Adult (Anestesi)',j:1,s:'Pcs'},{n:'Cathejel 10g (Anestesi)',j:1,s:'Pcs'},{n:'Cefazolin 1g',j:2,s:'Vial'},{n:'Dexamethasone Inj 5mg/ml (Anestesi)',j:2,s:'Ampul'},{n:'E Care Film IV Dressing 6x7cm (Anestesi)',j:2,s:'Pcs'},{n:'Electrode Dewasa HR-OP55 (Anestesi)',j:3,s:'Pcs'},{n:'Ephedrine Inj 50mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Extension Tube 4 B Braun (Anestesi)',j:1,s:'Pcs'},{n:'Foley Catheter 2 Way No 16',j:1,s:'Pcs'},{n:'Fresofol 20ml (Anestesi)',j:1,s:'Vial'},{n:'Kasa Besar Steril 10x12 Isi 4 Lembar ISP',j:2,s:'Dos'},{n:'Katamin (Anestesi)',j:1,s:'ml'},{n:'Ketorolac Inj (Anestesi)',j:1,s:'Ampul'},{n:'Lidocain Inj 2% (Anestesi)',j:2,s:'Ampul'},{n:'Marcain Spinal Heavy 0,5% (Anestesi)',j:1,s:'Ampul'},{n:'Midazolam (Anestesi)',j:1,s:'Ampul'},{n:'Morphin (Anestesi)',j:0.2,s:'ml'},{n:'NaCl 0,9% 100cc',j:1,s:'Kolf'},{n:'NaCl 0,9% Ecosol 500ml',j:1,s:'Kolf'},{n:'Ondansetron 4mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Paracetamol (Post Op)',j:4,s:'Flas'},{n:'PGA 2-0 RB',j:1,s:'Dos'},{n:'Ranitidin Inj (Anestesi)',j:1,s:'Ampul'},{n:'Rem Polyhesive Adult E7507',j:1,s:'Pcs'},{n:'Ringer Lactate 500ml (Anestesi)',j:6,s:'Kolf'},{n:'Sarung Tangan Non Steril',j:4,s:'Pcs'},{n:'Sarung Tangan Steril',j:2,s:'Pcs'},{n:'Sevoflurane (Anestesi)',j:50,s:'ml'},{n:'Spinocan No 25 (Anestesi)',j:1,s:'Pcs'},{n:'Spinocan No 27 (Anestesi)',j:1,s:'Pcs'},{n:'Spuit 10cc Terumo (Anestesi)',j:4,s:'Pcs'},{n:'Spuit 3cc Nipro (Anestesi)',j:5,s:'Pcs'},{n:'Spuit 5cc Nipro (Anestesi)',j:5,s:'Pcs'},{n:'Surgical Gown With Set In Sleeve L (Meditech)',j:2,s:'Set'},{n:'Transfix',j:1,s:'Pcs'},{n:'Underpad',j:1,s:'Pcs'},{n:'Urine Bag With Hanger',j:1,s:'Pcs'},{n:'Vasofix Safety 18 (Anestesi)',j:2,s:'Pcs'},{n:'Water for Injection 25ml (Anestesi)',j:2,s:'Ampul'}]},
+  {id:608,nama:'Miom Geburt',kat:'Kebidanan',obat:[],bmhp:[{n:'Aesculap No 11',j:1,s:'Pcs'},{n:'Alcohol Swab (Anestesi)',j:5,s:'Pcs'},{n:'Apron Film White',j:2,s:'Pcs'},{n:'Asam Mefenamat (Pulang)',j:15,s:'Tab'},{n:'Asam Traneksamat Inj (Anestesi)',j:2,s:'Ampul'},{n:'Asam Traneksamat Tab (Pulang)',j:15,s:'Tab'},{n:'Betadine 200ml',j:200,s:'ml'},{n:'Blood Transfusion Set Otsuka (Anestesi)',j:2,s:'Set'},{n:'Button Switching Pencil Bipolar E2516H',j:1,s:'Pcs'},{n:'Canula Nasal Oxygen Adult (Anestesi)',j:1,s:'Pcs'},{n:'Cefazolin 1g',j:2,s:'Vial'},{n:'Dexamethasone Inj 5mg/ml (Anestesi)',j:2,s:'Ampul'},{n:'E Care Film IV Dressing 6x7cm (Anestesi)',j:2,s:'Pcs'},{n:'Electrode Dewasa HR-OP55 (Anestesi)',j:3,s:'Pcs'},{n:'Ephedrine Inj 50mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Extension Tube 4 B Braun (Anestesi)',j:1,s:'Pcs'},{n:'Foley Catheter 2 Way No 16',j:1,s:'Pcs'},{n:'Fresofol 20ml (Anestesi)',j:1,s:'Vial'},{n:'Kasa Besar Steril 10x12 Isi 4 Lembar ISP',j:2,s:'Dos'},{n:'Katamin (Anestesi)',j:1,s:'ml'},{n:'Ketorolac Inj (Anestesi)',j:1,s:'Ampul'},{n:'Lidocain Inj 2% (Anestesi)',j:2,s:'Ampul'},{n:'Marcain Spinal Heavy 0,5% (Anestesi)',j:1,s:'Ampul'},{n:'Midazolam (Anestesi)',j:1,s:'Ampul'},{n:'Morphin (Anestesi)',j:0.2,s:'ml'},{n:'NaCl 0,9% 100cc',j:1,s:'Kolf'},{n:'NaCl 0,9% Ecosol 500ml',j:2,s:'Kolf'},{n:'Ondansetron 4mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Paracetamol (Post Op)',j:3,s:'Flas'},{n:'PGA 1 HR 48',j:1,s:'Dos'},{n:'PGA 2-0 RB',j:1,s:'Dos'},{n:'Ranitidin Inj (Anestesi)',j:1,s:'Ampul'},{n:'Rem Polyhesive Adult E7507',j:1,s:'Pcs'},{n:'Ringer Lactate 500ml (Anestesi)',j:6,s:'Kolf'},{n:'Sarung Tangan Non Steril',j:4,s:'Pcs'},{n:'Sarung Tangan Steril',j:2,s:'Pcs'},{n:'Spinocan No 25 (Anestesi)',j:1,s:'Pcs'},{n:'Spinocan No 27 (Anestesi)',j:1,s:'Pcs'},{n:'Spuit 10cc Terumo (Anestesi)',j:4,s:'Pcs'},{n:'Spuit 3cc Nipro (Anestesi)',j:5,s:'Pcs'},{n:'Spuit 5cc Nipro (Anestesi)',j:5,s:'Pcs'},{n:'Surgical Gown With Set In Sleeve L (Meditech)',j:2,s:'Set'},{n:'Transfix',j:1,s:'Pcs'},{n:'Underpad',j:1,s:'Pcs'},{n:'Urine Bag With Hanger',j:1,s:'Pcs'},{n:'Vasofix Safety 18 (Anestesi)',j:2,s:'Pcs'},{n:'Water for Injection 25ml (Anestesi)',j:2,s:'Ampul'}]}
+);
+
+// ── TAMBAHAN: UROLOGI BARU ───────────────────────────────────────────────────
+DATA.push(
+  {id:701,nama:'Meatoplasty — Anestesi Spinal',kat:'Urologi',obat:[],bmhp:[{n:'Ceftriaxone (Post Op)',j:6,s:'Vial'},{n:'Disp Syringe 10cc Nipro',j:1,s:'Pcs'},{n:'Ibmed Gel Lidocain 11ml',j:1,s:'Pcs'},{n:'Ibuprofen Tab (Post Op)',j:10,s:'Tab'},{n:'Levofloxacin Tab (Post Op)',j:5,s:'Tab'},{n:'NaCl 0,9% 100ml',j:1,s:'Kolf'},{n:'Polifix 10cm x 5cm',j:0.2,s:'Rol'},{n:'Ranitidin Tab (Post Op)',j:6,s:'Tab'},{n:'Surgical Gown w/ 2 pcs Hand Towels Size XL',j:3,s:'Set'},{n:'Vicryl 5/0',j:2,s:'Dos'}]},
+  {id:702,nama:'Litotripsy Batu Buli — Anestesi Spinal',kat:'Urologi',obat:[],bmhp:[{n:'Ceftriaxone (Post Op)',j:6,s:'Vial'},{n:'Disp Syringe 10cc Nipro',j:1,s:'Pcs'},{n:'Ibmed Gel Lidocain 11ml',j:1,s:'Pcs'},{n:'Ibuprofen Tab (Post Op)',j:10,s:'Tab'},{n:'Levofloxacin Tab (Post Op)',j:5,s:'Tab'},{n:'NaCl 0,9% 100ml',j:1,s:'Kolf'},{n:'Polifix 10cm x 5cm',j:0.2,s:'Rol'},{n:'Ranitidin Tab (Post Op)',j:6,s:'Tab'},{n:'Surgical Gown w/ 2 pcs Hand Towels Size XL',j:3,s:'Set'}]},
+  {id:703,nama:'Nefrostomi Bilateral — Anestesi Spinal',kat:'Urologi',obat:[],bmhp:[{n:'Ibuprofen Tab (Post Op)',j:10,s:'Tab'},{n:'KY Jelly',j:1,s:'Tube'},{n:'Levofloxacin Tab (Post Op)',j:5,s:'Tab'},{n:'Ranitidin Tab (Post Op)',j:6,s:'Tab'}]},
+  {id:704,nama:'Dilatasi Uretra — Anestesi Umum',kat:'Urologi',obat:[],bmhp:[{n:'Ibuprofen Tab (Post Op)',j:10,s:'Tab'},{n:'Levofloxacin Tab (Post Op)',j:5,s:'Tab'},{n:'Ranitidin Tab (Post Op)',j:6,s:'Tab'},{n:'Silikon Catheter',j:1,s:'Pcs'},{n:'Xylocaine Jelly',j:1,s:'Pcs'}]},
+  {id:705,nama:'Evakuasi Blood Clot — Anestesi Umum',kat:'Urologi',obat:[],bmhp:[{n:'Ceftriaxone (Post Op)',j:6,s:'Vial'},{n:'Disp Syringe 10cc Nipro',j:1,s:'Pcs'},{n:'Ibmed Gel Lidocain 11ml',j:1,s:'Pcs'},{n:'Ibuprofen Tab (Post Op)',j:10,s:'Tab'},{n:'Levofloxacin Tab (Post Op)',j:5,s:'Tab'},{n:'NaCl 0,9% 100ml',j:1,s:'Kolf'},{n:'Polifix 10cm x 5cm',j:0.2,s:'Rol'},{n:'Ranitidin Tab (Post Op)',j:6,s:'Tab'},{n:'Surgical Gown w/ 2 pcs Hand Towels Size XL',j:3,s:'Set'}]},
+  {id:706,nama:'Laparascopy UDT — Anestesi Umum',kat:'Urologi',obat:[],bmhp:[{n:'AC Swab',j:1,s:'Pcs'},{n:'Adult Rem Polyhesive II E7507',j:1,s:'Pcs'},{n:'Apron One',j:4,s:'Pcs'},{n:'Aqua For Inj 25ml',j:1,s:'Ampul'},{n:'Asam Traneksamat Inj 100mg/ml 5ml',j:2,s:'Ampul'},{n:'Blue Sensor R-OO-S',j:3,s:'Pcs'},{n:'Camera Bag Plastic',j:1,s:'Pcs'},{n:'Cefixime Tab (Post Op)',j:10,s:'Tab'},{n:'Compact Breathing System Adult 1,5M',j:1,s:'Pcs'},{n:'Dexamethasone Amp 5mg',j:1,s:'Ampul'},{n:'Disp Syringe 10cc Nipro',j:7,s:'Pcs'},{n:'Disp Syringe 1cc Tuberculin Nipro',j:1,s:'Pcs'},{n:'Disp Syringe 3cc Nipro',j:1,s:'Pcs'},{n:'Disp Syringe 5cc Nipro',j:2,s:'Pcs'},{n:'Disposable Trocar 5mm',j:0.4,s:'Pcs'},{n:'Double Spike',j:1,s:'Pcs'},{n:'Endotracheal Tube No 7 Cuff',j:1,s:'Pcs'},{n:'Ephedrine Inj 50mg/ml',j:1,s:'Ampul'},{n:'Equicel 5x7,5cm',j:1,s:'Pcs'},{n:'Extension Tube ET-2 100cm',j:1,s:'Pcs'},{n:'Fentanyl Citrate Inj 100mcg/2ml',j:3,s:'Ampul'},{n:'Foley Catheter 8fr 2 Way',j:1,s:'Pcs'},{n:'Framycetin Sulfate 1% (10cm x 10cm)',j:1,s:'Pcs'},{n:'Guedel Airways Size 2 Hijau',j:1,s:'Pcs'},{n:'Head Camera Cover',j:1,s:'Pcs'},{n:'Ibuprofen Tab (Post Op)',j:10,s:'Tab'},{n:'Innoq Bacterial/Viral Filter Adult HMEF',j:1,s:'Pcs'},{n:'Ketorolac Inj 30mg/ml',j:1,s:'Ampul'},{n:'Markain 0,5% PDF',j:1,s:'Ampul'},{n:'Midazolam HCl Inj 1mg/ml',j:1,s:'Ampul'},{n:'Morphin Inj 10mg',j:1,s:'Ampul'},{n:'NaCl 0,9% 500ml',j:2,s:'Kolf'},{n:'Nasal Canula Adult',j:1,s:'Pcs'},{n:'Neostigmine Methylsulfate 0,5mg/ml',j:2,s:'Ampul'},{n:'Omeprazole Inj 40mg',j:1,s:'Vial'},{n:'Onemed Soft Pad',j:1,s:'Pcs'},{n:'Paracetamol Infus 1000mg/100ml',j:1,s:'Flas'},{n:'Polifix 10cm x 5cm',j:0.4,s:'Rol'},{n:'Propofol Inj 1%',j:1,s:'Vial'},{n:'Ranitidin Tab (Post Op)',j:6,s:'Tab'},{n:'Rocuronium Bromide Inj 10mg/ml',j:1,s:'Vial'},{n:'Scalpel Blades No 11',j:1,s:'Pcs'},{n:'Sevoflurane 250ml',j:40,s:'ml'},{n:'Suction Catheter Onemed CH 12',j:1,s:'Pcs'},{n:'Suction Connecting Tube',j:1,s:'Pcs'},{n:'Sulfas Atropin 0,25mg 1ml',j:2,s:'Ampul'},{n:'Surgical Connecting Tube 2 Funnel',j:1,s:'Pcs'},{n:'Surgical Gown w/ 2 pcs Hand Towels Size XL',j:3,s:'Set'},{n:'Three Way Stopcock',j:1,s:'Pcs'},{n:'Urobag 2000 Steril Onemed',j:2,s:'Pcs'},{n:'Vicryl 3/0',j:2,s:'Dos'}]},
+  {id:707,nama:'Burried Penis Surgery — Anestesi Umum',kat:'Urologi',obat:[],bmhp:[{n:'AC Swab',j:3,s:'Pcs'},{n:'Adult Rem Polyhesive II E7507',j:1,s:'Pcs'},{n:'Alphamed Pencil Standard Biru',j:1,s:'Pcs'},{n:'Apron One',j:4,s:'Pcs'},{n:'Aqua For Inj 25ml',j:1,s:'Ampul'},{n:'Blood Set',j:1,s:'Set'},{n:'Chloramphenicol ZM 1%',j:1,s:'Pcs'},{n:'Chroma Catheter 2 Way CH 6',j:1,s:'Pcs'},{n:'Compact Breathing System Adult 1,5M',j:1,s:'Pcs'},{n:'Dexamethasone Amp 5mg',j:1,s:'Ampul'},{n:'Disp Syringe 10cc Nipro',j:6,s:'Pcs'},{n:'Disp Syringe 3cc Nipro',j:3,s:'Pcs'},{n:'Disp Syringe 5cc Nipro',j:1,s:'Pcs'},{n:'Endotracheal Tube No 5.5 Cuff',j:1,s:'Pcs'},{n:'Ephedrine Inj 50mg/ml',j:1,s:'Ampul'},{n:'Equispon 80x50x10mm',j:1,s:'Pcs'},{n:'Fentanyl Citrate Inj 100mcg/2ml',j:1,s:'Ampul'},{n:'Framycetin Sulfate 1% (10cm x 10cm)',j:1,s:'Pcs'},{n:'Gelafusal Infus 500ml',j:1,s:'Flas'},{n:'Guedel Airways Size 2 Hijau',j:1,s:'Pcs'},{n:'Ibmed Gel Lidocain 11ml',j:1,s:'Pcs'},{n:'Ibuprofen Tab (Post Op)',j:10,s:'Tab'},{n:'Infusion Set Dewasa',j:1,s:'Set'},{n:'Innoq Bacterial/Viral Filter Adult HMEF',j:1,s:'Pcs'},{n:'Leukopor 1,25cm x 9,2m',j:1,s:'Pcs'},{n:'Levofloxacin Tab (Post Op)',j:5,s:'Tab'},{n:'Morphin Inj 10mg',j:1,s:'Ampul'},{n:'NaCl 0,9% 100ml',j:1,s:'Kolf'},{n:'Neostigmine Methylsulfate 0,5mg/ml',j:1,s:'Ampul'},{n:'Onemed Soft Pad',j:2,s:'Pcs'},{n:'Paracetamol Infus 1000mg/100ml',j:1,s:'Flas'},{n:'PDS 5/0',j:2,s:'Dos'},{n:'Polifix 10cm x 5cm',j:1,s:'Rol'},{n:'Propofol Inj 1%',j:1,s:'Vial'},{n:'Ranitidin Tab (Post Op)',j:6,s:'Tab'},{n:'Ringer Lactate 500ml',j:4,s:'Kolf'},{n:'Scalpel Blades No 15',j:1,s:'Pcs'},{n:'Sevoflurane 250ml',j:40,s:'ml'},{n:'Suction Catheter Onemed CH 10',j:1,s:'Pcs'},{n:'Suction Connecting Tube',j:2,s:'Pcs'},{n:'Sulfas Atropin 0,25mg 1ml',j:1,s:'Ampul'},{n:'Surgical Connecting Tube 2 Funnel',j:2,s:'Pcs'},{n:'Surgical Gown w/ 2 pcs Hand Towels Size XL',j:4,s:'Set'},{n:'Three Way Stopcock',j:1,s:'Pcs'},{n:'Urobag 2000 Steril',j:1,s:'Pcs'}]},
+  {id:708,nama:'Laparascopy Renal Cyst Excision — Anestesi Umum',kat:'Urologi',obat:[],bmhp:[{n:'AC Swab',j:1,s:'Pcs'},{n:'Adult Rem Polyhesive II E7507',j:1,s:'Pcs'},{n:'Alphamed Pencil Standard Biru',j:1,s:'Pcs'},{n:'Apron One',j:4,s:'Pcs'},{n:'Aqua For Inj 25ml',j:1,s:'Ampul'},{n:'Asam Traneksamat Inj 100mg/ml 5ml',j:2,s:'Ampul'},{n:'Blue Sensor R-OO-S',j:3,s:'Pcs'},{n:'Camera Bag Plastic',j:1,s:'Pcs'},{n:'Ceftriaxone (Post Op)',j:6,s:'Vial'},{n:'Compact Breathing System Adult 1,5M',j:1,s:'Pcs'},{n:'Dexamethasone Amp 5mg',j:1,s:'Ampul'},{n:'Disp Syringe 10cc Nipro',j:7,s:'Pcs'},{n:'Disp Syringe 1cc Tuberculin Nipro',j:1,s:'Pcs'},{n:'Disp Syringe 3cc Nipro',j:1,s:'Pcs'},{n:'Disp Syringe 5cc Nipro',j:2,s:'Pcs'},{n:'Disposable Trocar 10mm',j:0.4,s:'Pcs'},{n:'Disposable Trocar 5mm',j:0.4,s:'Pcs'},{n:'Double Spike',j:1,s:'Pcs'},{n:'Endotracheal Tube No 7 Cuff',j:1,s:'Pcs'},{n:'Ephedrine Inj 50mg/ml',j:1,s:'Ampul'},{n:'Equicel 5x7,5cm',j:1,s:'Pcs'},{n:'Extension Tube ET-2 100cm',j:1,s:'Pcs'},{n:'Fentanyl Citrate Inj 100mcg/2ml',j:3,s:'Ampul'},{n:'Foley Catheter 2 Way Gold CH 18',j:1,s:'Pcs'},{n:'Framycetin Sulfate 1% (10cm x 10cm)',j:1,s:'Pcs'},{n:'Guedel Airways Size 2 Hijau',j:1,s:'Pcs'},{n:'Head Camera Cover',j:1,s:'Pcs'},{n:'Ibuprofen Tab (Post Op)',j:10,s:'Tab'},{n:'Innoq Bacterial/Viral Filter Adult HMEF',j:1,s:'Pcs'},{n:'Ketorolac Inj 30mg/ml',j:1,s:'Ampul'},{n:'Levofloxacin Tab (Post Op)',j:5,s:'Tab'},{n:'Markain 0,5% PDF',j:1,s:'Ampul'},{n:'Midazolam HCl Inj 1mg/ml',j:1,s:'Ampul'},{n:'Morphin Inj 10mg',j:1,s:'Ampul'},{n:'NaCl 0,9% 500ml',j:2,s:'Kolf'},{n:'Nasal Canula Adult',j:1,s:'Pcs'},{n:'Neostigmine Methylsulfate 0,5mg/ml',j:2,s:'Ampul'},{n:'Omeprazole Inj 40mg',j:1,s:'Vial'},{n:'Onemed Soft Pad',j:1,s:'Pcs'},{n:'Paracetamol Infus 1000mg/100ml',j:1,s:'Flas'},{n:'Polifix 10cm x 5cm',j:0.4,s:'Rol'},{n:'Propofol Inj 1%',j:1,s:'Vial'},{n:'Ranitidin Tab (Post Op)',j:6,s:'Tab'},{n:'Rocuronium Bromide Inj 10mg/ml',j:1,s:'Vial'},{n:'Scalpel Blades No 11',j:1,s:'Pcs'},{n:'Sevoflurane 250ml',j:40,s:'ml'},{n:'Stomach Tube 18 FR',j:2,s:'Pcs'},{n:'Suction Catheter Onemed CH 12',j:1,s:'Pcs'},{n:'Suction Connecting Tube',j:1,s:'Pcs'},{n:'Sulfas Atropin 0,25mg 1ml',j:2,s:'Ampul'},{n:'Surgical Connecting Tube 2 Funnel',j:1,s:'Pcs'},{n:'Surgical Gown w/ 2 pcs Hand Towels Size XL',j:3,s:'Set'},{n:'T-Silk 2-0 Round S25',j:1,s:'Dos'},{n:'Three Way Stopcock',j:1,s:'Pcs'},{n:'Urobag 2000 Steril Onemed',j:2,s:'Pcs'},{n:'Vicryl Plus Suture 2-0 VIO VCP602H',j:1,s:'Dos'}]},
+  {id:709,nama:'URS Laser Lithotripsi — Anestesi Umum',kat:'Urologi',obat:[],bmhp:[{n:'Apron One',j:4,s:'Pcs'},{n:'Aqua For Inj 25ml',j:1,s:'Ampul'},{n:'Asam Traneksamat Inj 100mg/ml 5ml',j:1,s:'Ampul'},{n:'Blue Sensor R-OO-S',j:3,s:'Pcs'},{n:'Chroma Foley Catheter 2 Way CH 14',j:1,s:'Pcs'},{n:'Compact Breathing System Adult 1,5M',j:1,s:'Pcs'},{n:'Dexamethasone Amp 5mg',j:1,s:'Ampul'},{n:'Disp Syringe 10cc Nipro',j:2,s:'Pcs'},{n:'Disp Syringe 50cc LS',j:1,s:'Pcs'},{n:'Disp Syringe 5cc Nipro',j:2,s:'Pcs'},{n:'DJ Stent Urotech',j:1,s:'Pcs'},{n:'Double Spike',j:1,s:'Pcs'},{n:'Ephedrine Inj 50mg/ml',j:1,s:'Ampul'},{n:'Foley Catheter 2 Way Gold CH 18',j:1,s:'Pcs'},{n:'Framycetin Sulfate 1% (10cm x 10cm)',j:1,s:'Pcs'},{n:'Ibmed Gel Lidocain 11ml',j:3,s:'Pcs'},{n:'Ibuprofen Tab (Post Op)',j:10,s:'Tab'},{n:'Infusion Set Dewasa',j:1,s:'Set'},{n:'Innoq Bacterial/Viral Filter Adult HMEF',j:1,s:'Pcs'},{n:'Levofloxacin Tab (Post Op)',j:5,s:'Tab'},{n:'Marcain Spinal Heavy 0,5% 4ml',j:1,s:'Ampul'},{n:'Metoclopramide HCl Inj 5mg/ml',j:1,s:'Ampul'},{n:'NaCl 0,9% 100ml',j:1,s:'Kolf'},{n:'Nasal Canula Adult',j:1,s:'Pcs'},{n:'Onemed Soft Pad',j:1,s:'Pcs'},{n:'Paracetamol Infus 1000mg/100ml',j:1,s:'Flas'},{n:'Ranitidin Tab (Post Op)',j:6,s:'Tab'},{n:'Ranitidine Inj 25mg/ml 2ml',j:4,s:'Ampul'},{n:'Ringer Lactate 500ml',j:2,s:'Kolf'},{n:'Spinocan No 27',j:1,s:'Pcs'},{n:'Sulfas Atropin 0,25mg 1ml',j:2,s:'Ampul'},{n:'Surgical Gown w/ 2 pcs Hand Towels Size XL',j:3,s:'Set'},{n:'Tip Catheter DS 50 CT',j:1,s:'Pcs'},{n:'Tramadol Inj 50mg/ml 2ml',j:1,s:'Ampul'},{n:'Urobag 2000 Steril Onemed',j:1,s:'Pcs'},{n:'Visiomulti Cobra Titanium Guidewire',j:0.5,s:'Pcs'}]},
+  {id:710,nama:'Laparascopy Ureterolitotomi — Anestesi Umum',kat:'Urologi',obat:[],bmhp:[{n:'AC Swab',j:1,s:'Pcs'},{n:'Adult Rem Polyhesive II E7507',j:1,s:'Pcs'},{n:'Alphamed Pencil Standard Biru',j:1,s:'Pcs'},{n:'Apron One',j:4,s:'Pcs'},{n:'Aqua For Inj 25ml',j:1,s:'Ampul'},{n:'Asam Traneksamat Inj 100mg/ml 5ml',j:2,s:'Ampul'},{n:'Blue Sensor R-OO-S',j:3,s:'Pcs'},{n:'Camera Bag Plastic',j:1,s:'Pcs'},{n:'Ceftriaxone (Post Op)',j:6,s:'Vial'},{n:'Compact Breathing System Adult 1,5M',j:1,s:'Pcs'},{n:'Dexamethasone Amp 5mg',j:1,s:'Ampul'},{n:'Disp Syringe 10cc Nipro',j:7,s:'Pcs'},{n:'Disp Syringe 1cc Tuberculin Nipro',j:1,s:'Pcs'},{n:'Disp Syringe 3cc Nipro',j:1,s:'Pcs'},{n:'Disp Syringe 5cc Nipro',j:2,s:'Pcs'},{n:'Disposable Trocar 10mm',j:0.4,s:'Pcs'},{n:'Double Spike',j:1,s:'Pcs'},{n:'Endotracheal Tube No 7 Cuff',j:1,s:'Pcs'},{n:'Ephedrine Inj 50mg/ml',j:1,s:'Ampul'},{n:'Equicel 5x7,5cm',j:1,s:'Pcs'},{n:'Extension Tube ET-2 100cm',j:1,s:'Pcs'},{n:'Fentanyl Citrate Inj 100mcg/2ml',j:3,s:'Ampul'},{n:'Foley Catheter 2 Way Gold CH 18',j:1,s:'Pcs'},{n:'Framycetin Sulfate 1% (10cm x 10cm)',j:1,s:'Pcs'},{n:'Guedel Airways Size 2 Hijau',j:1,s:'Pcs'},{n:'Head Camera Cover',j:1,s:'Pcs'},{n:'Ibuprofen Tab (Post Op)',j:10,s:'Tab'},{n:'Innoq Bacterial/Viral Filter Adult HMEF',j:1,s:'Pcs'},{n:'Ketorolac Inj 30mg/ml',j:1,s:'Ampul'},{n:'Levofloxacin Tab (Post Op)',j:5,s:'Tab'},{n:'Markain 0,5% PDF',j:1,s:'Ampul'},{n:'Midazolam HCl Inj 1mg/ml',j:1,s:'Ampul'},{n:'Morphin Inj 10mg',j:1,s:'Ampul'},{n:'NaCl 0,9% 500ml',j:2,s:'Kolf'},{n:'Nasal Canula Adult',j:1,s:'Pcs'},{n:'Neostigmine Methylsulfate 0,5mg/ml',j:2,s:'Ampul'},{n:'Omeprazole Inj 40mg',j:1,s:'Vial'},{n:'Onemed Soft Pad',j:1,s:'Pcs'},{n:'Paracetamol Infus 1000mg/100ml',j:1,s:'Flas'},{n:'Polifix 10cm x 5cm',j:0.4,s:'Rol'},{n:'Propofol Inj 1%',j:1,s:'Vial'},{n:'Ranitidin Tab (Post Op)',j:6,s:'Tab'},{n:'Rocuronium Bromide Inj 10mg/ml',j:1,s:'Vial'},{n:'Scalpel Blades No 11',j:1,s:'Pcs'},{n:'Sevoflurane 250ml',j:40,s:'ml'},{n:'Stomach Tube 18 FR',j:2,s:'Pcs'},{n:'Suction Catheter Onemed CH 12',j:1,s:'Pcs'},{n:'Suction Connecting Tube',j:1,s:'Pcs'},{n:'Sulfas Atropin 0,25mg 1ml',j:2,s:'Ampul'},{n:'Surgical Connecting Tube 2 Funnel',j:1,s:'Pcs'},{n:'Surgical Gown w/ 2 pcs Hand Towels Size XL',j:3,s:'Set'},{n:'T-Silk 2-0 Round S25',j:1,s:'Dos'},{n:'Three Way Stopcock',j:1,s:'Pcs'},{n:'Urobag 2000 Steril Onemed',j:2,s:'Pcs'},{n:'Vicryl Plus Suture 2-0 VIO VCP602H',j:1,s:'Dos'}]}
+);
+
+// ── TAMBAHAN: THT BARU ───────────────────────────────────────────────────────
+DATA.push(
+  {id:801,nama:'Septorhinoplasty',kat:'THT',obat:[],bmhp:[{n:'AC Swab',j:2,s:'Pcs'},{n:'Apron One',j:4,s:'Pcs'},{n:'Aqua For Inj 25ml',j:1,s:'Ampul'},{n:'Asam Mefenamat 500mg (Pulang)',j:6,s:'Tab'},{n:'Asam Traneksamat 500mg',j:2,s:'Ampul'},{n:'Asam Traneksamat Ampul 500mg (Post Op)',j:3,s:'Ampul'},{n:'Cefazolin Vial 1G',j:2,s:'Vial'},{n:'Cefixime 200mg Tab (Post Op)',j:2,s:'Tab'},{n:'Compact Breathing System Adult 1,5M',j:1,s:'Pcs'},{n:'Decafix 5cm x 5m',j:0.25,s:'Rol'},{n:'Dexamethasone Amp (Anestesi)',j:2,s:'Ampul'},{n:'Dexamethasone Inj 5mg/ml',j:3,s:'Ampul'},{n:'Disp Syringe 10cc Nipro',j:5,s:'Pcs'},{n:'Disp Syringe 10cc Nipro (Anestesi)',j:3,s:'Pcs'},{n:'Disp Syringe 3cc Nipro',j:1,s:'Pcs'},{n:'Disp Syringe 3cc Nipro (Anestesi)',j:3,s:'Pcs'},{n:'Disp Syringe 5cc Nipro (Anestesi)',j:3,s:'Pcs'},{n:'Ecosol NaCl 0,9% 100cc',j:1,s:'Kolf'},{n:'Ecosol Ringer Lactate 500ml (Anestesi)',j:2,s:'Kolf'},{n:'Ephédrin 50mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Fentanyl Citrate Inj 100mcg/2ml (Anestesi)',j:2,s:'Ampul'},{n:'Foley Catheter CH 14',j:1,s:'Pcs'},{n:'Framycetin Sulfate 1% (10cm x 10cm)',j:1,s:'Pcs'},{n:'Gentamycin Amp',j:1,s:'Ampul'},{n:'Gips',j:1,s:'Pcs'},{n:'Ibmed Gel Lidocain 11ml',j:2,s:'Pcs'},{n:'Infusion Set W/ Y Injection',j:1,s:'Set'},{n:'Innoq Bacterial/Viral Filter Adult HMEF (Anestesi)',j:1,s:'Pcs'},{n:'Ketorolac Ampul (Post Op)',j:3,s:'Ampul'},{n:'Ketorolac Inj 30mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Leukomed IV Film 6x8cm',j:1,s:'Pcs'},{n:'Nasal Canula Adult (Anestesi)',j:1,s:'Pcs'},{n:'Netcell',j:2,s:'Pcs'},{n:'PDS 5.0',j:1,s:'Dos'},{n:'Pehacain Ampul',j:4,s:'Ampul'},{n:'Poliban 4 10cm x 2,7m',j:1,s:'Pcs'},{n:'Polygip 3 7,5cm x 2,7m',j:1,s:'Pcs'},{n:'Propofol Inj 1% (Anestesi)',j:1,s:'Vial'},{n:'Reinforced ETT W/ Intubating Stylet No 7.0 (Anestesi)',j:1,s:'Pcs'},{n:'Rhinofed Tab (Post Op)',j:2,s:'Tab'},{n:'Rocuronium Bromide Inj 10mg/ml (Anestesi)',j:2,s:'Vial'},{n:'Scalpel Blades No 15',j:1,s:'Pcs'},{n:'Sevoflurane 250ml (Anestesi)',j:40,s:'ml'},{n:'Spongostan',j:1,s:'Pcs'},{n:'Suction Catheter Onemed CH 12 (Anestesi)',j:1,s:'Pcs'},{n:'Suction Connecting Tube',j:2,s:'Pcs'},{n:'Sulfas Atropin (Anestesi)',j:2,s:'Ampul'},{n:'Suntouch Nasal Dressing W/String (802B)',j:1,s:'Pcs'},{n:'Surgical Gown W/ 2 pcs Hand Towels Size L',j:2,s:'Set'},{n:'Surgicell Gauze',j:1,s:'Pcs'},{n:'Three Way SC LL (Anestesi)',j:1,s:'Pcs'},{n:'Tramadol Inj 50mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Underpad Non Steril 60x90cm',j:1,s:'Pcs'},{n:'Vicryl 4.0',j:1,s:'Dos'},{n:'Vicryl 6.0',j:1,s:'Dos'}]},
+  {id:802,nama:'Frenektomi (Tongue Tie)',kat:'THT',obat:[],bmhp:[{n:'Apron One',j:3,s:'Pcs'},{n:'Aqua For Inj 25ml',j:1,s:'Ampul'},{n:'Asam Traneksamat 500mg',j:1,s:'Ampul'},{n:'Blue Sensor R-OO-S (Anestesi)',j:3,s:'Pcs'},{n:'Cefazolin Vial 1G',j:1,s:'Vial'},{n:'Cefixime Syrup (Pulang)',j:1,s:'Botol'},{n:'Compact II Breathing System Child (Anestesi)',j:1,s:'Pcs'},{n:'Decafix 10cm x 5m',j:0.1,s:'Rol'},{n:'Dexamethasone Amp',j:2,s:'Ampul'},{n:'Dexamethasone Inj 5mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Disp Syringe 10cc Nipro',j:2,s:'Pcs'},{n:'Disp Syringe 10cc Nipro (Anestesi)',j:3,s:'Pcs'},{n:'Disp Syringe 1cc Tuberculin Nipro',j:1,s:'Pcs'},{n:'Disp Syringe 3cc Nipro (Anestesi)',j:3,s:'Pcs'},{n:'Disp Syringe 5cc Nipro',j:1,s:'Pcs'},{n:'Disp Syringe 5cc Nipro (Anestesi)',j:3,s:'Pcs'},{n:'E Care Surgical Gown Steril Size L',j:2,s:'Pcs'},{n:'Ecosol NaCl 0,9% 100ml (Anestesi)',j:1,s:'Kolf'},{n:'Ecosol Ringer Lactate 500ml (Anestesi)',j:1,s:'Kolf'},{n:'Ephédrin 50mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Fentanyl Citrate Inj 100mcg/2ml (Anestesi)',j:1,s:'Ampul'},{n:'Guedel Airways Size 2 Hijau (Anestesi)',j:1,s:'Pcs'},{n:'Harum Pencil Couter',j:1,s:'Pcs'},{n:'Ibm Gel Lidocain 11ml (Anestesi)',j:1,s:'Pcs'},{n:'Ibuprofen Syrup (Pulang)',j:1,s:'Botol'},{n:'Innoq Bacterial/Viral Filter Adult HMEF (Anestesi)',j:1,s:'Pcs'},{n:'Ketamin HCl Inj 100mg/ml (Anestesi)',j:0.2,s:'Vial'},{n:'Leukomed IV Film (Anestesi)',j:1,s:'Pcs'},{n:'Lidocain 2% 2ml',j:2,s:'Ampul'},{n:'LMA 1,5/2 (Anestesi)',j:1,s:'Pcs'},{n:'Midazolam HCl Inj 1mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'NaCl 0,9% 25ml',j:1,s:'Kolf'},{n:'Nasal Canula Child (Anestesi)',j:1,s:'Pcs'},{n:'Neonatal Rem Poly Hesive II E7512',j:1,s:'Pcs'},{n:'Neostigmine Methylsulfate 0,5mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Ondansetron 2mg/ml 2ml (Anestesi)',j:1,s:'Ampul'},{n:'Paracetamol Infus 1000mg/100ml (Anestesi)',j:1,s:'Flas'},{n:'Polysafety IV Catheter 24/22/20/18G (Anestesi)',j:4,s:'Pcs'},{n:'Propofol Inj 1% (Anestesi)',j:1,s:'Vial'},{n:'Sevoflurane 250ml (Anestesi)',j:20,s:'ml'},{n:'SPO2 Dispo Nellcor Neonatal (Anestesi)',j:1,s:'Pcs'},{n:'Suction Catheter Onemed CH 12 (Anestesi)',j:1,s:'Pcs'},{n:'Sulfas Atropin 0,25mg 1ml (Anestesi)',j:1,s:'Ampul'},{n:'Surgical Gown W/ 2 pcs Hand Towels Size L',j:2,s:'Set'},{n:'Tampon Roll',j:1,s:'Pcs'},{n:'Three Way SC LL (Anestesi)',j:1,s:'Pcs'},{n:'Underpad Non Steril 60x90cm',j:1,s:'Pcs'},{n:'Vicryl 5.0',j:2,s:'Dos'}]}
+);
+
+// ── TAMBAHAN: BEDAH SARAF BARU ───────────────────────────────────────────────
+DATA.push(
+  {id:901,nama:'MVD Tanpa Beriplast',kat:'Bedah Saraf',obat:[],bmhp:[{n:'Adult Corrugated Tube (Anestesi)',j:1,s:'Pcs'},{n:'Alcohol Swab (Anestesi)',j:5,s:'Pcs'},{n:'Apron One',j:5,s:'Pcs'},{n:'Arterial Blood Pressure Vygon (Anestesi)',j:1,s:'Pcs'},{n:'Asam Traneksamat 100mg/ml 5ml (Anestesi)',j:2,s:'Ampul'},{n:'Asering 500ml (Anestesi)',j:1,s:'Kolf'},{n:'Atracurium 10mg/ml 5ml (Anestesi)',j:1,s:'Ampul'},{n:'Blood Set (Anestesi)',j:1,s:'Set'},{n:'Bone Wax W31C',j:1,s:'Pcs'},{n:'Cathejell/Lidocain Gel (Anestesi)',j:1,s:'Pcs'},{n:'Catheter Tip 60cc (Anestesi)',j:1,s:'Pcs'},{n:'Cefixime Cap 100mg (Pulang)',j:20,s:'Kapsul'},{n:'Ceftriaxone 1g (Post Op)',j:2,s:'Vial'},{n:'CVC Triple Lumen (Anestesi)',j:1,s:'Pcs'},{n:'Decafix 10cm x 5m',j:0.1,s:'Rol'},{n:'Disp Syringe 10cc Nipro (Anestesi)',j:3,s:'Pcs'},{n:'Disp Syringe 20cc LL',j:2,s:'Pcs'},{n:'Disp Syringe 3cc Nipro',j:3,s:'Pcs'},{n:'Disp Syringe 50cc LS',j:4,s:'Pcs'},{n:'Disp Syringe 5cc Nipro (Anestesi)',j:5,s:'Pcs'},{n:'E Care Surgical Gown Steril Size XL',j:3,s:'Pcs'},{n:'Elastomul Haft 10cm x 4m',j:1,s:'Pcs'},{n:'Electrode (Anestesi)',j:5,s:'Pcs'},{n:'Ephedrin 50mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Equispon 80x50x10mm',j:1,s:'Pcs'},{n:'ETT (Anestesi)',j:1,s:'Pcs'},{n:'Extention Tube 100mm (Anestesi)',j:1,s:'Pcs'},{n:'Fentanyl 50mcg/ml 2ml (Anestesi)',j:5,s:'Ampul'},{n:'Foley Catheter CH 16',j:1,s:'Pcs'},{n:'Framycetin Sulfate 1% (10cm x 10cm)',j:1,s:'Pcs'},{n:'Gelofuchsin/HES 500ml (Anestesi)',j:1,s:'Flas'},{n:'Hemostat ORC Surgiguard Fibrillar 2,5x5,1cm',j:1,s:'Pcs'},{n:'Hypafix 30cm',j:30,s:'cm'},{n:'Ibmed Gel Lidocain 11ml',j:1,s:'Pcs'},{n:'Infus Set (Anestesi)',j:1,s:'Set'},{n:'Ketamin 100mg/ml (Anestesi)',j:2,s:'ml'},{n:'Ketorolac Inj (Post Op)',j:3,s:'Ampul'},{n:'Leukomed IV (Anestesi)',j:1,s:'Pcs'},{n:'Lidokain 2% + Epinefrin 1:80.000 Inj 2ml',j:2,s:'Ampul'},{n:'LMA (Anestesi)',j:1,s:'Pcs'},{n:'Mersilk 2/0 W327 RB/TP',j:3,s:'Dos'},{n:'Mersilk 4/0 75cm K871H RB',j:2,s:'Dos'},{n:'Midazolam 1mg/ml 5ml (Anestesi)',j:1,s:'Ampul'},{n:'Morphin 10mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'NaCl 0,9% 500ml (Anestesi)',j:1,s:'Kolf'},{n:'Nasal Canula (Anestesi)',j:1,s:'Pcs'},{n:'Needle Spuit 22G (Anestesi)',j:1,s:'Pcs'},{n:'Neostigmin 0,5mg/ml (Anestesi)',j:4,s:'Ampul'},{n:'Neurosurgical Patties WM2050R',j:1,s:'Pcs'},{n:'NGT (Anestesi)',j:1,s:'Pcs'},{n:'Norepinephrin 1mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'NRM (Anestesi)',j:1,s:'Pcs'},{n:'OPA (Anestesi)',j:1,s:'Pcs'},{n:'Paracetamol 1g (Anestesi)',j:1,s:'Flas'},{n:'Paracetamol 500mg (Pulang)',j:10,s:'Tab'},{n:'Propofol 1% 20ml (Anestesi)',j:1,s:'Vial'},{n:'Ranitidine 25mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Ringer Lactate 500ml (Anestesi)',j:1,s:'Kolf'},{n:'Rocuronium 10mg/ml (Anestesi)',j:1,s:'Vial'},{n:'Spuit 10cc (Anestesi)',j:3,s:'Pcs'},{n:'Spuit 20cc (Anestesi)',j:1,s:'Pcs'},{n:'Spuit 3cc (Anestesi)',j:3,s:'Pcs'},{n:'Spuit 50cc (Anestesi)',j:1,s:'Pcs'},{n:'Spuit 5cc (Anestesi)',j:5,s:'Pcs'},{n:'Suction Catheter No 10/12 (Anestesi)',j:1,s:'Pcs'},{n:'Suction Connecting Tube',j:1,s:'Pcs'},{n:'Suction Connecting Tube Yankauer (Anestesi)',j:1,s:'Pcs'},{n:'Sulfas Atropin 0,25mg/ml (Anestesi)',j:4,s:'Ampul'},{n:'Surflo 26G/24G (Anestesi)',j:1,s:'Pcs'},{n:'Surgical Blades No 10',j:1,s:'Pcs'},{n:'Surgical Blades No 11',j:1,s:'Pcs'},{n:'Surgical Blades No 15',j:2,s:'Pcs'},{n:'Three Way SC LL (Anestesi)',j:1,s:'Pcs'},{n:'Tramadol Inj 50mg/ml',j:1,s:'Ampul'},{n:'Urobag 2000 Steril Onemed',j:2,s:'Pcs'},{n:'Venflon/Abocath 18-22G (Anestesi)',j:2,s:'Pcs'},{n:'Vicryl Plus Suture 2-0 VIO VCP317H',j:1,s:'Dos'},{n:'Vicryl Plus Suture 3-0 VIO VCP316H',j:2,s:'Dos'}]},
+  {id:902,nama:'MVD dengan Beriplast',kat:'Bedah Saraf',obat:[],bmhp:[{n:'Adult Corrugated Tube (Anestesi)',j:1,s:'Pcs'},{n:'Alcohol Swab (Anestesi)',j:5,s:'Pcs'},{n:'Apron One',j:5,s:'Pcs'},{n:'Arterial Blood Pressure Vygon (Anestesi)',j:1,s:'Pcs'},{n:'Asam Traneksamat 100mg/ml 5ml (Anestesi)',j:2,s:'Ampul'},{n:'Asering 500ml (Anestesi)',j:1,s:'Kolf'},{n:'Atracurium 10mg/ml 5ml (Anestesi)',j:1,s:'Ampul'},{n:'Beriplast 3ml',j:1,s:'Pcs'},{n:'Blood Set (Anestesi)',j:1,s:'Set'},{n:'Bone Wax W31C',j:1,s:'Pcs'},{n:'Cathejell/Lidocain Gel (Anestesi)',j:1,s:'Pcs'},{n:'Catheter Tip 60cc (Anestesi)',j:1,s:'Pcs'},{n:'Cefixime Cap 100mg (Pulang)',j:20,s:'Kapsul'},{n:'Ceftriaxone 1g (Post Op)',j:2,s:'Vial'},{n:'CVC Triple Lumen (Anestesi)',j:1,s:'Pcs'},{n:'Decafix 10cm x 5m',j:0.1,s:'Rol'},{n:'Disp Syringe 10cc Nipro (Anestesi)',j:3,s:'Pcs'},{n:'Disp Syringe 20cc LL',j:2,s:'Pcs'},{n:'Disp Syringe 3cc Nipro',j:3,s:'Pcs'},{n:'Disp Syringe 50cc LS',j:4,s:'Pcs'},{n:'Disp Syringe 5cc Nipro (Anestesi)',j:5,s:'Pcs'},{n:'E Care Surgical Gown Steril Size XL',j:3,s:'Pcs'},{n:'Elastomul Haft 10cm x 4m',j:1,s:'Pcs'},{n:'Electrode (Anestesi)',j:5,s:'Pcs'},{n:'Ephedrin 50mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Equispon 80x50x10mm',j:1,s:'Pcs'},{n:'ETT (Anestesi)',j:1,s:'Pcs'},{n:'Extention Tube 100mm (Anestesi)',j:1,s:'Pcs'},{n:'Fentanyl 50mcg/ml 2ml (Anestesi)',j:5,s:'Ampul'},{n:'Foley Catheter CH 16',j:1,s:'Pcs'},{n:'Framycetin Sulfate 1% (10cm x 10cm)',j:1,s:'Pcs'},{n:'Gelofuchsin/HES 500ml (Anestesi)',j:1,s:'Flas'},{n:'Hemostat ORC Surgiguard Fibrillar 2,5x5,1cm',j:1,s:'Pcs'},{n:'Hypafix 30cm',j:30,s:'cm'},{n:'Ibmed Gel Lidocain 11ml',j:1,s:'Pcs'},{n:'Infus Set (Anestesi)',j:1,s:'Set'},{n:'Ketorolac Inj (Post Op)',j:3,s:'Ampul'},{n:'Leukomed IV (Anestesi)',j:1,s:'Pcs'},{n:'Lidokain 2% + Epinefrin 1:80.000 Inj 2ml',j:2,s:'Ampul'},{n:'LMA (Anestesi)',j:1,s:'Pcs'},{n:'Mersilk 2/0 W327 RB/TP',j:3,s:'Dos'},{n:'Mersilk 4/0 75cm K871H RB',j:2,s:'Dos'},{n:'Midazolam 1mg/ml 5ml (Anestesi)',j:1,s:'Ampul'},{n:'Morphin 10mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'NaCl 0,9% 500ml (Anestesi)',j:1,s:'Kolf'},{n:'Nasal Canula (Anestesi)',j:1,s:'Pcs'},{n:'Needle Spuit 22G (Anestesi)',j:1,s:'Pcs'},{n:'Neostigmin 0,5mg/ml (Anestesi)',j:4,s:'Ampul'},{n:'Neurosurgical Patties WM2050R',j:1,s:'Pcs'},{n:'NGT (Anestesi)',j:1,s:'Pcs'},{n:'Norepinephrin 1mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'NRM (Anestesi)',j:1,s:'Pcs'},{n:'OPA (Anestesi)',j:1,s:'Pcs'},{n:'Paracetamol 1g (Anestesi)',j:1,s:'Flas'},{n:'Paracetamol 500mg (Pulang)',j:10,s:'Tab'},{n:'Propofol 1% 20ml (Anestesi)',j:1,s:'Vial'},{n:'Ranitidine 25mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Ringer Lactate 500ml (Anestesi)',j:1,s:'Kolf'},{n:'Rocuronium 10mg/ml (Anestesi)',j:1,s:'Vial'},{n:'Suction Catheter No 10/12 (Anestesi)',j:1,s:'Pcs'},{n:'Suction Connecting Tube',j:1,s:'Pcs'},{n:'Suction Connecting Tube Yankauer (Anestesi)',j:1,s:'Pcs'},{n:'Sulfas Atropin 0,25mg/ml (Anestesi)',j:4,s:'Ampul'},{n:'Surflo 26G/24G (Anestesi)',j:1,s:'Pcs'},{n:'Surgical Blades No 10',j:1,s:'Pcs'},{n:'Surgical Blades No 11',j:1,s:'Pcs'},{n:'Surgical Blades No 15',j:2,s:'Pcs'},{n:'Tramadol Inj 50mg/ml',j:1,s:'Ampul'},{n:'Urobag 2000 Steril Onemed',j:2,s:'Pcs'},{n:'Venflon/Abocath 18-22G (Anestesi)',j:2,s:'Pcs'},{n:'Vicryl Plus Suture 2-0 VIO VCP317H',j:1,s:'Dos'},{n:'Vicryl Plus Suture 3-0 VIO VCP316H',j:2,s:'Dos'}]},
+  {id:903,nama:'Kranioplasti',kat:'Bedah Saraf',obat:[],bmhp:[{n:'AC Swab',j:8,s:'Pcs'},{n:'Adult Corrugated Tube (Anestesi)',j:1,s:'Pcs'},{n:'Alcohol Swab (Anestesi)',j:5,s:'Pcs'},{n:'Apron One (Anestesi)',j:1,s:'Pcs'},{n:'Arterial Blood Pressure Vygon (Anestesi)',j:1,s:'Pcs'},{n:'Asam Traneksamat 100mg/ml 5ml (Anestesi)',j:2,s:'Ampul'},{n:'Asering 500ml (Anestesi)',j:1,s:'Kolf'},{n:'Atracurium 10mg/ml 5ml (Anestesi)',j:1,s:'Ampul'},{n:'Autodrive Screw 1.6x4mm',j:8,s:'Pcs'},{n:'Blood Set',j:1,s:'Set'},{n:'Cathejell/Lidocain Gel (Anestesi)',j:1,s:'Pcs'},{n:'Catheter Tip 60cc (Anestesi)',j:1,s:'Pcs'},{n:'Cefixime Cap 100mg (Pulang)',j:20,s:'Kapsul'},{n:'Ceftriaxone 1g (Post Op)',j:2,s:'Vial'},{n:'CVC Triple Lumen (Anestesi)',j:1,s:'Pcs'},{n:'Decafix 5cm x 5m',j:0.2,s:'Rol'},{n:'Disp Syringe 10cc Nipro',j:3,s:'Pcs'},{n:'Disp Syringe 10cc Nipro (Anestesi)',j:3,s:'Pcs'},{n:'Disp Syringe 20cc LL',j:1,s:'Pcs'},{n:'Disp Syringe 5cc Nipro (Anestesi)',j:5,s:'Pcs'},{n:'E Care Surgical Gown Steril Size XL',j:4,s:'Pcs'},{n:'Ecosol NaCl 0,9% 100ml',j:2,s:'Kolf'},{n:'Elastomul Haft 10cm x 4m',j:1,s:'Pcs'},{n:'Electrode (Anestesi)',j:5,s:'Pcs'},{n:'Electrosurgical Pencil Onemed',j:1,s:'Pcs'},{n:'Ephedrin 50mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'ETT (Anestesi)',j:1,s:'Pcs'},{n:'Extention Tube 100mm (Anestesi)',j:1,s:'Pcs'},{n:'Fentanyl 50mcg/ml 2ml (Anestesi)',j:5,s:'Ampul'},{n:'Foley Catheter CH 16',j:1,s:'Pcs'},{n:'Framycetin Sulfate 1% (10cm x 10cm)',j:1,s:'Pcs'},{n:'Gelofuchsin/HES 500ml (Anestesi)',j:1,s:'Flas'},{n:'Head Cover Cap Meditech',j:1,s:'Pcs'},{n:'Ibmed Gel Lidocain 11ml',j:1,s:'Pcs'},{n:'Infus Set (Anestesi)',j:1,s:'Set'},{n:'Ketorolac Inj (Post Op)',j:3,s:'Ampul'},{n:'Leukomed IV (Anestesi)',j:1,s:'Pcs'},{n:'LMA (Anestesi)',j:1,s:'Pcs'},{n:'Long 2 Hole Straight Plate A30009',j:2,s:'Pcs'},{n:'Mersilk 2/0 W327 RB/TP',j:2,s:'Dos'},{n:'Midazolam 1mg/ml 5ml (Anestesi)',j:1,s:'Ampul'},{n:'Morphin 10mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'NaCl 0,9% 500ml',j:3,s:'Kolf'},{n:'Nasal Canula (Anestesi)',j:1,s:'Pcs'},{n:'Needle Spuit 22G (Anestesi)',j:1,s:'Pcs'},{n:'Neostigmin 0,5mg/ml (Anestesi)',j:4,s:'Ampul'},{n:'NGT (Anestesi)',j:1,s:'Pcs'},{n:'Norepinephrin 1mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'NRM (Anestesi)',j:1,s:'Pcs'},{n:'Onemed Soft Pad',j:2,s:'Pcs'},{n:'OPA (Anestesi)',j:1,s:'Pcs'},{n:'Paracetamol 1g (Anestesi)',j:1,s:'Flas'},{n:'Paracetamol 500mg (Pulang)',j:10,s:'Tab'},{n:'Polyvac Set 600ml 12 FG',j:1,s:'Pcs'},{n:'Propofol 1% 20ml (Anestesi)',j:1,s:'Vial'},{n:'Ranitidine 25mg/ml (Anestesi)',j:1,s:'Ampul'},{n:'Ringer Lactate 500ml (Anestesi)',j:1,s:'Kolf'},{n:'Rocuronium 10mg/ml (Anestesi)',j:1,s:'Vial'},{n:'Sefazolin Vial 1G',j:2,s:'Vial'},{n:'Suction Catheter No 10/12 (Anestesi)',j:1,s:'Pcs'},{n:'Suction Connecting Tube',j:2,s:'Pcs'},{n:'Suction Connecting Tube Yankauer (Anestesi)',j:1,s:'Pcs'},{n:'Sulfas Atropin 0,25mg/ml (Anestesi)',j:4,s:'Ampul'},{n:'Surflo 26G/24G (Anestesi)',j:1,s:'Pcs'},{n:'Surgical Blades No 10',j:1,s:'Pcs'},{n:'Surgical Blades No 15',j:2,s:'Pcs'},{n:'T-Skinstapler 35W',j:1,s:'Pcs'},{n:'T-Vio 2-0 Round V9',j:1,s:'Dos'},{n:'Terumo Agani Needle 18G',j:1,s:'Pcs'},{n:'Tramadol Inj 50mg/ml',j:1,s:'Ampul'},{n:'Urobag 2000 Steril Onemed',j:1,s:'Pcs'},{n:'Venflon/Abocath 18-22G (Anestesi)',j:2,s:'Pcs'},{n:'Vicryl 4/0 J494H PP Rev Cutting',j:1,s:'Dos'},{n:'Vicryl Plus Suture 3-0 VIO VCP316H',j:2,s:'Dos'}]}
+);
+
+// ── localStorage: simpan/muat perubahan user ─────────────────────────────────
+const LS_KEY = 'sipaket_custom_data';
+
+function saveToStorage() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(DATA)); } catch(e) {}
+  // Auto-push ke JSONBin setelah ada perubahan (debounce 1.5 detik)
+  clearTimeout(window._jbDebounce);
+  window._jbDebounce = setTimeout(jbPush, 1500);
+}
+
+function loadFromStorage() {
+  try {
+    const saved = localStorage.getItem(LS_KEY);
+    if (!saved) return; // Tidak ada data tersimpan, pakai DATA dari kode
+
+    const parsed = JSON.parse(saved);
+
+    // Ambil ID semua tindakan yang sudah ada di kode (hardcoded)
+    const hardcodedIds = new Set(DATA.map(t => t.id));
+
+    // Terapkan perubahan dari localStorage ke tindakan yang sudah ada di kode
+    parsed.forEach(savedItem => {
+      if (hardcodedIds.has(savedItem.id)) {
+        // Update tindakan hardcoded dengan versi yang pernah diedit user
+        const idx = DATA.findIndex(t => t.id === savedItem.id);
+        if (idx !== -1) {
+          DATA[idx] = savedItem;
+        }
+      } else {
+        // Tindakan baru yang ditambah user (tidak ada di kode) — tambahkan
+        DATA.push(savedItem);
+      }
+    });
+
+    // Sort semua bmhp A-Z
+    DATA.forEach(t => {
+      if (t.bmhp) t.bmhp.sort((a,b) => a.n.toLowerCase().localeCompare(b.n.toLowerCase(), 'id'));
+    });
+
+    // Simpan kembali agar tindakan baru dari kode ikut tersimpan
+    saveToStorage();
+  } catch(e) {}
+}
+
+const LS_USER  = 'sipaket_last_editor';
+const LS_CL    = 'sipaket_changelog';
+
+let CHANGELOG = [];
+
+// ── NAMA EDITOR — ambil dari field, simpan ke localStorage ───────────────────
+function getEditor(fieldId) {
+  const val = (document.getElementById(fieldId)?.value || '').trim();
+  if (!val) return null;
+  // Ingat nama terakhir yang dipakai
+  try { localStorage.setItem(LS_USER, val); } catch(e) {}
+  return val;
+}
+
+function prefillEditorFields() {
+  // Isi field editor dengan nama terakhir yang pernah dipakai
+  const last = (() => { try { return localStorage.getItem(LS_USER)||''; } catch(e){ return ''; } })();
+  ['eEditor','nEditor'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && last) el.value = last;
+  });
+  updateTopbarUser(last);
+}
+
+function updateTopbarUser(nama) {
+  const el = document.getElementById('tbUserName');
+  if (el) el.textContent = nama || '—';
+}
+
+// ── CHANGELOG ─────────────────────────────────────────────────────────────────
+function loadCL() {
+  try { CHANGELOG = JSON.parse(localStorage.getItem(LS_CL) || '[]'); } catch(e) { CHANGELOG = []; }
+}
+function saveCL() {
+  try { localStorage.setItem(LS_CL, JSON.stringify(CHANGELOG.slice(0, 200))); } catch(e) {}
+}
+
+function addLog(action, tindakanNama, detail, who, diffs=[]) {
+  CHANGELOG.unshift({
+    ts: Date.now(),
+    who: who || '(tidak dicatat)',
+    action,
+    tindakan: tindakanNama,
+    detail,
+    diffs
+  });
+  saveCL();
+  renderRiwayat();
+}
+
+function buildDiffs(oldBmhp, newBmhp) {
+  const diffs = [];
+  // Item dihapus
+  oldBmhp.forEach(o => {
+    const found = newBmhp.find(n => n.n === o.n);
+    if (!found) diffs.push({field: o.n, old: `${o.j} ${o.s}`, new: '(dihapus)'});
+    else if (found.j !== o.j || found.s !== o.s)
+      diffs.push({field: o.n, old: `${o.j} ${o.s}`, new: `${found.j} ${found.s}`});
+  });
+  // Item ditambah
+  newBmhp.forEach(n => {
+    if (!oldBmhp.find(o => o.n === n.n))
+      diffs.push({field: n.n, old: '(baru)', new: `${n.j} ${n.s}`});
+  });
+  return diffs;
+}
+
+function renderRiwayat() {
+  loadCL();
+  const el = document.getElementById('clList');
+  if (!CHANGELOG.length) {
+    el.innerHTML = '<div class="cl-empty"><div class="cl-empty-ico">📋</div><p>Belum ada riwayat perubahan</p></div>';
+    return;
+  }
+  el.innerHTML = CHANGELOG.map(c => {
+    const dt    = new Date(c.ts);
+    const tgl   = dt.toLocaleDateString('id-ID', {weekday:'long', day:'2-digit', month:'long', year:'numeric'});
+    const jam   = dt.toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+    const selisih = (() => {
+      const diff = Math.floor((Date.now() - c.ts) / 1000);
+      if (diff < 60)  return `${diff} detik lalu`;
+      if (diff < 3600) return `${Math.floor(diff/60)} menit lalu`;
+      if (diff < 86400) return `${Math.floor(diff/3600)} jam lalu`;
+      return `${Math.floor(diff/86400)} hari lalu`;
+    })();
+
+    const diffsHtml = c.diffs && c.diffs.length
+      ? `<div class="cl-diff-wrap">
+          ${c.diffs.slice(0, 10).map(d => `
+            <div class="cl-diff-row">
+              <span class="cl-diff-field">• ${d.field}</span>
+              <span class="cl-diff-old">${d.old}</span>
+              <span class="cl-diff-arr">→</span>
+              <span class="cl-diff-new">${d.new}</span>
+            </div>`).join('')}
+          ${c.diffs.length > 10 ? `<div style="font-size:11px;color:var(--gray-400);margin-top:2px">…dan ${c.diffs.length - 10} perubahan lain</div>` : ''}
+        </div>`
+      : '';
+
+    const detailTeks = c.detail.replace(/Paket diedit.*?—\s*/,'').replace(/Paket baru.*?—\s*/,'').replace(/Paket dihapus.*$/,'dihapus dari sistem');
+
+    return `<div class="cl-entry">
+      <div class="cl-header">
+        <div class="cl-badge ${c.action}"></div>
+        <div class="cl-header-body">
+          <div class="cl-petugas-block">
+            <div class="cl-petugas-label">Petugas</div>
+            <div class="cl-petugas-name">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              ${c.who}
+            </div>
+          </div>
+          <div class="cl-waktu-block">
+            <div class="cl-waktu-label">Waktu Perubahan</div>
+            <div class="cl-waktu-tgl">${tgl}</div>
+            <div class="cl-waktu-jam">🕐 ${jam} <span style="font-size:11px;color:var(--gray-400);font-weight:400">(${selisih})</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="cl-action-row">
+        <span class="cl-action-pill ${c.action}">${c.action === 'tambah' ? '✚ TAMBAH' : c.action === 'edit' ? '✎ EDIT' : '✕ HAPUS'}</span>
+        <span class="cl-tindakan-name">${c.tindakan}</span>
+      </div>
+      ${diffsHtml || detailTeks ? `<div class="cl-body">
+        ${detailTeks ? `<div class="cl-detail-text">${detailTeks}</div>` : ''}
+        ${diffsHtml}
+      </div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+// ── POLLING (real-time sync antar tab/device) ──────────────────────────────────
+let lastCLStr = '';
+function startPolling() {
+  setInterval(() => {
+    const current = localStorage.getItem(LS_CL) || '[]';
+    const currentData = localStorage.getItem('sipaket_custom_data') || '[]';
+    if (current !== lastCLStr) {
+      lastCLStr = current;
+      loadCL();
+      if (document.getElementById('riwayatPage').style.display !== 'none') renderRiwayat();
+    }
+    // Sync DATA jika ada perubahan dari tab lain — pakai loadFromStorage agar merge tetap benar
+    const savedStr = localStorage.getItem(LS_KEY) || '[]';
+    if (savedStr !== JSON.stringify(DATA)) {
+      loadFromStorage();
+      renderDash();
+      if (document.getElementById('kelolaPage').classList.contains('active')) renderKelola();
+    }
+  }, 5000);
+}
+
+window.onload = () => {
+  loadFromStorage();
+  loadCL();
+  prefillEditorFields();
+  document.getElementById('tbDate').textContent = new Date().toLocaleDateString('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+  document.getElementById('pTgl').valueAsDate = new Date();
+  renderDash();
+  startPolling();
+};
+
+function showPage(p, btn) {
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.page').forEach(x => { x.style.display='none'; x.classList.remove('active'); });
+  if (p === 'dash') {
+    const pg = document.getElementById('dashPage');
+    pg.style.display='block'; pg.classList.add('active');
+  } else if (p === 'kelola') {
+    const pg = document.getElementById('kelolaPage');
+    pg.style.display='block'; pg.classList.add('active');
+    renderKelola();
+  } else if (p === 'riwayat') {
+    const pg = document.getElementById('riwayatPage');
+    pg.style.display='block'; pg.classList.add('active');
+    renderRiwayat();
+  }
+}
+
+function renderDash() {
+  const tO=DATA.reduce((s,t)=>s+t.bmhp.length,0);
+  const kats=[...new Set(DATA.map(t=>t.kat))].length;
+  document.getElementById('statsRow').innerHTML=`
+    <div class="sc"><div class="sl">Total Tindakan</div><div class="sv">${DATA.length}</div><div class="ss">terdaftar dalam sistem</div></div>
+    <div class="sc g"><div class="sl">Total Item BMHP Bedah</div><div class="sv">${tO}</div><div class="ss">seluruh paket tindakan</div></div>
+    <div class="sc gr"><div class="sl">Spesialisasi</div><div class="sv">${kats}</div><div class="ss">kategori tindakan</div></div>`;
+  renderGrid(DATA);
+}
+
+function renderGrid(arr) {
+  const g=document.getElementById('tindakanGrid');
+  if(!arr.length){g.innerHTML='<div class="empty"><div class="ico">🔍</div><p>Tidak ada tindakan ditemukan</p></div>';return;}
+  g.innerHTML=arr.map(t=>`
+    <div class="tc">
+      <div class="tc-head"><div class="tc-name">${t.nama}</div><span class="tc-kat">${t.kat}</span></div>
+      <div class="tc-counts">
+        <div class="tc-c"><strong>${t.bmhp.length}</strong>BMHP Bedah</div>
+      </div>
+      <div class="tc-btns">
+        <button class="btn bo" onclick="openView(${t.id})">Lihat Detail</button>
+        <button class="btn bt" onclick="openPrintModal(${t.id})">🖨️ Cetak</button>
+        <button class="btn bg" onclick="openEdit(${t.id})">✏️ Edit</button>
+      </div>
+    </div>`).join('');
+}
+
+function filterGrid() {
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  renderGrid(DATA.filter(t=>t.nama.toLowerCase().includes(q)||t.kat.toLowerCase().includes(q)));
+}
+
+function openView(id) {
+  currentId=id; const t=DATA.find(x=>x.id===id);
+  document.getElementById('vmTitle').textContent=t.nama;
+  document.getElementById('vmBody').innerHTML=`
+    <div style="margin-bottom:10px"><span class="tag tt">${t.kat}</span></div>
+    <div class="sec">💉 Daftar BMHP Bedah — ${t.bmhp.length} item</div>
+    <table class="pt"><thead><tr><th>#</th><th>Nama BMHP Bedah / Sediaan</th><th>Jumlah</th><th>Satuan</th></tr></thead>
+    <tbody>${t.bmhp.map((o,i)=>`<tr><td style="color:var(--gray-400);width:32px">${i+1}</td><td>${o.n}</td><td><span class="qty">${o.j}</span></td><td>${o.s}</td></tr>`).join('')}</tbody></table>`;
+  openM('viewModal');
+}
+
+function openEditDirect(){closeM('viewModal');openEdit(currentId);}
+
+function openEdit(id) {
+  editId=id; const t=DATA.find(x=>x.id===id);
+  document.getElementById('emTitle').textContent='Edit — '+t.nama;
+  document.getElementById('eNama').value=t.nama;
+  document.getElementById('eKat').value=t.kat;
+  document.getElementById('eObatRows').innerHTML='';
+  t.bmhp.forEach(o=>addRow('eObatRows','obat',o));
+  // prefill nama editor dengan nama terakhir
+  try { const last=localStorage.getItem(LS_USER)||''; if(last) document.getElementById('eEditor').value=last; } catch(e){}
+  openM('editModal');
+}
+
+function simpanEdit() {
+  const who = getEditor('eEditor');
+  if(!who){toast('Tulis nama Anda di kolom "Diedit oleh" terlebih dahulu.','err');return;}
+  updateTopbarUser(who);
+  const t=DATA.find(x=>x.id===editId);
+  const oldBmhp = [...(t.bmhp||[])];
+  const oldNama = t.nama;
+  t.nama=document.getElementById('eNama').value.trim()||t.nama;
+  t.kat=document.getElementById('eKat').value;
+  t.bmhp=collectRows('eObatRows');
+  saveToStorage();
+  const diffs = buildDiffs(oldBmhp, t.bmhp);
+  const namaChanged = oldNama !== t.nama ? ` (nama diubah dari "${oldNama}")` : '';
+  addLog('edit', t.nama,
+    `Paket diedit${namaChanged} — ${t.kat} — ${t.bmhp.length} item BMHP${diffs.length ? `, ${diffs.length} perubahan` : ''}`,
+    who, diffs
+  );
+  closeM('editModal'); renderDash(); renderKelola();
+  toast(`Paket diperbarui oleh ${who} ✅`,'ok');
+}
+
+function hapus() {
+  const who = getEditor('eEditor');
+  if(!who){toast('Tulis nama Anda di kolom "Diedit oleh" sebelum menghapus.','err');return;}
+  if(!confirm('Yakin hapus tindakan ini?')) return;
+  const t=DATA.find(x=>x.id===editId);
+  const namaDel = t ? t.nama : '(tidak diketahui)';
+  DATA=DATA.filter(x=>x.id!==editId);
+  saveToStorage();
+  updateTopbarUser(who);
+  addLog('hapus', namaDel, `Paket dihapus dari sistem`, who);
+  closeM('editModal'); renderDash(); renderKelola();
+  toast(`Tindakan dihapus oleh ${who}.`,'ok');
+}
+
+function makeRow(cid, type, data={}) {
+  const wrap = document.createElement('div');
+  wrap.className = 'ir-wrap';
+  wrap.draggable = true;
+
+  const placeholder = type==='obat' ? 'Nama BMHP bedah / sediaan' : 'Nama BMHP anestesi / alat';
+
+  wrap.innerHTML = `
+    <div class="ir" draggable="false">
+      <span class="ir-drag" title="Seret untuk urutkan">⠿</span>
+      <span class="ir-num">•</span>
+      <input type="text" placeholder="${placeholder}" value="${(data.n||'').replace(/"/g,'&quot;')}">
+      <input type="number" placeholder="Jml" value="${data.j||''}" min="1" style="text-align:center">
+      <input type="text" placeholder="Satuan" value="${data.s||''}">
+      <button class="btn br bico" title="Hapus baris" onclick="removeRow(this)">✕</button>
+    </div>
+    <div class="ir-ins-wrap">
+      <button class="ir-ins-btn" title="Sisipkan baris baru di sini" onclick="insertRowAfter(this,'${cid}','${type}')">
+        <span>+ sisipkan baris</span>
+      </button>
+    </div>`;
+
+  // Drag events
+  wrap.addEventListener('dragstart', e => {
+    dragSrc = wrap;
+    setTimeout(() => wrap.querySelector('.ir').classList.add('dragging'), 0);
+    e.dataTransfer.effectAllowed = 'move';
+  });
+  wrap.addEventListener('dragend', () => {
+    wrap.querySelector('.ir').classList.remove('dragging');
+    document.querySelectorAll('.ir').forEach(r => r.classList.remove('drag-over'));
+    updateNums(cid);
+  });
+  wrap.addEventListener('dragover', e => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    document.querySelectorAll(`#${cid} .ir`).forEach(r => r.classList.remove('drag-over'));
+    wrap.querySelector('.ir').classList.add('drag-over');
+  });
+  wrap.addEventListener('dragleave', () => {
+    wrap.querySelector('.ir').classList.remove('drag-over');
+  });
+  wrap.addEventListener('drop', e => {
+    e.preventDefault();
+    wrap.querySelector('.ir').classList.remove('drag-over');
+    if (dragSrc && dragSrc !== wrap) {
+      const container = document.getElementById(cid);
+      const wraps = [...container.querySelectorAll('.ir-wrap')];
+      const srcIdx = wraps.indexOf(dragSrc);
+      const tgtIdx = wraps.indexOf(wrap);
+      if (srcIdx < tgtIdx) container.insertBefore(dragSrc, wrap.nextSibling);
+      else container.insertBefore(dragSrc, wrap);
+      updateNums(cid);
+    }
+  });
+
+  return wrap;
+}
+
+let dragSrc = null;
+
+function addRow(cid, type, data={}) {
+  const container = document.getElementById(cid);
+  container.appendChild(makeRow(cid, type, data));
+  updateNums(cid);
+}
+
+function insertRowAfter(btn, cid, type) {
+  const insWrap = btn.closest('.ir-ins-wrap');
+  const wrap = insWrap.closest('.ir-wrap');
+  const container = document.getElementById(cid);
+  const newRow = makeRow(cid, type, {});
+  container.insertBefore(newRow, wrap.nextSibling);
+  updateNums(cid);
+  // Focus nama field
+  newRow.querySelector('input[type="text"]').focus();
+}
+
+function removeRow(btn) {
+  const wrap = btn.closest('.ir-wrap');
+  const container = wrap.parentElement;
+  wrap.remove();
+  updateNums(container.id);
+}
+
+function updateNums(cid) {
+  const container = document.getElementById(cid);
+  if (!container) return;
+  container.querySelectorAll('.ir-num').forEach((el, i) => el.textContent = i + 1);
+}
+
+function collectRows(cid) {
+  const rows = [...document.getElementById(cid).querySelectorAll('.ir-wrap')].map(w=>{
+    const inputs = w.querySelectorAll('input');
+    return {n:inputs[0].value.trim(), j:parseFloat(inputs[1].value)||1, s:inputs[2].value.trim()};
+  }).filter(r=>r.n);
+  // Selalu urutkan A-Z sebelum disimpan
+  return rows.sort((a,b) => a.n.toLowerCase().localeCompare(b.n.toLowerCase(), 'id'));
+}
+
+function renderKelola() {
+  document.getElementById('kList').innerHTML=DATA.map(t=>`
+    <div class="ki">
+      <div class="ki-info">
+        <span style="font-weight:600;font-size:14.5px;color:var(--navy)">${t.nama}</span>
+        <span class="tag tt">${t.kat}</span>
+        <span class="tag tb2">${t.bmhp.length} BMHP Bedah</span>
+      </div>
+      <div class="ki-btns">
+        <button class="btn bo" onclick="openView(${t.id})">Lihat</button>
+        <button class="btn bg" onclick="openEdit(${t.id})">✏️ Edit</button>
+        <button class="btn br bico" onclick="editId=${t.id};hapus()">🗑️</button>
+      </div>
+    </div>`).join('')||'<div class="empty"><div class="ico">📋</div><p>Belum ada tindakan</p></div>';
+}
+
+function kelolaTab(tab, btn) {
+  document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('kListTab').style.display=tab==='list'?'block':'none';
+  document.getElementById('kTambahTab').style.display=tab==='tambah'?'block':'none';
+  if(tab==='list') renderKelola();
+  if(tab==='tambah'){
+    document.getElementById('nNama').value='';
+    document.getElementById('nObatRows').innerHTML='';
+    try { const last=localStorage.getItem(LS_USER)||''; if(last) document.getElementById('nEditor').value=last; } catch(e){}
+  }
+}
+
+function simpanBaru() {
+  const nama=document.getElementById('nNama').value.trim();
+  if(!nama){toast('Nama tindakan wajib diisi.','err');return;}
+  const who = getEditor('nEditor');
+  if(!who){toast('Tulis nama Anda di kolom "Ditambahkan oleh" terlebih dahulu.','err');return;}
+  updateTopbarUser(who);
+  const kat=document.getElementById('nKat').value;
+  const bmhp=collectRows('nObatRows');
+  DATA.push({id:Date.now(),nama,kat,obat:[],bmhp});
+  saveToStorage();
+  addLog('tambah', nama, `Paket baru ditambahkan — ${kat} — ${bmhp.length} item BMHP`, who);
+  renderDash(); kelolaTab('list',document.querySelector('.tbtn'));
+  toast(`Tindakan ditambahkan oleh ${who} ✅`,'ok');
+}
+
+function openPrintModal(id) {
+  closeM('viewModal'); currentId=id;
+  const t=DATA.find(x=>x.id===id);
+  document.getElementById('pmTitle').textContent='🖨️ Cetak — '+t.nama;
+  ['pNama','pRm','pRuang','pDokter','pJam','pCat'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('pTgl').valueAsDate=new Date();
+  openM('printModal');
+}
+
+function doPrint() {
+  const t=DATA.find(x=>x.id===currentId);
+  const nama=document.getElementById('pNama').value||'—';
+  const rm=document.getElementById('pRm').value||'—';
+  const ruang=document.getElementById('pRuang').value||'—';
+  const dokter=document.getElementById('pDokter').value||'—';
+  const tgl=document.getElementById('pTgl').value?new Date(document.getElementById('pTgl').value).toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'}):'—';
+  const jam=document.getElementById('pJam').value||'—';
+  const cat=document.getElementById('pCat').value||'—';
+  const now=new Date().toLocaleString('id-ID');
+
+  // 6 baris kosong untuk penambahan manual petugas
+  const emptyRows = Array.from({length:6},(_,i)=>`
+    <tr class="empty-row">
+      <td style="color:#bbb;text-align:center;font-family:'Times New Roman',Times,serif;font-size:9pt">${t.bmhp.length+i+1}</td>
+      <td style="border-bottom:0.8px solid #999;min-width:200px">&nbsp;</td>
+      <td style="border-bottom:0.8px solid #999;text-align:center">&nbsp;</td>
+      <td style="border-bottom:0.8px solid #999">&nbsp;</td>
+      <td style="border-bottom:0.4px solid #ddd">&nbsp;</td>
+    </tr>`).join('');
+
+  const html = `<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title></title>
+<style>
+  @page { size:A4 portrait; margin:5mm 7mm 6mm 7mm; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Times New Roman',Times,serif; font-size:9pt; line-height:1.25; background:white; }
+
+  /* KOP SURAT */
+  .ph2 { display:flex; justify-content:space-between; align-items:flex-start;
+         border-bottom:1.5px solid #0B6E6E; padding-bottom:2px; margin-bottom:3px; }
+  .ph2 .hosp { font-size:8pt; color:#444; line-height:1.4; font-family:'Times New Roman',Times,serif; }
+  .ph2 .hosp strong { font-size:9.5pt; font-weight:700; color:#0D2B3E; display:block; margin-bottom:1px; }
+  .ph2 .ttl { text-align:right; }
+  .ph2 .ttl h2 { font-size:9.5pt; font-weight:700; color:#0B6E6E; font-family:'Times New Roman',Times,serif; }
+  .ph2 .ttl p { font-size:7.5pt; color:#888; font-family:'Times New Roman',Times,serif; margin-top:1px; }
+
+  /* BAR TINDAKAN */
+  .pbar { background:#0B6E6E; color:white; padding:2px 8px; border-radius:3px;
+          margin-bottom:3px; font-size:9pt; font-weight:700; font-family:'Times New Roman',Times,serif; }
+
+  /* GRID DATA PASIEN */
+  .pgrid { display:grid; grid-template-columns:1fr 1fr; gap:1px 12px;
+           background:#F0F8F8; border-radius:3px; padding:3px 8px; margin-bottom:3px; }
+  .pitem label { font-size:7pt; color:#999; display:block; text-transform:uppercase;
+                 letter-spacing:.3px; font-family:'Times New Roman',Times,serif; }
+  .pitem span { font-size:8pt; font-weight:600; color:#0D2B3E; font-family:'Times New Roman',Times,serif; }
+
+  /* LABEL SEKSI */
+  .psec { font-size:7.5pt; font-weight:700; letter-spacing:.4px; text-transform:uppercase;
+          color:#0B6E6E; background:#E6F5F5; padding:2px 8px; border-radius:2px;
+          margin:3px 0 2px; font-family:'Times New Roman',Times,serif; }
+
+  /* TABEL */
+  table { width:100%; border-collapse:collapse; font-family:'Times New Roman',Times,serif; font-size:9pt; margin-bottom:4px; }
+  th { background:#0D2B3E; color:white; padding:2.5px 5px; text-align:left; font-size:9pt; font-family:'Times New Roman',Times,serif; }
+  td { padding:1.8px 5px; border-bottom:0.4px solid #E5E5E5; font-size:9pt; font-family:'Times New Roman',Times,serif; line-height:1.25; }
+  tr:nth-child(even) td { background:#F9FAFA; }
+
+  /* TANDA TANGAN */
+  .pfoot { margin-top:10px; display:flex; justify-content:space-between; }
+  .psign { text-align:center; }
+  .psign .sline { width:110px; border-bottom:0.8px solid #333; margin:22px auto 3px; }
+  .psign p { font-size:7.5pt; color:#555; font-family:'Times New Roman',Times,serif; }
+
+  /* FOOTER */
+  .pqr { font-size:7pt; color:#bbb; text-align:right; margin-top:3px; font-family:'Times New Roman',Times,serif; }
+</style>
+</head>
+<body>
+  <div class="ph2">
+    <div class="hosp">
+      <strong>RSUP Fatmawati — Kementerian Kesehatan RI</strong>
+      Instalasi Farmasi &middot; Depo IBS (Instalasi Bedah Sentral)<br>
+      Jl. RS. Fatmawati Raya No.4, Cilandak, Jakarta Selatan 12430
+    </div>
+    <div class="ttl">
+      <h2>FORMULIR PAKET BMHP BEDAH</h2>
+      <p>Tindakan Operasi Fast Track</p>
+      <p style="color:#bbb;margin-top:2px">Dicetak: ${now}</p>
+    </div>
+  </div>
+
+  <div class="pbar">${t.nama} &nbsp;&middot;&nbsp; ${t.kat}</div>
+
+  <div class="pgrid">
+    <div class="pitem"><label>Nama Pasien</label><span>${nama}</span></div>
+    <div class="pitem"><label>No. Rekam Medik</label><span>${rm}</span></div>
+    <div class="pitem"><label>Ruang / Kamar OK</label><span>${ruang}</span></div>
+    <div class="pitem"><label>Dokter Operator</label><span>${dokter}</span></div>
+    <div class="pitem"><label>Tanggal Operasi</label><span>${tgl}</span></div>
+    <div class="pitem"><label>Jam Operasi</label><span>${jam}</span></div>
+    <div class="pitem" style="grid-column:1/-1"><label>Catatan Khusus</label><span>${cat}</span></div>
+  </div>
+
+  <div class="psec">Daftar BMHP Bedah &mdash; ${t.bmhp.length} item + 6 baris tambahan</div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:26px">#</th>
+        <th>Nama BMHP Bedah / Sediaan</th>
+        <th style="width:38px;text-align:center">Jml</th>
+        <th style="width:52px">Satuan</th>
+        <th style="width:88px">Disiapkan &#10003;</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${t.bmhp.map((o,i)=>`<tr><td>${i+1}</td><td>${o.n}</td><td style="text-align:center;font-weight:700">${o.j}</td><td>${o.s}</td><td></td></tr>`).join('')}
+      <tr><td colspan="5" style="background:#F0F8F8;color:#0B6E6E;font-size:7.5pt;padding:2px 5px;font-style:italic;border-bottom:1px solid #ccc;font-family:'Times New Roman',Times,serif">&#8212; Tambahan Item BMHP (diisi manual oleh petugas) &#8212;</td></tr>
+      ${emptyRows}
+    </tbody>
+  </table>
+
+  <div class="pfoot">
+    <div class="psign"><div class="sline"></div><p>Petugas Farmasi</p><p style="color:#aaa">( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )</p></div>
+    <div class="psign"><div class="sline"></div><p>PJ Depo IBS</p><p style="color:#aaa">( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )</p></div>
+    <div class="psign"><div class="sline"></div><p>Dokter Operator</p><p style="color:#aaa">( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )</p></div>
+  </div>
+  <p class="pqr">SiPaket IBS &middot; Depo Farmasi RSUP Fatmawati &middot; BMHP Bedah &middot; 2026</p>
+</body>
+</html>`;
+
+  // Buka popup window bersih — tanpa URL / tanggal / nomor halaman dari browser
+  const w = window.open('','_blank','width=794,height=1123');
+  w.document.write(html);
+  w.document.close();
+  w.focus();
+  setTimeout(()=>{ w.print(); }, 400);
+  closeM('printModal');
+}
+
+// ══════════════════════════════════════════════════════════════════
+// JSONBIN.IO — AUTO SYNC ANTAR DEVICE
+// Bekerja dari file:// lokal, tidak perlu server/hosting
+// ══════════════════════════════════════════════════════════════════
+
+const JB = {
+  LS_KEY_CFG: 'sipaket_jb_config',
+  API_BASE:   'https://api.jsonbin.io/v3',
+  apiKey:     null,
+  binId:      null,
+  syncing:    false,
+  connected:  false,
+  pollTimer:  null,
+  lastHash:   null,   // hash data terakhir — untuk deteksi perubahan dari luar
+};
+
+// ── Simpan/muat config ────────────────────────────────────────────
+function jbSaveCfg() {
+  localStorage.setItem(JB.LS_KEY_CFG, JSON.stringify({ apiKey: JB.apiKey, binId: JB.binId }));
+}
+function jbLoadCfg() {
+  try {
+    const c = JSON.parse(localStorage.getItem(JB.LS_KEY_CFG) || 'null');
+    if (c && c.apiKey) { JB.apiKey = c.apiKey; JB.binId = c.binId || null; return true; }
+  } catch(e) {}
+  return false;
+}
+
+// ── UI ────────────────────────────────────────────────────────────
+function jbSetUI(state, label) {
+  const dot = document.getElementById('jbDot');
+  const lbl = document.getElementById('jbLabel');
+  if (dot) dot.className = 'jb-dot ' + state;
+  if (lbl) lbl.textContent = label;
+}
+
+// ── Hash sederhana untuk deteksi perubahan ────────────────────────
+function jbHash(obj) {
+  const s = JSON.stringify(obj);
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (Math.imul(31, h) + s.charCodeAt(i)) | 0;
+  return h.toString();
+}
+
+// ── PUSH: simpan data ke JSONBin ──────────────────────────────────
+async function jbPush() {
+  if (!JB.connected || JB.syncing) return;
+  JB.syncing = true;
+  jbSetUI('yellow', '↻ Menyimpan…');
+  try {
+    const payload = { items: DATA, changelog: CHANGELOG.slice(0, 200), savedAt: Date.now(), version: 'v8' };
+    JB.lastHash = jbHash(payload.items);
+
+    let res;
+    if (!JB.binId) {
+      // Buat bin baru
+      res = await fetch(JB.API_BASE + '/b', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Master-Key': JB.apiKey, 'X-Bin-Name': 'SiPaket-IBS', 'X-Bin-Private': 'false' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('Gagal buat bin: ' + res.status);
+      const j = await res.json();
+      JB.binId = j.metadata.id;
+      jbSaveCfg();
+    } else {
+      // Update bin yang sudah ada
+      res = await fetch(JB.API_BASE + '/b/' + JB.binId, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'X-Master-Key': JB.apiKey },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('Gagal update bin: ' + res.status);
+    }
+
+    const jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    jbSetUI('green', '✓ Sync ' + jam);
+  } catch(err) {
+    console.error('jbPush error:', err);
+    jbSetUI('red', '✕ Gagal simpan');
+    toast('Gagal sync: ' + err.message, 'err');
+  } finally {
+    JB.syncing = false;
+  }
+}
+
+// ── PULL: ambil data terbaru dari JSONBin ─────────────────────────
+async function jbPull(silent = true) {
+  if (!JB.connected || !JB.binId || JB.syncing) return;
+  try {
+    const res = await fetch(JB.API_BASE + '/b/' + JB.binId + '/latest', {
+      headers: { 'X-Master-Key': JB.apiKey }
+    });
+    if (!res.ok) return;
+    const j = await res.json();
+    const val = j.record;
+    if (!val || !val.items) return;
+
+    // Cek apakah ada perubahan dari device lain
+    const remoteHash = jbHash(val.items);
+    if (remoteHash === JB.lastHash) return; // tidak ada perubahan
+    JB.lastHash = remoteHash;
+
+    // Terapkan data dari cloud
+    localStorage.setItem(LS_KEY, JSON.stringify(val.items));
+    loadFromStorage();
+    renderDash();
+    if (document.getElementById('kelolaPage').classList.contains('active')) renderKelola();
+
+    if (val.changelog && Array.isArray(val.changelog)) {
+      CHANGELOG = val.changelog;
+      saveCL();
+      if (document.getElementById('riwayatPage') && document.getElementById('riwayatPage').classList.contains('active')) renderRiwayat();
+    }
+
+    const jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    jbSetUI('green', '✓ Sync ' + jam);
+    if (!silent) toast('Data diperbarui dari cloud ☁', 'ok');
+  } catch(err) {
+    console.error('jbPull error:', err);
+  }
+}
+
+// ── Mulai polling setiap 10 detik ─────────────────────────────────
+function jbStartPolling() {
+  if (JB.pollTimer) clearInterval(JB.pollTimer);
+  JB.pollTimer = setInterval(() => jbPull(true), 10000);
+}
+
+// ── Koneksi awal ──────────────────────────────────────────────────
+async function jbConnect(apiKey, binId) {
+  jbSetUI('yellow', '↻ Menghubungkan…');
+  JB.apiKey = apiKey;
+  JB.binId  = binId || null;
+
+  // Test API key
+  try {
+    const res = await fetch(JB.API_BASE + '/b', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Master-Key': apiKey, 'X-Bin-Name': 'SiPaket-IBS-test', 'X-Bin-Private': 'false' },
+      body: JSON.stringify({ test: true })
+    });
+    if (res.status === 401) throw new Error('API Key tidak valid');
+
+    // Kalau ada binId, coba pull dulu
+    if (JB.binId) {
+      const r2 = await fetch(JB.API_BASE + '/b/' + JB.binId + '/latest', {
+        headers: { 'X-Master-Key': apiKey }
+      });
+      if (!r2.ok) { JB.binId = null; } // bin tidak valid, reset
+      else {
+        // Dapat test bin id dari create di atas — hapus test bin
+        if (res.ok) {
+          const tj = await res.json();
+          if (tj.metadata && tj.metadata.id) {
+            fetch(JB.API_BASE + '/b/' + tj.metadata.id, { method: 'DELETE', headers: { 'X-Master-Key': apiKey } }).catch(()=>{});
+          }
+        }
+      }
+    } else {
+      // Hapus test bin
+      if (res.ok) {
+        const tj = await res.json();
+        if (tj.metadata && tj.metadata.id) {
+          fetch(JB.API_BASE + '/b/' + tj.metadata.id, { method: 'DELETE', headers: { 'X-Master-Key': apiKey } }).catch(()=>{});
+        }
+      }
+    }
+
+    JB.connected = true;
+    jbSaveCfg();
+    jbSetUI('green', '✓ Terhubung');
+    toast('JSONBin terhubung! Data akan auto-sync antar device ☁', 'ok');
+    closeM('jbModal');
+
+    // Push data lokal sekarang, lalu mulai polling
+    await jbPush();
+    jbStartPolling();
+  } catch(err) {
+    JB.connected = false;
+    jbSetUI('red', '✕ Gagal');
+    toast('Gagal: ' + err.message, 'err');
+    throw err;
+  }
+}
+
+// ── Modal ─────────────────────────────────────────────────────────
+function jbOpenModal() {
+  const body = document.getElementById('jbModalBody');
+  if (JB.connected) {
+    body.innerHTML = `
+      <div style="background:#F0FDF4;border:1.5px solid #86EFAC;border-radius:10px;padding:16px;margin-bottom:16px;display:flex;align-items:center;gap:12px">
+        <span style="font-size:24px">✅</span>
+        <div>
+          <div style="font-weight:700;color:#166534;font-size:14px">JSONBin terhubung & aktif</div>
+          <div style="font-size:12px;color:#15803D;margin-top:2px">Auto-sync setiap 10 detik ke semua device</div>
+        </div>
+      </div>
+      <div class="jb-field"><label>Bin ID (untuk device lain)</label>
+        <input type="text" value="${JB.binId||'-'}" readonly onclick="this.select()" style="background:var(--gray-50);font-family:monospace;font-size:12px">
+      </div>
+      <p style="font-size:12px;color:var(--gray-400);margin-bottom:16px">Salin Bin ID di atas untuk dipakai di device lain (masukkan di field Bin ID saat setup).</p>
+      <div style="display:flex;gap:8px">
+        <button class="btn br" onclick="jbDisconnect()">Putuskan</button>
+        <button class="btn bt" style="flex:1" onclick="jbPull(false);closeM('jbModal')">&#8635; Tarik Data Sekarang</button>
+      </div>`;
+  } else {
+    const saved = { apiKey: JB.apiKey||'', binId: JB.binId||'' };
+    body.innerHTML = `
+      <p style="font-size:13px;color:var(--gray-600);margin-bottom:16px;line-height:1.6">
+        Masukkan API Key dari JSONBin. Data akan otomatis tersinkron ke semua device yang pakai API Key + Bin ID yang sama.
+      </p>
+      <div style="background:var(--teal-pale);border-radius:8px;padding:12px 14px;margin-bottom:16px;font-size:12.5px;color:var(--teal);line-height:1.7">
+        <b>Cara dapat API Key:</b><br>
+        1. Daftar di <b>jsonbin.io</b><br>
+        2. Login → klik <b>API Keys</b> di menu atas<br>
+        3. Klik <b>Create Access Key</b> → copy key-nya
+      </div>
+      <div class="jb-field"><label>API Key <span style="color:var(--red)">*</span></label>
+        <input type="text" id="jbApiKeyInput" placeholder="\$2a\$10\$xxxxxxxxxxxx..." value="${saved.apiKey}">
+      </div>
+      <div class="jb-field"><label>Bin ID <span style="color:var(--gray-400)">(kosongkan jika pertama kali)</span></label>
+        <input type="text" id="jbBinIdInput" placeholder="isi ini hanya jika sudah punya Bin ID dari device lain" value="${saved.binId}">
+      </div>
+      <div style="display:flex;gap:8px;margin-top:4px">
+        <button class="btn bo" onclick="closeM('jbModal')">Batal</button>
+        <button class="btn bt blg" style="flex:1" onclick="jbConnectFromForm()">☁ Hubungkan</button>
+      </div>`;
+  }
+  openM('jbModal');
+}
+
+async function jbConnectFromForm() {
+  const apiKey = document.getElementById('jbApiKeyInput')?.value.trim();
+  const binId  = document.getElementById('jbBinIdInput')?.value.trim();
+  if (!apiKey) { toast('API Key wajib diisi!', 'err'); return; }
+  try { await jbConnect(apiKey, binId || null); }
+  catch(e) { jbOpenModal(); }
+}
+
+function jbDisconnect() {
+  if (JB.pollTimer) clearInterval(JB.pollTimer);
+  JB.connected = false; JB.apiKey = null; JB.binId = null;
+  localStorage.removeItem(JB.LS_KEY_CFG);
+  jbSetUI('gray', '☁ Cloud Sync');
+  closeM('jbModal');
+  toast('JSONBin diputuskan.', 'ok');
+}
+
+// ── Auto-connect saat load ────────────────────────────────────────
+window.addEventListener('load', () => {
+  if (jbLoadCfg()) {
+    jbConnect(JB.apiKey, JB.binId).catch(() => jbSetUI('red', '✕ Reconnect gagal'));
+  }
+});
+
+
+function openM(id){document.getElementById(id).classList.add('open')}
+function closeM(id){document.getElementById(id).classList.remove('open')}
+let tt;
+function toast(msg,type='ok'){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.className='show '+type;
+  clearTimeout(tt);tt=setTimeout(()=>{el.className=''},3200);
+}
+document.querySelectorAll('.mo').forEach(o=>{
+  o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')});
+});
+</script>
+</body>
+</html>
