@@ -1378,38 +1378,14 @@ async function jbConnect(apiKey, binId) {
   JB.apiKey = apiKey;
   JB.binId  = binId || null;
 
-  // Test API key
   try {
-    const res = await fetch(JB.API_BASE + '/b', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Master-Key': apiKey, 'X-Bin-Name': 'SiPaket-IBS-test', 'X-Bin-Private': 'false' },
-      body: JSON.stringify({ test: true })
-    });
-    if (res.status === 401) throw new Error('API Key tidak valid');
-
-    // Kalau ada binId, coba pull dulu
+    // Kalau sudah ada binId, validasi dengan pull
     if (JB.binId) {
-      const r2 = await fetch(JB.API_BASE + '/b/' + JB.binId + '/latest', {
+      const r = await fetch(JB.API_BASE + '/b/' + JB.binId + '/latest', {
         headers: { 'X-Master-Key': apiKey }
       });
-      if (!r2.ok) { JB.binId = null; } // bin tidak valid, reset
-      else {
-        // Dapat test bin id dari create di atas — hapus test bin
-        if (res.ok) {
-          const tj = await res.json();
-          if (tj.metadata && tj.metadata.id) {
-            fetch(JB.API_BASE + '/b/' + tj.metadata.id, { method: 'DELETE', headers: { 'X-Master-Key': apiKey } }).catch(()=>{});
-          }
-        }
-      }
-    } else {
-      // Hapus test bin
-      if (res.ok) {
-        const tj = await res.json();
-        if (tj.metadata && tj.metadata.id) {
-          fetch(JB.API_BASE + '/b/' + tj.metadata.id, { method: 'DELETE', headers: { 'X-Master-Key': apiKey } }).catch(()=>{});
-        }
-      }
+      if (r.status === 401) throw new Error('API Key tidak valid');
+      if (!r.ok) { JB.binId = null; } // bin tidak valid, akan dibuat baru saat push
     }
 
     JB.connected = true;
@@ -1418,12 +1394,12 @@ async function jbConnect(apiKey, binId) {
     toast('JSONBin terhubung! Data akan auto-sync antar device ☁', 'ok');
     closeM('jbModal');
 
-    // Push data lokal sekarang, lalu mulai polling
+    // Push data lokal (buat bin baru jika belum ada), lalu mulai polling
     await jbPush();
     jbStartPolling();
   } catch(err) {
     JB.connected = false;
-    jbSetUI('red', '✕ Gagal');
+    jbSetUI('red', '✕ Gagal: ' + err.message);
     toast('Gagal: ' + err.message, 'err');
     throw err;
   }
